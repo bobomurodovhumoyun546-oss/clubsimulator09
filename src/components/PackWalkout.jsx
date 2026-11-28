@@ -3,18 +3,16 @@ import {useLanguage} from '../i18n/context';
 import FootballCard from './FootballCard';
 import {countryCodes} from '../data/countries';
 import {flagOf,nationName} from '../games/core/localize';
-import {teamCatalogue} from '../features/starterCards';
+import {walkoutClubBadge} from '../features/walkoutClubBadge';
 
-const clubKey=value=>(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc)\b/g,'').replace(/[^a-z0-9]/g,'');
-const clubBadges=new Map(teamCatalogue.teams.filter(team=>team.badge).map(team=>[clubKey(team.name),team.badge]));
 const regions={England:'gb-eng',Scotland:'gb-sct',Wales:'gb-wls','Northern Ireland':'gb-nir'};
 function WalkoutFlag({nation,language}){
  const code=regions[nation]||countryCodes[nation]?.toLowerCase(),[failed,setFailed]=useState(false),label=nationName(nation,language);
  return code&&!failed?<img className="walkout__flag" src={`https://flagcdn.com/w320/${code}.png`} alt={label} onError={()=>setFailed(true)}/>:<strong aria-label={label}>{flagOf(nation)}</strong>;
 }
 function WalkoutClub({club,unknown}){
- const badge=clubBadges.get(clubKey(club)),[failed,setFailed]=useState(false);
- return <><div className="walkout__crest">{badge&&!failed?<img src={badge} alt={club} onError={()=>setFailed(true)}/>:<svg viewBox="0 0 120 150" role="img" aria-label={club||unknown}><path d="M10 8h100v72c0 28-18 48-50 61C28 128 10 108 10 80Z" fill="#edf2ff" stroke="#8caddb" strokeWidth="5"/><path d="M16 15h88v61H16z" fill="#b8d2fb"/><path d="M26 70c18-18 50-18 68 0-4 26-17 44-34 50-18-7-29-24-34-50Z" fill="#345788"/><circle cx="60" cy="75" r="14" fill="#fff"/><path d="m60 65 8 6-3 9H55l-3-9Z" fill="#253b5b"/></svg>}</div><span className="walkout__club-name">{club||unknown}</span></>;
+ const badge=walkoutClubBadge(club),[failed,setFailed]=useState(false);
+ return <>{badge&&!failed&&<div className="walkout__crest"><img src={badge} alt={club} onError={()=>setFailed(true)}/></div>}<span className="walkout__club-name">{club||unknown}</span></>;
 }
 
 const words={
