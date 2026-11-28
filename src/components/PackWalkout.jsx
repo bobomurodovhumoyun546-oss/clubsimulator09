@@ -25,7 +25,7 @@ const words={
 export default function PackWalkout({player,card,onReveal}){
  const {language}=useLanguage(),w=words[language]||words.en;
  const [step,setStep]=useState(card.revealed?3:0);
- useEffect(()=>{if(card.revealed||step>=3)return;const timer=setTimeout(()=>setStep(current=>current+1),1450);return()=>clearTimeout(timer);},[step,card.revealed]);
+ useEffect(()=>{if(card.revealed||step>=3)return;const timer=setTimeout(()=>setStep(current=>current+1),step<2?1000:1450);return()=>clearTimeout(timer);},[step,card.revealed]);
  useEffect(()=>{if(step===3&&!card.revealed)onReveal();},[step,card.revealed,onReveal]);
  if(!player)return null;
  const retired=player.isRetired||player.deathDate;

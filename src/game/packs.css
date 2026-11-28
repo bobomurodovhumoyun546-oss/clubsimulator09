@@ -26,3 +26,4 @@
 .walkout[data-theme='base']{background:radial-gradient(ellipse at 50% 100%,#ffdf79aa,transparent 48%),linear-gradient(135deg,#62430b,#bb8b23 52%,#48300b);border-color:#e6bd54}
 .walkout[data-theme='retired']{background:radial-gradient(ellipse at 50% 100%,#fff,transparent 58%),linear-gradient(145deg,#f8fafc,#dfe6ee 52%,#fafafa);border-color:#c4ccd6;color:#263441}
 .walkout[data-theme='retired'] .walkout__stage small,.walkout[data-theme='retired'] .walkout__club-name{color:#596978}.walkout[data-theme='retired'] .walkout__lights{background:repeating-conic-gradient(from 20deg at 50% 85%,transparent 0deg,#9daecb22 4deg,transparent 8deg,transparent 38deg)}.walkout[data-theme='retired'] .walkout__boots:before,.walkout[data-theme='retired'] .walkout__boots:after{background:#657485}
+.pack-continue{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,320px);margin:24px auto 0;padding:14px 20px;font-size:14px;font-weight:800;scroll-margin-top:20px}

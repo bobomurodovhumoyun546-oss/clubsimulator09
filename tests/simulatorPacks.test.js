@@ -19,12 +19,14 @@ test('pack charges once and allows exactly one claim after revealing five option
  assert.equal(next.lastPack.cards.length,5);assert.ok(next.lastPack.cards.every(c=>!c.revealed));
  assert.equal(next.coins,club.coins-10000);assert.deepEqual(next.owned,club.owned);
  assert.equal(clubAction(next,{type:'choose-pack',index:0},players).error,'locked');
+ assert.equal(clubAction(next,{type:'finish-pack'},players).error,'locked');
  assert.equal(openSimulatorPack(next,'80',players).error,'locked');
  assert.equal(openSimulatorPack({...club,coins:0},'80',players).error,'notEnoughCoins');
  for(let i=0;i<5;i++){const before=next.coins;next=clubAction(next,{type:'reveal-pack',index:i},players).state;assert.equal(next.coins,before);}
  assert.ok(next.lastPack.cards.every(c=>c.revealed));assert.equal(openSimulatorPack(next,'80',players,()=>0).error,'locked');
  next=clubAction(next,{type:'choose-pack',index:0},players).state;
  assert.equal(next.lastPack.selectedIndex,0);assert.ok(next.owned.includes(next.lastPack.cards[0].playerId));
+ const finished=clubAction(next,{type:'finish-pack'},players).state;assert.equal(finished.lastPack,null);assert.deepEqual(finished.owned,next.owned);assert.equal(finished.coins,next.coins);
  assert.equal(next.owned.length,club.owned.length+1);
  assert.ok(next.lastPack.cards.slice(1).every(c=>!next.owned.includes(c.playerId)));
  assert.equal(clubAction(next,{type:'choose-pack',index:1},players).error,'locked');
@@ -67,6 +69,7 @@ test('walkout pack uses the same discounted pricing and automatically awards one
  const card=result.state.lastPack.cards[0];assert.ok(result.state.owned.includes(card.awardedId));
  assert.equal(openSimulatorPack(result.state,pack.id,players,()=>0).error,'locked');
  const ready=clubAction(result.state,{type:'reveal-pack',index:0},players).state;
+ const finished=clubAction(ready,{type:'finish-pack'},players).state;assert.equal(finished.lastPack,null);assert.deepEqual(finished.owned,ready.owned);assert.equal(finished.coins,ready.coins);
  const second=openSimulatorPack(ready,pack.id,players,()=>0);assert.equal(second.error,undefined);
  assert.ok(second.state.lastPack.cards[0].duplicate);assert.notEqual(second.state.lastPack.cards[0].awardedId,card.awardedId);
 });

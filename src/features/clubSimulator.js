@@ -1,7 +1,7 @@
 import {inventoryPlayers,ownsCard} from './cardInventory.js';
 import {playerPrice,sellPrice} from './playerEconomy.js';
 import {benchSlots} from './squadBench.js';
-import {openSimulatorPack,choosePackPlayer} from './simulatorPacks.js';
+import {openSimulatorPack,choosePackPlayer,packPending} from './simulatorPacks.js';
 export {playerPrice};
 import {matchReward} from './matchMoments.js';
 import {ensureOpponentSquads} from './opponentSquads.js';
@@ -64,6 +64,10 @@ export function clubAction(state,action,players,random=Math.random){
  }
  if(action.type==='pack')return openSimulatorPack(state,action.id,players,random);
  if(action.type==='choose-pack')return choosePackPlayer(state,action.index,players);
+ if(action.type==='finish-pack'){
+  if(!state.lastPack||packPending(state.lastPack))return fail('locked');
+  return {state:{...state,lastPack:null}};
+ }
  if(action.type==='reveal-pack'){
   if(!state.lastPack||!Number.isInteger(action.index)||!state.lastPack.cards[action.index])return fail('locked');
   return {state:{...state,lastPack:{...state.lastPack,cards:state.lastPack.cards.map((c,i)=>i===action.index?{...c,revealed:true}:c)}}};
