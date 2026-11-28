@@ -15,8 +15,9 @@ const basePacks=[
  {id:'ballon',minimum:95,price:35000,event:true},{id:'ballon100',minimum:100,price:75000,event:true},{id:'ballon103',minimum:103,price:115000,event:true},
  {id:'88',minimum:88,price:30000},{id:'92',minimum:92,price:55000},{id:'ballon102',minimum:102,price:95000,event:true},
 ];
-// Black Friday: 40% off all coin packs.
-const pickPacks=basePacks.map(pack=>({...pack,originalPrice:pack.price,price:Math.round(pack.price*.6)}));
+// Keep the entry-level packs at their regular price; rotate the event offers across three discount levels.
+const discounts={mixed95:30,mixed100:40,mixed102:50,mixed103:30,rivals95:40,rivals100:50,rivals102:30,rivals103:40,rivals:50,'85':30,'88':40,'90':50,'92':30,'95':40,'97':50,ballon:30,ballon100:40,ballon102:50,ballon103:30};
+const pickPacks=basePacks.map(pack=>{const discount=discounts[pack.id]||0;return {...pack,discount,originalPrice:pack.price,price:Math.round(pack.price*(100-discount)/100)};});
 export const simulatorPacks=[...pickPacks,...pickPacks.map(pack=>({...pack,id:`walkout-${pack.id}`,walkout:true}))];
 export function packOdds(pack){
  const tier=(min,max,weight,legendary=false,event=false)=>({min,max,weight,legendary,event});
