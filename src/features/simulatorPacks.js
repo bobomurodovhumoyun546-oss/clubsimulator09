@@ -1,6 +1,10 @@
 import {playerOVR} from './playerRatings.js';
 import {ownsCard,awardCard} from './cardInventory.js';
-export const simulatorPacks=[
+const basePacks=[
+ {id:'mixed95',minimum:95,price:30000,event:'mixed'},
+ {id:'mixed100',minimum:100,price:65000,event:'mixed'},
+ {id:'mixed102',minimum:102,price:85000,event:'mixed'},
+ {id:'mixed103',minimum:103,price:105000,event:'mixed'},
  {id:'rivals95',minimum:95,price:35000,event:'rivals'},
  {id:'rivals100',minimum:100,price:75000,event:'rivals'},
  {id:'rivals102',minimum:102,price:95000,event:'rivals'},
@@ -11,6 +15,9 @@ export const simulatorPacks=[
  {id:'ballon',minimum:95,price:35000,event:true},{id:'ballon100',minimum:100,price:75000,event:true},{id:'ballon103',minimum:103,price:115000,event:true},
  {id:'88',minimum:88,price:30000},{id:'92',minimum:92,price:55000},{id:'ballon102',minimum:102,price:95000,event:true},
 ];
+// Black Friday: 40% off all coin packs.
+const pickPacks=basePacks.map(pack=>({...pack,originalPrice:pack.price,price:Math.round(pack.price*.6)}));
+export const simulatorPacks=[...pickPacks,...pickPacks.map(pack=>({...pack,id:`walkout-${pack.id}`,walkout:true}))];
 export function packOdds(pack){
  const tier=(min,max,weight,legendary=false,event=false)=>({min,max,weight,legendary,event});
  if(pack.event==='rivals'&&pack.minimum>=104)return [tier(104,104,70,false,true),tier(105,105,30,false,true)];
@@ -27,7 +34,7 @@ export function packOdds(pack){
  return [...normal,tier(95,96,3.5*multiplier,true),tier(97,98,1*multiplier,true),tier(99,99,.4*multiplier,true),tier(100,100,.1*multiplier,true)];
 }
 export function packPools(pack,players){
- return packOdds(pack).map(tier=>({...tier,players:players.filter(p=>!p.copyOf&&p.image&&p.positions.length&&p.cardEdition===(tier.event?(pack.event==='rivals'?'rivals':'ballondor'):tier.legendary?'legendary':'normal')&&playerOVR(p)>=tier.min&&playerOVR(p)<=tier.max)}));
+ return packOdds(pack).map(tier=>({...tier,players:players.filter(p=>!p.copyOf&&p.image&&p.positions.length&&(tier.event&&pack.event==='mixed'?['rivals','ballondor'].includes(p.cardEdition):p.cardEdition===(tier.event?(pack.event==='rivals'?'rivals':'ballondor'):tier.legendary?'legendary':'normal'))&&playerOVR(p)>=tier.min&&playerOVR(p)<=tier.max)}));
 }
 export const packPending=pack=>pack&&(pack.selectionRequired?!Number.isInteger(pack.selectedIndex):pack.cards.some(c=>!c.revealed));
 export function openSimulatorPack(club,packId,players,random=Math.random){
@@ -38,12 +45,16 @@ export function openSimulatorPack(club,packId,players,random=Math.random){
  const pools=packPools(pack,players);
  if(pools.some(tier=>!tier.players.length))return {state:club,error:'noPlayers'};
  const cards=[],drawn=new Set();
- for(let i=0;i<5;i++){
+ for(let i=0;i<(pack.walkout?1:5);i++){
   let roll=Math.max(0,Math.min(1-Number.EPSILON,random()))*100;
   const tier=pools.find(t=>{roll-=t.weight;return roll<0;})||pools.at(-1);
   const candidates=tier.players.filter(p=>!drawn.has(p.basePlayerId||p.id)),pool=candidates.length?candidates:tier.players;
   const player=pool[Math.min(pool.length-1,Math.floor(Math.max(0,random())*pool.length))];drawn.add(player.basePlayerId||player.id);
   cards.push({playerId:player.id,duplicate:ownsCard(club,player.id),compensation:0,revealed:false});
+ }
+ if(pack.walkout){
+  const player=players.find(p=>p.id===cards[0].playerId),awarded=awardCard({...club,coins:club.coins-pack.price},player);
+  return {state:{...awarded.state,lastPack:{packId,price:pack.price,walkout:true,cards:[{...cards[0],awardedId:awarded.awardedId,duplicate:awarded.duplicate}],selectionRequired:false}}};
  }
  return {state:{...club,coins:club.coins-pack.price,lastPack:{packId,price:pack.price,cards,selectionRequired:true,selectedIndex:null}}};
 }

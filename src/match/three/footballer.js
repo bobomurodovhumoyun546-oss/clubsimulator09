@@ -85,9 +85,13 @@ export function updateFootballer(figure,player,time,dt,index=0){
  const {body,arms,legs}=figure,state=actionState(player,time),speed=Math.hypot(player.vx,player.vy),visual=player.visual?.until>time?player.visual:null;
  const targetYaw=yawForVelocity(visual?.vx??player.vx,visual?.vy??player.vy,figure.yaw);figure.yaw=smoothAngle(figure.yaw,targetYaw,1-Math.exp(-dt*12));figure.root.rotation.y=figure.yaw;
  const position=worldPosition(player.x,player.y);figure.root.position.set(position.x,0,position.z);
- const running=state==='run'||state==='sprint'||state==='walk',phase=time*(state==='sprint'?20:state==='walk'?9:15)+index*.73,stride=running?Math.min(.95,speed*.085):0;
- const target={arm0:Math.sin(phase)*stride,arm1:-Math.sin(phase)*stride,fore0:-.4,fore1:-.4,leg0:-Math.sin(phase)*stride,leg1:Math.sin(phase)*stride,knee0:Math.max(0,Math.cos(phase))*.9*stride,knee1:Math.max(0,-Math.cos(phase))*.9*stride,lean:running?.09:0,roll:0,height:running?Math.abs(Math.sin(phase))*.035:Math.sin(time*2+index)*.005,raise:0};
- if(state==='pass'||state==='shoot'){target.leg1=state==='shoot'?-1.25:-.85;target.knee1=.2;target.arm0=-.7;target.arm1=.5;target.lean=.16;}
+ const running=state==='run'||state==='sprint'||state==='walk',phase=time*(state==='sprint'?20:state==='walk'?9:15)+index*.73,stride=running?Math.min(1.05,speed*.1):0;
+ const target={arm0:Math.sin(phase)*stride*.8,arm1:-Math.sin(phase)*stride*.8,fore0:-.65,fore1:-.65,leg0:-Math.sin(phase)*stride,leg1:Math.sin(phase)*stride,knee0:Math.max(0,Math.cos(phase))*.95*stride,knee1:Math.max(0,-Math.cos(phase))*.95*stride,lean:running?(state==='sprint'?.18:.1):0,roll:running?Math.sin(phase)*.045:0,height:running?Math.abs(Math.sin(phase))*.045:Math.sin(time*2+index)*.005,raise:0};
+ if(state==='pass'||state==='shoot'){
+  const progress=THREE.MathUtils.clamp(1-(visual.until-time)/.48,0,1),backswing=progress<.38;
+  target.leg1=backswing?THREE.MathUtils.lerp(.1,.9,progress/.38):THREE.MathUtils.lerp(.9,state==='shoot'?-1.4:-.95,(progress-.38)/.62);
+  target.knee1=backswing?.65:.2;target.knee0=.25;target.arm0=-.7;target.arm1=.5;target.lean=backswing?-.1:.18;target.roll=backswing?.06:-.08;
+ }
  const skillPhase=player.skill?Math.max(0,Math.min(1,player.skill.progress??0)):0;
  if(state==='punt'){target.leg1=-1.55;target.knee0=.35;target.arm0=-.8;target.arm1=.6;target.lean=-.18;}
  if(state==='rainbow'){target.leg0=.8;target.knee0=1.7;target.leg1=-.65;target.arm0=-.7;target.arm1=.7;target.height=.12;target.lean=-.12;}

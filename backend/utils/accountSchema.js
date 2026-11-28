@@ -7,6 +7,8 @@ PRAGMA foreign_keys=ON;
 
     CREATE TABLE IF NOT EXISTS club_saves(user_id TEXT PRIMARY KEY REFERENCES users(id),state TEXT NOT NULL,updated TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, password_hash TEXT NOT NULL, avatar TEXT NOT NULL DEFAULT '⚽', xp INTEGER NOT NULL DEFAULT 0, username TEXT);
+    CREATE TABLE IF NOT EXISTS password_resets(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS password_resets_user ON password_resets(user_id);
     CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS club_grants(id TEXT NOT NULL,user_id TEXT NOT NULL REFERENCES users(id),amount INTEGER NOT NULL CHECK(amount>0),PRIMARY KEY(id,user_id));
     CREATE TABLE IF NOT EXISTS results(id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), game TEXT NOT NULL, score INTEGER NOT NULL, correct INTEGER NOT NULL, total INTEGER NOT NULL, day TEXT NOT NULL);

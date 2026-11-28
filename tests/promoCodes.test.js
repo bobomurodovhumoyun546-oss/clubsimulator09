@@ -20,3 +20,15 @@ test('NEWCLUBSIM requires login and awards exactly 500000 once per account, incl
   await request('/logout',{},a.cookie);const login=await request('/login',{email:'promo-a@example.com',password:'strongpass'});assert.equal((await request('/promo/redeem',{code:'NEWCLUBSIM'},login.cookie)).status,409);
  }finally{router.onlineMatches.close();await new Promise(resolve=>server.close(resolve));db.close();}
 });
+
+test('BLACKFRIDAY grants 50000 coins once per account',async()=>{
+ const db=openAccountStore(':memory:');
+ try{
+  db.prepare('INSERT INTO users(id,email,name,password_hash) VALUES(?,?,?,?)').run('black-friday-test','black-friday@example.com','Manager','hash');
+  const {redeemPromoCode}=await import('../backend/utils/promoCodes.js');
+  const first=await redeemPromoCode(db,'black-friday-test',' blackfriday ');
+  assert.equal(first.grant.amount,50000);
+  assert.equal((await redeemPromoCode(db,'black-friday-test','BLACKFRIDAY')).error,'promoUsed');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM club_grants WHERE user_id=?').get('black-friday-test').n,1);
+ }finally{db.close();}
+});
