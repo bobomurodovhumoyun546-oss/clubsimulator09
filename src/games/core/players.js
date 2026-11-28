@@ -41,7 +41,7 @@ export function normalizePlayers(records) {
       heightCm: number(record.heightCm), weightKg: number(record.weightKg), strongFoot: text(record.strongFoot),
       shirtNumbers: list(record.shirtNumbers).filter(Number.isFinite), careerClubs,
       currentClub: text(record.currentClub), league: text(record.league), season: text(record.season),
-      isLegend: record.category === 'legends' || Boolean(record.isLegend), category: record.category || 'current',
+      isLegend: record.category === 'legends' || Boolean(record.isLegend), isHero: record.category === 'hero' || record.category === 'heroes' || Boolean(record.isHero), category: record.category || 'current',
       image: text(record.image) || picture?.image, imageScale: record.image ? 1 : picture?.imageScale || 1,
       careerGoals: number(record.careerGoals),
     };
@@ -50,6 +50,7 @@ export function normalizePlayers(records) {
         if (existing[field] == null || (Array.isArray(existing[field]) && !existing[field].length)) existing[field] = value;
       }
       existing.isLegend ||= player.isLegend;
+      existing.isHero ||= player.isHero;
       existing.nostalgia ||= player.nostalgia;
       existing.isRetired ||= player.isRetired;
       existing.aliases = [...new Set([...existing.aliases,...player.aliases,...(existing.fullName!==name?[name]:[])])];
