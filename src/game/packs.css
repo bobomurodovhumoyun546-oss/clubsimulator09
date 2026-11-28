@@ -18,3 +18,4 @@
 .game-career .sim-slot[data-edition][aria-pressed='true']{outline:2px solid #f4dd98;outline-offset:2px;filter:brightness(1.15)}
 .game-career .sim-slot[data-edition] strong,.game-career .sim-slot[data-edition]>span,.game-career .sim-slot[data-edition] .sim-slot__rating{color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000}
 .game-career .sim-slot[data-edition] .player-photo{position:relative;z-index:1;width:55px;height:55px;filter:drop-shadow(0 4px 5px #0007)}
+.pack-offer__art .pack-art-discount{position:absolute;z-index:3;top:14px;right:12px;padding:6px 9px;border:1px solid #ffdc8a99;border-radius:6px;background:linear-gradient(135deg,#edc56b,#a87623);color:#201506;font-size:12px;font-weight:900;letter-spacing:.03em;box-shadow:0 3px 12px #0005}.pack-offer__purchase .pack-price-old{color:var(--game-muted);text-decoration:line-through}.pack-room .pack-offer .pack-offer__purchase .pack-price-current{color:#d5a53e}
