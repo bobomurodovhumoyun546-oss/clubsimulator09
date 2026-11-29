@@ -40,3 +40,11 @@ test('saved kit colours reach the skinned shirt and dive pose follows either cor
   for(const side of [-1,1]){updateFootballer(figure,{x:10,y:34,vx:0,vy:0,visual:{kind:'dive',until:10,rollSign:side}},1,1);assert.equal(Math.sign(figure.body.rotation.z),side);}
  }finally{if(figure)disposeScene(figure.root);if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
 });
+import {createStadium} from '../src/match/three/stadium3d.js';
+test('both mobile and high quality stadiums construct and dispose without WebGL',()=>{
+ const previous=globalThis.document;
+ const ctx=new Proxy({}, {get:(target,key)=>target[key]||(target[key]=()=>{})});
+ globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>ctx})};
+ try{for(const low of [true,false]){const scene=new THREE.Scene();const stadium=createStadium(scene,low);assert.ok(stadium.crowd.isGroup);assert.ok(stadium.crowd.children.some(item=>item.isInstancedMesh));assert.ok(scene.children.some(item=>item.isMesh&&item.geometry.type==='PlaneGeometry'));disposeScene(scene);}}
+ finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
+});

@@ -56,14 +56,22 @@ export function createFootballer(player,number=1,club={}){
   mesh(head,sphere,skin,[0,-.012,.112],[.019+(seed%7)*.002,.023+((seed>>>7)%5)*.002,.02+((seed>>>11)%6)*.002]);
  }
  mesh(body,sphere,shorts,[0,.99,0],[.185,.13,.12]);
+ // Subtle shirt hems and shoulder seams add depth without extra draw calls after rig baking.
+ mesh(body,cylinder,trim,[0,1.035,0],[.165,.018,.105]);
  const arms=[-1,1].map(side=>{
   mesh(body,sphere,sleeves,[side*.22,1.45,0],[.08,.095,.09]);
-  const arm=limb(body,[side*.245,1.43,0],[.24,.24],[.066,.05,.037],skin,skin,skin,false);arm.joint.rotation.z=side*.12;return arm;
+  const arm=limb(body,[side*.245,1.43,0],[.24,.24],[.066,.05,.037],skin,skin,skin,false);
+  const sleeve=segment(arm.joint,sleeves,.115,.071,.062);sleeve.position.y=-.055;
+  const cuff=mesh(arm.joint,cylinder,trim,[0,-.117,0],[.065,.018,.065]);cuff.rotation.y=0;
+  arm.joint.rotation.z=side*.12;return arm;
  });
  const legs=[-1,1].map(side=>{
   const leg=limb(body,[side*.095,.96,0],[.43,.44],[.086,.064,.045],skin,skin,socks,true);
   // Tailored shorts overlap the upper thigh; boots use a shared rounded mesh.
-  segment(leg.joint,shorts,.22,.095,.089);const shoe=leg.elbow.children.at(-1);shoe.material=boots;return leg;
+  segment(leg.joint,shorts,.22,.095,.089);const shoe=leg.elbow.children.at(-1);shoe.material=boots;
+  mesh(leg.elbow,sphere,boots,[0,-.43,.14],[.06,.035,.12]);
+  mesh(leg.elbow,cylinder,trim,[0,-.155,0],[.065,.018,.065]);
+  mesh(leg.elbow,cylinder,trim,[0,-.19,0],[.061,.012,.061]);return leg;
  });
  // Thin kit seams, collar and a genuinely curved number patch on the back.
  const collar=mesh(body,new THREE.TorusGeometry(.082,.012,5,12),trim,[0,1.525,0],[1,1,1]);collar.rotation.x=Math.PI/2;
