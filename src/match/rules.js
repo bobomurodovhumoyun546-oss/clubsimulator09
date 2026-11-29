@@ -113,12 +113,12 @@ export function handleBoundary(s,previous,onGoal){
  const corner=last?.team===defendingTeam;awardRestart(s,corner?'corner':'goalKick',corner?scoringTeam:defendingTeam,right?104.65:.35,exit.y<34?.35:67.65);return true;
 }
 export function advanceClock(s,dt){
- s.time+=dt;const start=s.periodStart||0,elapsed=s.time-start,base=s.half?45:0;
- s.minute=Math.min(base+45,base+Math.floor((elapsed+1e-8)/4));s.addedMinute=Math.max(0,Math.floor((elapsed-180+1e-8)/4));
+ s.time+=dt;const start=s.periodStart||0,elapsed=s.time-start,base=s.half?45:0,minuteSeconds=s.minuteSeconds||4,halfSeconds=45*minuteSeconds;
+ s.minute=Math.min(base+45,base+Math.floor((elapsed+1e-8)/minuteSeconds));s.addedMinute=Math.max(0,Math.floor((elapsed-halfSeconds+1e-8)/minuteSeconds));
  const period=s.half?1:0;s.lostTime??=[0,0];s.addedTime??=[null,null];
- if(elapsed>=180&&s.addedTime[period]===null)s.addedTime[period]=Math.ceil(s.lostTime[period]/4);
+ if(elapsed>=halfSeconds&&s.addedTime[period]===null)s.addedTime[period]=Math.ceil(s.lostTime[period]/minuteSeconds);
  // Do not end while a penalty already awarded still needs to be completed.
  const penaltyLive=s.setPiece?.kind==='penalty'||s.penaltyInFlight;
- return elapsed+1e-7>=180+(s.addedTime[period]||0)*4&&!penaltyLive;
+ return elapsed+1e-7>=halfSeconds+(s.addedTime[period]||0)*minuteSeconds&&!penaltyLive;
 }
-export function accountStoppage(s,dt){const p=s.half?1:0;s.lostTime[p]+=dt;if(s.addedTime[p]!==null)s.addedTime[p]=Math.ceil(s.lostTime[p]/4);}
+export function accountStoppage(s,dt){const p=s.half?1:0;s.lostTime[p]+=dt;if(s.addedTime[p]!==null)s.addedTime[p]=Math.ceil(s.lostTime[p]/(s.minuteSeconds||4));}

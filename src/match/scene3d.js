@@ -41,6 +41,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
  const target=new THREE.Vector3(0,0,0),desired=new THREE.Vector3(),screenPoint=new THREE.Vector3(),lastOrbitTarget=new THREE.Vector3();
  camera.position.copy(cameraOffset('broadcast',camera.aspect));camera.lookAt(target);orbit.target.copy(target);
  let puntHeld=false;
+ let lastGraphics=controls.current.graphics;
  let charge=0,lastStamp=0,accumulator=0,frameTime=0,hudTime=0,labelTime=0,visualTime=0,cheer=0,lastScore=0,lastCamera='',disposed=false,lastNight=null,lastZoom=controls.current.zoom||1.12;
  function runInput(dt){const c=controls.current,input=movementInput(held,c);
   if(celebrationActive(state)){
@@ -89,6 +90,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
   for(const label of arrangeLabels(items))figures[label.i].label.style.transform=`translate(${Math.round(label.x)}px,${Math.round(label.y)}px) translate(-50%,-100%)`;
  }
  function renderFrame(stamp){if(disposed)return;const elapsed=lastStamp?Math.min((stamp-lastStamp)/1000,.1):1/60;lastStamp=stamp;frameTime+=elapsed;const interval=1/(controls.current.fps||60);if(frameTime<interval-.001)return;const dt=Math.min(frameTime,.1);frameTime=0;
+  if(controls.current.graphics!==lastGraphics){lastGraphics=controls.current.graphics;const lowQuality=lastGraphics==='low';renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowQuality?1:1.5));renderer.shadowMap.enabled=!lowQuality;sun.castShadow=!lowQuality;resize();}
   runInput(dt);if(!state.paused&&!state.finished)visualTime+=dt;
   state.players.forEach((p,i)=>{let figure=figures[i];if(figure.id!==p.id){scene.remove(figure.root);disposeScene(figure.root);figure.label.remove();figure=makeFigure(p,i);figures[i]=figure;}figure.root.visible=!p.sentOff;shadows[i].visible=!p.sentOff;const blend=controls.current.online?1-Math.exp(-dt*22):1;figure.onlineX??=p.x;figure.onlineY??=p.y;figure.onlineX+=(p.x-figure.onlineX)*blend;figure.onlineY+=(p.y-figure.onlineY)*blend;const celebrating=celebrationActive(state),goalPosition=celebrating?state.celebration.positions?.[i]:null;updateFootballer(figure,{...p,x:goalPosition?.x??figure.onlineX,y:goalPosition?.y??figure.onlineY,vx:celebrating?0:p.vx,vy:celebrating?0:p.vy,skill:p.skill?{...p.skill,progress:(state.time-p.skill.start)/(p.skill.until-p.skill.start)}:null,visual:celebrating&&p.team===state.celebration.team?{kind:'celebrate',style:p.visual?.style,until:visualTime+.1}:p.visual?.until>state.time?{...p.visual,until:visualTime+.1}:undefined},visualTime,dt,i);shadows[i].position.set(figure.root.position.x,.025,figure.root.position.z);});
   updateFootballer(referee,{x:52+(state.ball.x-52)*.32,y:23+(state.ball.y-34)*.25,vx:1.3,vy:0,visual:state.refereeSignal?.until>state.time?{kind:state.refereeSignal.kind,until:visualTime+.1}:null},visualTime,dt,22);

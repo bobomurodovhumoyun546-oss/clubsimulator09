@@ -104,3 +104,7 @@ test('first WASD press starts a fresh match and moves on the first simulation ti
  for(let i=0;i<90;i++)stepEngine(s,1/60,input,()=>.5);for(const p of s.players)for(const value of [p.x,p.y,p.vx,p.vy])assert.ok(Number.isFinite(value),key);for(const value of [s.ball.x,s.ball.y,s.ball.z])assert.ok(Number.isFinite(value),key);
  }
 });
+
+test('selected match duration controls the clock and half-time boundary',()=>{
+ for(const seconds of [2,4,10]){const s=create();s.minuteSeconds=seconds;assert.equal(advanceClock(s,seconds*20),false);assert.equal(s.minute,20);assert.equal(advanceClock(s,seconds*25),true);assert.equal(s.minute,45);}
+});
