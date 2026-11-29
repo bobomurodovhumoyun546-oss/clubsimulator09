@@ -21,7 +21,7 @@ const words={
  en:{country:'Country',position:'Position',club:'Club',retired:'Retired',unknown:'Information unavailable',skip:'Skip',done:'Player added to your squad'},
  ru:{country:'Страна',position:'Позиция',club:'Клуб',retired:'Завершил карьеру',unknown:'Нет данных',skip:'Пропустить',done:'Игрок добавлен в состав'},
 };
-export default function PackWalkout({player,card,onReveal}){
+export default function PackWalkout({player,card,onReveal,onContinue}){
  const {language}=useLanguage(),w=words[language]||words.en;
  const [step,setStep]=useState(card.revealed?3:0);
  useEffect(()=>{if(card.revealed||step>=3)return;const timer=setTimeout(()=>setStep(current=>current+1),step<2?1000:1450);return()=>clearTimeout(timer);},[step,card.revealed]);
@@ -29,5 +29,5 @@ export default function PackWalkout({player,card,onReveal}){
  if(!player)return null;
  const retired=isWalkoutRetired(player);
  const theme=player.cardEdition==='rivals'?'rivals':player.cardEdition==='ballondor'?'ballondor':player.cardEdition==='legendary'?'legendary':retired?'retired':'base';
- return <div className="walkout" data-theme={theme} role="region" aria-label="Walkout"><div className="walkout__lights"/><div className="walkout__stage" key={step} aria-live="polite">{step===0?<><small>{w.country}</small><WalkoutFlag nation={player.nationality} language={language}/></>:step===1?<><small>{w.position}</small><strong>{player.positions?.[0]||w.unknown}</strong></>:step===2?<><small>{retired?w.retired:w.club}</small>{retired?<div className="walkout__boots" aria-label={w.retired}><span>⚽</span><span>👟</span><span>👟</span></div>:<WalkoutClub club={player.currentClub} unknown={w.unknown}/>}</>:<><FootballCard player={player} owned disabled showPurchase={false}/><p>{w.done}</p></>}</div>{step<3&&<button className="walkout__skip" type="button" onClick={()=>setStep(3)}>{w.skip}</button>}</div>;
+ return <div className="walkout" data-theme={theme} role="region" aria-label="Walkout"><div className="walkout__lights"/><div className="walkout__stage" key={step} aria-live="polite">{step===0?<><small>{w.country}</small><WalkoutFlag nation={player.nationality} language={language}/></>:step===1?<><small>{w.position}</small><strong>{player.positions?.[0]||w.unknown}</strong></>:step===2?<><small>{retired?w.retired:w.club}</small>{retired?<div className="walkout__boots" aria-label={w.retired}><span>⚽</span><span>👟</span><span>👟</span></div>:<WalkoutClub club={player.currentClub} unknown={w.unknown}/>}</>:<><FootballCard player={player} owned disabled showPurchase={false}/><p>{w.done}</p></>}</div>{step===3&&<button type="button" className="arcade-button walkout__continue" disabled={!card.revealed} onClick={onContinue}>{language==='uz'?'Davom etish':language==='ru'?'Продолжить':'Continue'} →</button>}{step<3&&<button className="walkout__skip" type="button" onClick={()=>setStep(3)}>{w.skip}</button>}</div>;
 }
