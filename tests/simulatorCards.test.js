@@ -32,3 +32,9 @@ test('match decisions update the actual result, events and league together',asyn
  assert.equal(interactive.report.events.length,interactive.report.home+interactive.report.away);
  assert.equal(interactive.state.season.table.you.goalsFor,interactive.report.home);
 });
+
+test('retired legends with missing status use retired base cards while active legends remain active',async()=>{
+ const players=await catalogue;
+ for(const name of ['Dino Zoff','Gianni Rivera','Dani Alves']){const base=players.find(p=>p.fullName===name&&p.cardEdition==='normal');assert.ok(base,name);assert.equal(base.isRetired,true,name);}
+ for(const name of ['Lionel Messi','Cristiano Ronaldo']){const base=players.find(p=>p.fullName===name&&p.cardEdition==='normal');assert.ok(base,name);assert.notEqual(base.isRetired,true,name);}
+});

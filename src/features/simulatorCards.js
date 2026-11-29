@@ -11,7 +11,9 @@ const custom=new Map(legendaryRatings.map(([name,ovr])=>[normalizeAnswer(name),o
 
 export function simulatorCards(players){
  return players.flatMap(original=>{
-  const player=withAlternatePositions(original);
+  // Older catalogue legend records often omit retirement despite having no current club.
+  const retired=Boolean(original.isRetired||original.deathDate||(original.category==='legends'&&!original.currentClub));
+  const player=withAlternatePositions(retired?{...original,isRetired:true}:original);
   const peak=ratingInfo(player).overall;
   const normal=normalizeAnswer(player.fullName)==='robert lewandowski'?88:peak;
   const base={...player,basePlayerId:player.id,cardEdition:'normal',cardOverall:normal};

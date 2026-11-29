@@ -39,3 +39,5 @@
 @media(prefers-reduced-motion:reduce){.walkout[data-step='3'][data-theme='rivals'] .walkout__stage .football-card{animation:none}}
 .walkout__country{display:grid;justify-items:center;gap:12px;min-width:min(230px,65vw)}.walkout__country span{font-size:clamp(14px,2vw,18px);font-weight:800;color:inherit;text-shadow:0 2px 6px #0008}.walkout__flag{width:min(230px,55vw);height:clamp(90px,24vw,150px);object-fit:contain}
 @media(pointer:coarse) and (orientation:landscape){.walkout{min-height:300px;padding:2rem 1rem}.walkout__flag{height:min(30vh,140px)}.walkout__stage{gap:.6rem}.walkout__replay{bottom:1rem}}
+.game-career .sim-slot[data-edition='normal'][data-retired='true']{background:radial-gradient(ellipse at 50% 30%,#fff,transparent 60%),linear-gradient(145deg,#f9fafc,#cbd5e1 62%,#fff);border-color:#c4cedb}
+.game-career .sim-slot[data-edition='normal'][data-retired='true'] strong,.game-career .sim-slot[data-edition='normal'][data-retired='true']>span,.game-career .sim-slot[data-edition='normal'][data-retired='true'] .sim-slot__rating{color:#182839;text-shadow:0 1px 3px #fff,0 0 5px #fff}
