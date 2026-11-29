@@ -25,6 +25,7 @@ export function useClubState(players,storageKey,userId){
   const timer=setTimeout(()=>{
    if(active)setStatus('saving');
    queue.current=queue.current.catch(()=>{}).then(async()=>{
+    if(serialized===lastSaved.current){if(active)setStatus('saved');return;}
     saving.current=true;
     try{
      if(!connected.current){
@@ -59,5 +60,17 @@ export function useClubState(players,storageKey,userId){
   const onVisible=()=>{if(!document.hidden)void refresh();};window.addEventListener('focus',refresh);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',onVisible);const timer=setInterval(refresh,15000);
   return()=>{active=false;clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',onVisible);};
  },[userId,ready,players,storageKey]);
- return {club,setClub,ready,status};
+ async function saveNow(snapshot){
+  if(!userId||!ready||!connected.current||version.current===undefined)throw Object.assign(new Error('unavailable'),{code:'unavailable'});
+  const serialized=JSON.stringify(snapshot);
+  const pending=queue.current.catch(()=>{}).then(async()=>{
+   if(!connected.current)throw Object.assign(new Error('unavailable'),{code:'unavailable'});
+   if(lastSaved.current===serialized)return;
+   saving.current=true;setStatus('saving');
+   try{const result=await accountApi('club-save',{club:JSON.parse(serialized),expectedUpdated:version.current});version.current=result.updated;lastSaved.current=serialized;setStatus('saved');}
+   catch(error){connected.current=false;setStatus('offline');throw error;}finally{saving.current=false;}
+  });
+  queue.current=pending;return pending;
+ }
+ return {club,setClub,ready,status,saveNow};
 }

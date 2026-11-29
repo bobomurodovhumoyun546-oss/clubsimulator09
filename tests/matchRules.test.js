@@ -120,3 +120,11 @@ test('manual corners and free kicks select the actual taker and allow the player
   assert.equal(s.setPiece,null);assert.ok(s.rulesLog.some(e=>e.type==='restartTaken'&&e.kind===kind));
  }
 });
+
+test('online corner and free kick give control of the taker to the correct team',()=>{
+ for(const team of [0,1])for(const kind of ['corner','freeKick']){
+  const s=create();s.mode='manual';s.networkInputs=[{},{}];s.selectedByTeam=[1,12];
+  awardRestart(s,kind,team,team===0?90:15,kind==='corner'?1:34);const taker=s.setPiece.taker;
+  ready(s);assert.equal(s.owner,taker);assert.equal(s.selectedByTeam[team],taker);
+ }
+});

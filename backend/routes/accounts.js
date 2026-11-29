@@ -6,6 +6,7 @@ import {listGifts,claimGift} from '../utils/gifts.js';
 import {saveResult} from '../utils/resultStore.js';
 import {redeemPromoCode} from '../utils/promoCodes.js';
 import {createFriendsRouter} from './friends.js';
+import {createPersistentOnlineMatches} from '../utils/persistentOnlineMatches.js';
 import { Router } from 'express';
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import { hashPassword, verifyPassword } from '../utils/passwords.js';
@@ -122,12 +123,8 @@ export function createAccountRouter(db=openAccountStore(),options={}) {
     if(result.error)return res.status(result.status).json({code:result.error});
     res.json({redeemed:true,grant:result.grant});
   });
-  if(options.serverless){
-    router.onlineMatches={close(){}};
-    router.use('/friends',(req,res)=>res.status(503).json({code:'unavailable'}));
-  }else{
-    const friends=createFriendsRouter(db,options);router.onlineMatches=friends.onlineMatches;router.use('/friends',friends);
-  }
+  const onlineMatches=options.onlineMatches||(options.serverless?createPersistentOnlineMatches(db,options.onlineOptions):undefined);
+  const friends=createFriendsRouter(db,{...options,onlineMatches});router.onlineMatches=friends.onlineMatches;router.use('/friends',friends);
   router.get('/club-save',async (req,res)=>{const row=(await db.prepare('SELECT state,updated FROM club_saves WHERE user_id=?').get(req.account.id));res.json({club:row?JSON.parse(row.state):null,updated:row?.updated||null});});
   router.post('/club-save',async (req,res)=>{
     const club=req.body?.club;

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createAccountRouter} from './routes/accounts.js';
 import {openRemoteAccountStore} from './utils/remoteAccountStore.js';
 
-export function createVercelApp({openStore = openRemoteAccountStore} = {}) {
+export function createVercelApp({openStore = openRemoteAccountStore, onlineOptions} = {}) {
   const app = express();
   let routerPromise;
   app.disable('x-powered-by');
@@ -13,7 +13,7 @@ export function createVercelApp({openStore = openRemoteAccountStore} = {}) {
     service: 'club-simulator',
     accountStorage: 'turso',
     configured: Boolean(process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN),
-    features: {friends: false, onlineMatches: false},
+    features: {friends: true, onlineMatches: true},
   }));
   app.get('/api/players', (req, res) => {
     const players = JSON.parse(readFileSync(new URL('../public/game-data/players.json', import.meta.url), 'utf8'));
@@ -21,7 +21,7 @@ export function createVercelApp({openStore = openRemoteAccountStore} = {}) {
   });
   app.use('/api/auth', async (req, res, next) => {
     // Share initialization in a warm instance; retry after a connection failure.
-    routerPromise ??= openStore().then(db => createAccountRouter(db, {serverless: true})).catch(error => {
+    routerPromise ??= openStore().then(db => createAccountRouter(db, {serverless: true, onlineOptions})).catch(error => {
       routerPromise = undefined;
       throw error;
     });

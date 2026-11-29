@@ -23,6 +23,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username COLLATE NOCAS
     CREATE TABLE IF NOT EXISTS friend_invites(id TEXT PRIMARY KEY,host TEXT NOT NULL REFERENCES users(id),guest TEXT NOT NULL REFERENCES users(id),status TEXT NOT NULL,created INTEGER NOT NULL,expires INTEGER NOT NULL,match_id TEXT);
     CREATE INDEX IF NOT EXISTS friend_invites_users ON friend_invites(host,guest,status);
     CREATE TABLE IF NOT EXISTS friend_matches(id TEXT PRIMARY KEY,host TEXT NOT NULL REFERENCES users(id),guest TEXT NOT NULL REFERENCES users(id),status TEXT NOT NULL,created INTEGER NOT NULL,score TEXT,reason TEXT);
+    CREATE TABLE IF NOT EXISTS friend_match_rooms(id TEXT PRIMARY KEY REFERENCES friend_matches(id),room TEXT NOT NULL,revision INTEGER NOT NULL DEFAULT 0,updated INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS friend_presence(user_id TEXT PRIMARY KEY REFERENCES users(id),seen INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS friend_match_slots(user_id TEXT PRIMARY KEY REFERENCES users(id),match_id TEXT NOT NULL,updated INTEGER NOT NULL);
 `;
 
 export const accountSchema = coreSchema + friendsSchema;

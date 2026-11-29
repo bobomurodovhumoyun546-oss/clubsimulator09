@@ -11,11 +11,11 @@ export default function OnlineMatch({matchId,onClose}){
  const {language}=useLanguage(),w=friendCopy(language);
  const host=useRef(null),controls=useRef({online:true,zoom:1.344,graphics:'high',fps:60,camera:'broadcast',timeOfDay:'day',weather:'clear',shotAim:0}),engine=useRef(null);
  const [view,setView]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[charge,setCharge]=useState(0);
- useEffect(()=>{let active=true,game,timer,busy=false,seq=Date.now(),actions=[],input={x:0,y:0};const c=controls.current;
+ useEffect(()=>{let active=true,game,timer,busy=false,seq=Date.now(),actions=[],input={x:0,y:0},pendingPacket=null;const c=controls.current;
   c.sendInput=(next,events)=>{input=next;actions.push(...events);actions=actions.slice(-8);};
   function apply(data){if(!active)return;Object.assign(engine.current,data.state);setView({names:data.names,team:data.team,score:data.state.score,minute:data.state.minute,paused:data.state.paused,finished:data.state.finished,notice:data.state.noticeTime>0?data.state.notice:'',player:data.state.players[data.state.selected],reason:data.reason});}
-  async function sync(){if(busy||!active)return;busy=true;const sent=actions.splice(0);try{const data=await accountApi('friends/match/'+matchId+'/input',{...input,seq:++seq,actions:sent});apply(data);if(active)setError('');}catch{if(active)setError('reconnecting');}finally{busy=false;}}
-  accountApi('friends/match/'+matchId+'/join',{}).then(data=>{if(!active)return;engine.current={...data.state};apply(data);game=mountMatch(host.current,engine.current,controls,setCharge,()=>setError('graphicsError'));setLoading(false);timer=setInterval(sync,80);void sync();}).catch(()=>{if(active){setLoading(false);setError('connectionFailed');}});
+  async function sync(){if(busy||!active)return;busy=true;pendingPacket ||= {...input,seq:++seq,actions:actions.splice(0)};try{const data=await accountApi('friends/match/'+matchId+'/input',pendingPacket);pendingPacket=null;apply(data);if(active)setError('');}catch{if(active)setError('reconnecting');}finally{busy=false;}}
+  accountApi('friends/match/'+matchId+'/join',{}).then(data=>{if(!active)return;engine.current={...data.state};apply(data);game=mountMatch(host.current,engine.current,controls,setCharge,()=>setError('graphicsError'));setLoading(false);timer=setInterval(sync,200);void sync();}).catch(()=>{if(active){setLoading(false);setError('connectionFailed');}});
   return()=>{active=false;clearInterval(timer);game?.destroy();delete c.sendInput;};
  },[matchId]);
  async function leave(){if(view?.finished||!engine.current){onClose();return;}if(!window.confirm(w.leaveConfirm))return;try{await accountApi('friends/match/'+matchId+'/leave',{});onClose();}catch{setError('leaveError');}}
