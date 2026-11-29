@@ -115,7 +115,7 @@ export function updateFootballer(figure,player,time,dt,index=0){
   else if(style==='salute'){target.raise1=2;target.arm1=-.8;target.fore1=-1.9;}
   else target.height=Math.abs(Math.sin(time*5))*.08;
  }
- if(state==='dive'){target.roll=1.25*(visual?.rollSign||1);target.height=-.65;target.raise=2.5;target.arm0=-.6;target.arm1=-.6;}
+ if(state==='dive'){const phase=visual.until-time>.5?1:THREE.MathUtils.clamp(1-(visual.until-time)/.5,0,1),reach=Math.sin(Math.min(1,phase*1.4)*Math.PI*.5);target.roll=1.25*reach*(visual?.rollSign||1);target.height=-.65*reach;target.raise=2.5*reach;target.arm0=-.8;target.arm1=-.8;target.fore0=-.35;target.fore1=-.35;target.leg0=.35*reach;target.leg1=-.55*reach;target.knee0=.5*reach;}
  if(state==='throw'){target.raise=2.6;target.fore0=-1;target.fore1=-1;}
  if(state==='yellow'||state==='red'){target.raise1=2.7;target.arm1=-.1;}
  if(state==='whistle'){target.arm1=-1.2;target.fore1=-1.3;}

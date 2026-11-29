@@ -108,3 +108,15 @@ test('first WASD press starts a fresh match and moves on the first simulation ti
 test('selected match duration controls the clock and half-time boundary',()=>{
  for(const seconds of [2,4,10]){const s=create();s.minuteSeconds=seconds;assert.equal(advanceClock(s,seconds*20),false);assert.equal(s.minute,20);assert.equal(advanceClock(s,seconds*25),true);assert.equal(s.minute,45);}
 });
+
+test('manual corners and free kicks select the actual taker and allow the player to choose the kick',()=>{
+ for(const kind of ['corner','freeKick']){
+  const s=create();s.mode='manual';s.selected=1;awardRestart(s,kind,0,kind==='corner'?104.65:82,kind==='corner'?.35:34);const taker=s.setPiece.taker;ready(s);
+  assert.equal(s.selected,taker);assert.equal(s.owner,taker);
+  if(kind==='corner')assert.ok(s.players.filter(p=>p.team===0&&p.role!=='GK'&&p!==s.players[taker]&&p.x>85).length>=3);
+  for(let i=0;i<120;i++)stepEngine(s,.05,{},()=>.5);
+  assert.ok(s.setPiece,kind+' remains available for manual choice');
+  assert.equal(kick(s,kind==='corner'?'long':'shot',.7,{y:-1},()=>.5),true);
+  assert.equal(s.setPiece,null);assert.ok(s.rulesLog.some(e=>e.type==='restartTaken'&&e.kind===kind));
+ }
+});

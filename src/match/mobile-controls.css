@@ -8,3 +8,12 @@
 @media(pointer:coarse),(max-width:900px){.pm-mobile-controls{display:flex}.pm-canvas{height:clamp(360px,65svh,850px)}.pm-stage{isolation:isolate}.pm-bottom{padding:10px 14px}.pm-visual-settings{gap:5px}.pm-3d-label{font-size:9px}}
 @media(max-width:420px){.pm-mobile-controls{left:8px;right:8px}.pm-joystick{width:108px;height:108px}.pm-mobile-primary{grid-template-columns:repeat(2,62px);gap:7px}.pm-mobile-primary .pm-touch-action{width:62px;height:55px}.pm-mobile-secondary .pm-touch-action{font-size:9px;padding:5px 7px}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.pm-canvas{height:max(260px,calc(100svh - 100px))}.pm-top{padding:5px 12px}.pm-top h2{font-size:12px}.pm-score{padding:4px 12px}.pm-score strong{font-size:20px}.pm-visual-settings{display:none}.pm-toolbar{padding:4px 10px}.pm-joystick{width:106px;height:106px}.pm-mobile-primary .pm-touch-action{height:52px}.pm-mobile-controls{bottom:8px}}
+/* Thumb-friendly football controls: joystick on the left, diamond actions on the right. */
+.pm-mobile-primary{position:relative;display:block;width:190px;height:150px}
+.pm-mobile-primary .pm-touch-action{position:absolute;width:65px;height:65px;border-radius:50%;background:linear-gradient(145deg,#2e4859d9,#102431ed);border:1px solid #dceaff9c;color:#fff;font-size:10px;box-shadow:inset 0 1px 4px #fff4,0 4px 12px #0008}
+.pm-mobile-primary .pm-touch-action--shoot{right:4px;top:0;background:linear-gradient(145deg,#b2dc52ed,#639c25ed);color:#102417;border-color:#dbffae}
+.pm-mobile-primary .pm-touch-action--through{right:75px;top:31px}
+.pm-mobile-primary .pm-touch-action--pass{right:25px;top:76px}
+.pm-mobile-primary .pm-touch-action--sprint{right:112px;top:85px;width:74px;height:58px;border-radius:30px}
+.pm-mobile-secondary{max-width:240px}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.pm-mobile-primary{width:175px;height:130px}.pm-mobile-primary .pm-touch-action{width:55px;height:55px}.pm-mobile-primary .pm-touch-action--through{right:67px;top:23px}.pm-mobile-primary .pm-touch-action--pass{right:23px;top:65px}.pm-mobile-primary .pm-touch-action--sprint{right:103px;top:73px;width:67px;height:51px}}

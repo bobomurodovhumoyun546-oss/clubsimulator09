@@ -82,12 +82,12 @@ function setPieceTick(s,dt,input,random){
  const piece=s.setPiece;if(!piece)return false;input=s.networkInputs?.[piece.team]||input;applySubstitutions(s);accountStoppage(s,dt);piece.wait-=dt;
  if(piece.kind==='kickoff'&&(piece.team===0||s.networkInputs)&&s.mode!=='auto'&&Math.hypot(input.x||0,input.y||0)>.1)piece.wait=0;
  if(piece.wait>0)return true;
- if(!piece.ready){piece.ready=true;s.owner=piece.taker;const p=s.players[piece.taker];p.x=piece.x-attackDirection(s,p.team)*.9;p.y=piece.y;}
+ if(!piece.ready){piece.ready=true;s.owner=piece.taker;if(piece.team===0&&s.mode!=='auto'&&!s.networkInputs)s.selected=piece.taker;const p=s.players[piece.taker];p.x=piece.x-attackDirection(s,p.team)*.9;p.y=piece.y;}
  piece.age+=dt;
  if(piece.kind==='penalty'&&piece.team===1&&s.mode!=='auto'){const keeper=s.players.find(p=>active(p)&&p.team===0&&p.role==='GK');if(keeper)keeper.y=clamp(keeper.y+(input.y||0)*5*dt,27.4,40.6);}
  const manual=(piece.team===0||s.networkInputs)&&s.mode!=='auto';
  if(manual&&piece.kind==='kickoff'&&Math.hypot(input.x||0,input.y||0)>.1){return !kick(s,'pass',.6,{},random);}
- if(piece.age>=(manual?5:.5)){const shot=piece.kind==='penalty'||piece.kind==='freeKick'&&Math.abs(piece.x-(attackDirection(s,piece.team)>0?105:0))<30;kick(s,shot?'shot':piece.kind==='corner'||piece.kind==='goalKick'?'long':'pass',.7,{},random);}
+ if(piece.age>=(manual?(piece.kind==='corner'||piece.kind==='freeKick'?15:5):.5)){const shot=piece.kind==='penalty'||piece.kind==='freeKick'&&Math.abs(piece.x-(attackDirection(s,piece.team)>0?105:0))<30;kick(s,shot?'shot':piece.kind==='corner'||piece.kind==='goalKick'?'long':'pass',.7,{},random);}
  return true;
 }
 function receiveBall(s,index){

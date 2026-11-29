@@ -35,6 +35,12 @@ export function awardRestart(s,kind,team,x,y,details={}){
   if(p.team!==team&&distance<minimum){const angle=Math.atan2(p.y-y,p.x-x)||Math.PI/2;p.x=clamp(x+Math.cos(angle)*(minimum+.3),.8,104.2);p.y=clamp(y+Math.sin(angle)*(minimum+.3),.8,67.2);}
   if(kind==='goalKick'&&p.team!==team&&inPenaltyArea(s,team,p.x,p.y))p.x=ownGoalX(s,team)+dir*18;
  });
+ if(kind==='corner'){
+  const attackers=available.filter(({p})=>p!==taker.p&&p.role!=='GK').sort((a,b)=>dir*(b.p.x-a.p.x)).slice(0,4);
+  const defenders=s.players.filter(p=>active(p)&&p.team!==team&&p.role!=='GK').sort((a,b)=>Math.abs(a.x-(dir>0?105:0))-Math.abs(b.x-(dir>0?105:0))).slice(0,4);
+  attackers.forEach(({p},i)=>{p.x=dir>0?96-i*2:9+i*2;p.y=28+i*4;});
+  defenders.forEach((p,i)=>{p.x=dir>0?98-i*2:7+i*2;p.y=28+i*4;});
+ }
  taker.p.x=x-dir*.9;taker.p.y=y;taker.p.cooldown=0;
  if(kind==='kickoff'){const partner=available.find(({p})=>p!==taker.p&&p.role!=='GK');if(partner){partner.p.x=x-dir*4;partner.p.y=y;}} 
  if(kind==='freeKick'||kind==='indirect'){
