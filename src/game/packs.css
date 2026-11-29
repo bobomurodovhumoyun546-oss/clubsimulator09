@@ -37,3 +37,5 @@
 .walkout[data-theme='rivals']{background:radial-gradient(ellipse at 50% 100%,#fff5,transparent 50%),linear-gradient(105deg,#9b162d,#430a21 48%,#081942 52%,#2763bb);isolation:isolate}
 @media(max-width:500px){.walkout__replay{bottom:4.5rem}}
 @media(prefers-reduced-motion:reduce){.walkout[data-step='3'][data-theme='rivals'] .walkout__stage .football-card{animation:none}}
+.walkout__country{display:grid;justify-items:center;gap:12px;min-width:min(230px,65vw)}.walkout__country span{font-size:clamp(14px,2vw,18px);font-weight:800;color:inherit;text-shadow:0 2px 6px #0008}.walkout__flag{width:min(230px,55vw);height:clamp(90px,24vw,150px);object-fit:contain}
+@media(pointer:coarse) and (orientation:landscape){.walkout{min-height:300px;padding:2rem 1rem}.walkout__flag{height:min(30vh,140px)}.walkout__stage{gap:.6rem}.walkout__replay{bottom:1rem}}

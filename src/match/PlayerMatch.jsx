@@ -29,7 +29,7 @@ export default function PlayerMatch({club,players,roles,preview,onComplete,onClo
   // Match setup is captured once, controls mutate the running engine without remounting it.
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[started]);
- useEffect(()=>{const element=shell.current;return()=>{screen.orientation?.unlock?.();if(document.fullscreenElement===element)document.exitFullscreen?.().catch(()=>{});};},[]);
+ useEffect(()=>{const element=shell.current;return()=>{if(!(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone))screen.orientation?.unlock?.();if(document.fullscreenElement===element)document.exitFullscreen?.().catch(()=>{});};},[]);
  async function startMatch(){
   if(window.matchMedia('(pointer: coarse)').matches){try{if(shell.current?.requestFullscreen)await shell.current.requestFullscreen();}catch{/* Some mobile browsers do not support fullscreen. */}try{await screen.orientation?.lock?.('landscape');}catch{/* Show a rotation hint when locking is unavailable. */}}
   setStarted(true);
