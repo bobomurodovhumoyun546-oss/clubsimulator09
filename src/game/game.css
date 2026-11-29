@@ -43,3 +43,8 @@ body{font-family:Inter,'Segoe UI',Arial,sans-serif;letter-spacing:-.015em;backgr
 .game-career .sim-command .text-lime-400{color:var(--game-accent)!important}
 :root[data-theme="light"] .game-career .sim-command{border-color:var(--line)}
 :root[data-theme="light"] .game-career .sim-command h2,:root[data-theme="light"] .game-career .sim-command dl{color:var(--game-ink)}
+/* Keep the complete FC Sim crest visible in the header, sign-in and packs. */
+.game-logo{object-fit:contain}
+.game-toolbar .game-crest,.game-toolbar .game-logo{width:55px;height:55px}
+.game-auth__story>.game-crest,.game-auth__story .game-logo{width:90px;height:90px}
+@media(max-width:700px){.game-toolbar .game-crest,.game-toolbar .game-logo{width:46px;height:46px}}
