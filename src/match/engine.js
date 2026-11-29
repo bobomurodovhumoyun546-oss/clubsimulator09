@@ -124,7 +124,7 @@ export function stepEngine(s,dt,input={},random=Math.random){
    if(p.role==='GK'){
     const autoRush=(p.team===1||s.mode==='auto')&&owner?.team!==p.team&&Math.abs(s.ball.x-ownGoalX(s,p.team))<19&&Math.abs(s.ball.y-34)<19&&matchQuality(p,'spd')>=75;
     const positioning=keeperPosition(s,p,(playerInput.gk&&(p.team===0||s.networkInputs))||autoRush);tx=positioning.x;ty=positioning.y;
-    if(positioning.diving){p.shotReadAt??=s.time;if(s.time-p.shotReadAt<positioning.reaction)ty=p.y;else{p.visual={kind:'dive',until:s.time+.22,vx:dir,vy:0,rollSign:Math.sign(ty-p.y)*dir};sprint=true;}}
+    if(positioning.diving){p.shotReadAt??=s.time;if(s.time-p.shotReadAt<positioning.reaction)ty=p.y;else{p.visual={kind:'dive',until:s.time+.45,vx:dir,vy:0,rollSign:(Math.sign(ty-p.y)||Math.sign(s.ball.vy)||1)*dir};sprint=true;}}
     else p.shotReadAt=null;
     if(owner===p&&p.cooldown===0&&(!p.handling||p.holdTime>1.4)){kick(s,p.handling?'shot':'long',.6,{},random);p.cooldown=1;}
    }
@@ -143,7 +143,7 @@ export function stepEngine(s,dt,input={},random=Math.random){
   }
   const tactics=p.team===0?tacticModifiers(s.advancedTactics):tacticModifiers(defaultTactics),conditions=weatherModifiers(s.weather);
   const norm=Math.hypot(dx,dy);if(norm>1){dx/=norm;dy/=norm;}
-  const difficultySpeed=p.team===1?({easy:.94,medium:1,hard:1.05,extrahard:1.1}[s.difficulty]||1):1;const speed=difficultySpeed*1.18*(3.3+matchQuality(p,p.role==='GK'?'spd':'pac')*.042)*(sprint&&p.stamina>5?1.45:1)*(p.stamina<20?.8:1),blend=1-Math.exp(-dt*(4+matchQuality(p,'dri')*.045)*conditions.grip);p.vx+=(dx*speed-p.vx)*blend;p.vy+=(dy*speed-p.vy)*blend;const motion=owner===p?skillMotion(p,s.time):null;if(motion){p.vx=motion.vx;p.vy=motion.vy;}if(heldKeeper===p){p.vx=0;p.vy=0;}p.x=clamp(p.x+p.vx*dt,.4,104.6);p.y=clamp(p.y+p.vy*dt,.4,67.6);p.stamina=clamp(p.stamina+dt*(norm>.1?(sprint?-.20:-.035)*tactics.fatigue*conditions.fatigue:.22),0,100);
+  const difficultySpeed=p.team===1?({easy:.94,medium:1,hard:1.05,extrahard:1.1}[s.difficulty]||1):1;const speed=difficultySpeed*1.18/1.2*(3.3+matchQuality(p,p.role==='GK'?'spd':'pac')*.042)*(sprint&&p.stamina>5?1.45:1)*(p.stamina<20?.8:1),blend=1-Math.exp(-dt*(4+matchQuality(p,'dri')*.045)*conditions.grip);p.vx+=(dx*speed-p.vx)*blend;p.vy+=(dy*speed-p.vy)*blend;const motion=owner===p?skillMotion(p,s.time):null;if(motion){p.vx=motion.vx;p.vy=motion.vy;}if(heldKeeper===p){p.vx=0;p.vy=0;}p.x=clamp(p.x+p.vx*dt,.4,104.6);p.y=clamp(p.y+p.vy*dt,.4,67.6);p.stamina=clamp(p.stamina+dt*(norm>.1?(sprint?-.20:-.035)*tactics.fatigue*conditions.fatigue:.22),0,100);
  }
  for(let i=0;i<s.players.length;i++)for(let j=i+1;j<s.players.length;j++){const a=s.players[i],b=s.players[j];if(!active(a)||!active(b))continue;const d=distance(a,b);if(d>0&&d<1.15){const push=(1.15-d)*.5,dx=(a.x-b.x)/d*push,dy=(a.y-b.y)/d*push;a.x+=dx;a.y+=dy;b.x-=dx;b.y-=dy;}}
  keepAreaClear(s);

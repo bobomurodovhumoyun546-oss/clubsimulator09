@@ -31,11 +31,11 @@ export function keeperPosition(s,p,rush=false){
   // Close the angle along the ball's actual lane, including after changing ends.
   const ahead=clamp((b.x-goal)*dir,3.2,16);
   const travel=clamp(Math.hypot(b.x-p.x,b.y-p.y)/12,0,.45);
-  return {x:goal+dir*ahead,y:clamp(b.y+b.vy*travel,14,54),diving:shot,reaction:.24-matchQuality(p,'ref')*.0015};
+  return {x:goal+dir*ahead,y:clamp(b.y+b.vy*travel,14,54),diving:shot,reaction:Math.max(.05,.20-matchQuality(p,'ref')*.0013)};
  }
  if(!shot)return {x,y:34,diving:false};
  const arrival=(p.x-b.x)/(b.vx||1),aim=b.y+b.vy*Math.max(0,arrival);
- return {x:p.x,y:clamp(aim,26.8,41.2),diving:arrival>=0&&arrival<1.3,reaction:.24-matchQuality(p,'ref')*.0015};
+ return {x:p.x,y:clamp(aim,26.8,41.2),diving:arrival>=0&&arrival<1.3,reaction:Math.max(.05,.20-matchQuality(p,'ref')*.0013)};
 }
 // Shot side is captured at release so keeper movement cannot change near-post detection.
 export function isNearPostShot(shot){
@@ -48,7 +48,7 @@ export function keeperSaveChances(p,speed,rushing=false,nearPost=false){
  const elite=clamp((Math.max(quality,p.ovr)-70)/40,0,1);
  // Reachable on-target shots: maximum quality has 70% / 85% save probability.
  // Pace makes lesser keepers less reliable; elite calibration stays explicit.
- let total=clamp(.4+elite*.3-(1-elite)*clamp((speed-35)/300,-.04,.1),.2,.7);
+ let total=clamp(.45+elite*.3-(1-elite)*clamp((speed-35)/300,-.04,.1),.2,.75);
  if(rushing)total+=.075+elite*.075;
  if(nearPost)total=Math.max(total,.8);
  const parry=.14;

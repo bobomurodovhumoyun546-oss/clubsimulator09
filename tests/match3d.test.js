@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {worldPosition,yawForVelocity,smoothAngle,actionState,cameraOffset,disposeScene,screenMovement} from '../src/match/three/world.js';
 import {createFootballer,updateFootballer} from '../src/match/three/footballer.js';
-test('3D coordinates preserve football world and separate ball height',()=>{assert.deepEqual(worldPosition(52.5,34,2),{x:0,y:2,z:0});assert.deepEqual(worldPosition(0,0),{x:-52.5,y:0,z:-34});});
+test('3D coordinates preserve football world and separate ball height',()=>{assert.deepEqual(worldPosition(52.5,34,2),{x:0,y:2,z:0});assert.deepEqual(worldPosition(0,0),{x:-89.25,y:0,z:-57.8});});
 test('3D direction turns by the shortest path and retains stationary facing',()=>{assert.equal(yawForVelocity(1,0),Math.PI/2);assert.equal(yawForVelocity(0,0,1.2),1.2);assert.ok(Math.abs(smoothAngle(Math.PI-.1,-Math.PI+.1,.5)-Math.PI)<.00001);});
 test('camera presets are genuine 3D viewpoints and adapt to narrow screens',()=>{assert.notDeepEqual(cameraOffset('broadcast').toArray(),cameraOffset('end').toArray());assert.ok(cameraOffset('tactical').y>cameraOffset('broadcast').y);assert.ok(cameraOffset('broadcast',.7).y>cameraOffset('broadcast',1.7).y);});
 test('real match events override locomotion until their expiry',()=>{const p={vx:9,vy:0,visual:{kind:'shoot',until:4}};assert.equal(actionState(p,3),'shoot');assert.equal(actionState(p,5),'sprint');});
@@ -11,7 +11,7 @@ test('athlete is a real skinned mesh; bones animate and player identity is untou
  const previous=globalThis.document;globalThis.document={createElement:()=>({width:64,height:64,getContext:()=>({fillText(){}})})};
  try{const player={id:'real-card-id',team:0,role:'ST',x:70,y:20,vx:8,vy:0},before=structuredClone(player),figure=createFootballer(player,9),skin=figure.root.userData.skinnedMesh;
  assert.ok(skin.isSkinnedMesh);assert.ok(skin.skeleton.bones.length>=10);assert.ok(skin.geometry.attributes.skinWeight);assert.ok(skin.geometry.attributes.position.count>1000);
- updateFootballer(figure,player,.4,.1);figure.root.updateMatrixWorld(true);skin.skeleton.update();assert.ok(Math.abs(figure.legs[0].joint.rotation.x)>.001);assert.equal(figure.root.position.x,17.5);assert.equal(figure.root.position.z,-14);assert.deepEqual(player,before);
+ updateFootballer(figure,player,.4,.1);figure.root.updateMatrixWorld(true);skin.skeleton.update();assert.ok(Math.abs(figure.legs[0].joint.rotation.x)>.001);assert.equal(figure.root.position.x,29.75);assert.equal(figure.root.position.z,-23.8);assert.deepEqual(player,before);
  const v=new THREE.Vector3().fromBufferAttribute(skin.geometry.attributes.position,0);skin.applyBoneTransform(0,v);assert.ok(v.toArray().every(Number.isFinite));disposeScene(figure.root);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
 });

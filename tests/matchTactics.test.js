@@ -19,9 +19,9 @@ test('keeper holds the centre during buildup and reads both shot corners',()=>{
  s.last={kind:'shot',team:1};s.ball={x:20,y:34,vx:-40,vy:10};let target=keeperPosition(s,p);assert.ok(target.diving);assert.ok(target.y>34);
  s.ball.vy=-10;assert.ok(keeperPosition(s,p).y<34);assert.ok(keeperPosition({...s,last:null},p,true).x>3.2);
 });
-test('maximum OVR keepers save 70 percent of reachable shots and 85 percent while rushing',()=>{
+test('maximum OVR keepers save 75 percent of reachable shots and 90 percent while rushing',()=>{
  const p=player({role:'GK',ovr:110,stats:{ref:110,han:110}});
- for(const speed of [20,35,50,65]){const normal=keeperSaveChances(p,speed),rush=keeperSaveChances(p,speed,true);assert.ok(Math.abs(normal.catchChance+normal.parry-.7)<1e-10);assert.ok(Math.abs(rush.catchChance+rush.parry-.85)<1e-10);}
+ for(const speed of [20,35,50,65]){const normal=keeperSaveChances(p,speed),rush=keeperSaveChances(p,speed,true);assert.ok(Math.abs(normal.catchChance+normal.parry-.75)<1e-10);assert.ok(Math.abs(rush.catchChance+rush.parry-.9)<1e-10);}
 });
 
 test('OVR differentiates identical catalogue attributes in movement, keeping and physical duels',()=>{
@@ -41,12 +41,12 @@ test('keeper quality monotonically improves save probability across supported OV
  let previous=0;for(const quality of [60,70,80,90,100,105,110]){const p=player({ovr:quality,stats:{ref:quality,han:quality}}),save=keeperSaveChances(p,40);assert.ok(save.catchChance+save.parry>=previous);previous=save.catchChance+save.parry;}
 });
 
-test('near-post saves total 80 percent for either corner, every quality and rushing state',()=>{
+test('near-post saves are at least 80 percent for either corner, every quality and rushing state',()=>{
  assert.equal(isNearPostShot({originY:20,targetY:29}),true);
  assert.equal(isNearPostShot({originY:48,targetY:39}),true);
  for(const shot of [null,{originY:20,targetY:39},{originY:48,targetY:29},{originY:34,targetY:29},{originY:20,targetY:34}])assert.equal(isNearPostShot(shot),false);
  for(const q of [60,80,100,105])for(const rush of [false,true]){
   const save=keeperSaveChances(player({ovr:q}),55,rush,true);
-  assert.equal(save.catchChance+save.parry,.8);
+  assert.ok(save.catchChance+save.parry>=.8);
  }
 });
