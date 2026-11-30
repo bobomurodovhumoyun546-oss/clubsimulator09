@@ -4,6 +4,8 @@ import {stepEngine,performSkill,kick,tackle,switchPlayer,clamp} from './engine';
 import {createMatchKeyboard,movementInput} from './keyboard.js';
 import {arrangeLabels} from './rendering';
 import {createFootballer,updateFootballer} from './three/footballer';
+import {createPlayerAssetManager} from './three/playerAssets';
+import {appearanceFor} from './three/playerAppearances';
 import {createStadium,createWeather} from './three/stadium3d';
 import {celebrationActive} from './presentation.js';
 import {cameraOffset,disposeScene,screenMovement,PITCH_SCALE} from './three/world';
@@ -21,7 +23,10 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
  const sun=new THREE.DirectionalLight(0xfff3da,3.0);sun.position.set(-30,65,28);sun.castShadow=!low;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-79*PITCH_SCALE,right:79*PITCH_SCALE,top:65*PITCH_SCALE,bottom:-65*PITCH_SCALE,near:.5,far:300});sun.shadow.bias=-.00025;sun.shadow.normalBias=.04;scene.add(sun);scene.add(sun.target);
  const stadiumRoot=new THREE.Group();stadiumRoot.scale.set(PITCH_SCALE,1,PITCH_SCALE);scene.add(stadiumRoot);
  const stadium=createStadium(stadiumRoot,low,state.kits?.[0]?.stadium),weather=createWeather(scene,low);weather.particles.scale.set(PITCH_SCALE,1,PITCH_SCALE);
- function makeFigure(p,i){const figure=createFootballer(p,i+1,state.kits?.[p.team]);scene.add(figure.root);const label=document.createElement('span');label.className='pm-3d-label';labelLayer.append(label);return {...figure,label,id:p.id,labelWidth:95};}
+ let disposed=false;const assetManager=createPlayerAssetManager();
+ function makeFigure(p,i){const figure=createFootballer(p,i+1,state.kits?.[p.team]);scene.add(figure.root);const label=document.createElement('span');label.className='pm-3d-label';labelLayer.append(label);const result={...figure,label,id:p.id,labelWidth:95,alive:true};const appearance=appearanceFor(p);if(appearance)assetManager.create(appearance).then(model=>{if(!model)return;if(disposed||!result.alive){model.dispose();return;}for(const child of result.root.children)child.visible=false;result.root.add(model.root);result.imported=model;}).catch(()=>{});return result;}
+ function removeFigure(figure){figure.alive=false;figure.imported?.dispose();scene.remove(figure.root);disposeScene(figure.root);figure.label.remove();}
+
  const figures=state.players.map(makeFigure),referee=createFootballer({id:'referee',team:0,role:'REF'},0);scene.add(referee.root);
  const offsideLine=new THREE.Mesh(new THREE.BoxGeometry(.07,.025,68*PITCH_SCALE),new THREE.MeshBasicMaterial({color:0xffaa3f,transparent:true,opacity:.8}));offsideLine.visible=false;scene.add(offsideLine);
  const refereeCard=new THREE.Mesh(new THREE.BoxGeometry(.17,.25,.025),new THREE.MeshBasicMaterial({color:0xffdf36}));refereeCard.visible=false;scene.add(refereeCard);
@@ -43,7 +48,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
  camera.position.copy(cameraOffset('broadcast',camera.aspect));camera.lookAt(target);orbit.target.copy(target);
  let puntHeld=false;
  let lastGraphics=controls.current.graphics;
- let charge=0,lastStamp=0,accumulator=0,frameTime=0,hudTime=0,labelTime=0,visualTime=0,cheer=0,lastScore=0,lastCamera='',disposed=false,lastNight=null,lastZoom=controls.current.zoom||1.12;
+ let charge=0,lastStamp=0,accumulator=0,frameTime=0,hudTime=0,labelTime=0,visualTime=0,cheer=0,lastScore=0,lastCamera='',lastNight=null,lastZoom=controls.current.zoom||1.12;
  function runInput(dt){const c=controls.current,input=movementInput(held,c);
   if(celebrationActive(state)){
    pressed.clear();released.clear();charge=0;
@@ -94,7 +99,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
  }
  function renderFrame(stamp){if(disposed)return;const elapsed=lastStamp?Math.min((stamp-lastStamp)/1000,.1):1/60;lastStamp=stamp;runInput(elapsed);if(!state.paused&&!state.finished)visualTime+=elapsed;frameTime+=elapsed;const interval=1/(controls.current.fps||60);if(frameTime<interval-.001)return;const dt=Math.min(frameTime,.1);frameTime=0;
   if(controls.current.graphics!==lastGraphics){lastGraphics=controls.current.graphics;const lowQuality=lastGraphics==='low';renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowQuality?1:1.5));renderer.shadowMap.enabled=!lowQuality;sun.castShadow=!lowQuality;resize();}
-  state.players.forEach((p,i)=>{let figure=figures[i];if(figure.id!==p.id){scene.remove(figure.root);disposeScene(figure.root);figure.label.remove();figure=makeFigure(p,i);figures[i]=figure;}figure.root.visible=!p.sentOff;shadows[i].visible=!p.sentOff;const blend=controls.current.online?1-Math.exp(-dt*22):1;figure.onlineX??=p.x;figure.onlineY??=p.y;figure.onlineX+=(p.x-figure.onlineX)*blend;figure.onlineY+=(p.y-figure.onlineY)*blend;const celebrating=celebrationActive(state),goalPosition=celebrating?state.celebration.positions?.[i]:null;updateFootballer(figure,{...p,x:goalPosition?.x??figure.onlineX,y:goalPosition?.y??figure.onlineY,vx:celebrating?0:p.vx,vy:celebrating?0:p.vy,skill:p.skill?{...p.skill,progress:(state.time-p.skill.start)/(p.skill.until-p.skill.start)}:null,visual:celebrating&&p.team===state.celebration.team?{kind:'celebrate',style:p.visual?.style,until:visualTime+.1}:p.visual?.until>state.time?{...p.visual,until:visualTime+.1}:undefined},visualTime,dt,i);shadows[i].position.set(figure.root.position.x,.025,figure.root.position.z);});
+  state.players.forEach((p,i)=>{let figure=figures[i];if(figure.id!==p.id){removeFigure(figure);figure=makeFigure(p,i);figures[i]=figure;}figure.root.visible=!p.sentOff;shadows[i].visible=!p.sentOff;const blend=controls.current.online?1-Math.exp(-dt*22):1;figure.onlineX??=p.x;figure.onlineY??=p.y;figure.onlineX+=(p.x-figure.onlineX)*blend;figure.onlineY+=(p.y-figure.onlineY)*blend;const celebrating=celebrationActive(state),goalPosition=celebrating?state.celebration.positions?.[i]:null;updateFootballer(figure,{...p,x:goalPosition?.x??figure.onlineX,y:goalPosition?.y??figure.onlineY,vx:celebrating?0:p.vx,vy:celebrating?0:p.vy,skill:p.skill?{...p.skill,progress:(state.time-p.skill.start)/(p.skill.until-p.skill.start)}:null,visual:celebrating&&p.team===state.celebration.team?{kind:'celebrate',style:p.visual?.style,until:visualTime+.1}:p.visual?.until>state.time?{...p.visual,until:visualTime+.1}:undefined},visualTime,dt,i);figure.imported?.update(p,state.time,dt);shadows[i].position.set(figure.root.position.x,.025,figure.root.position.z);});
   updateFootballer(referee,{x:52+(state.ball.x-52)*.32,y:23+(state.ball.y-34)*.25,vx:1.3,vy:0,visual:state.refereeSignal?.until>state.time?{kind:state.refereeSignal.kind,until:visualTime+.1}:null},visualTime,dt,22);
   offsideLine.visible=state.offsideLine?.until>state.time;if(offsideLine.visible)offsideLine.position.set((state.offsideLine.x-52.5)*PITCH_SCALE,.045,0);
   const signal=state.refereeSignal;refereeCard.visible=signal?.until>state.time&&['yellow','red'].includes(signal.kind);if(refereeCard.visible){refereeCard.material.color.setHex(signal.kind==='red'?0xff304c:0xffdf36);refereeCard.position.copy(referee.root.position);refereeCard.position.y=3.05;}
@@ -105,5 +110,5 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
   updateCamera(dt);labelTime+=dt;if(labelTime>.1){labelTime=0;labels();}renderer.render(scene,camera);hudTime+=dt;if(hudTime>.15){hudTime=0;onUpdate(charge);}
  }
  renderer.setAnimationLoop(renderFrame);parent.focus();
- return {destroy(){if(disposed)return;disposed=true;renderer.setAnimationLoop(null);observer.disconnect();orbit.dispose();keyboard.destroy();renderer.domElement.removeEventListener('pointerdown',focus);renderer.domElement.removeEventListener('webglcontextlost',contextLost);disposeScene(scene);renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();labelLayer.remove();}};
+ return {destroy(){if(disposed)return;disposed=true;renderer.setAnimationLoop(null);observer.disconnect();orbit.dispose();keyboard.destroy();for(const figure of figures){figure.alive=false;figure.imported?.dispose();}assetManager.dispose();renderer.domElement.removeEventListener('pointerdown',focus);renderer.domElement.removeEventListener('webglcontextlost',contextLost);disposeScene(scene);renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();labelLayer.remove();}};
 }
