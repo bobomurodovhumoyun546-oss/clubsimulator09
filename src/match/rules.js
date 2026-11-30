@@ -45,9 +45,13 @@ export function awardRestart(s,kind,team,x,y,details={}){
  taker.p.x=x-dir*.9;taker.p.y=y;taker.p.cooldown=0;
  if(kind==='kickoff'){const partner=available.find(({p})=>p!==taker.p&&p.role!=='GK');if(partner){partner.p.x=x-dir*4;partner.p.y=y;}} 
  if(kind==='freeKick'||kind==='indirect'){
-  const wall=s.players.filter(p=>active(p)&&p.team!==team&&p.role!=='GK').sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x)).slice(0,3);
-  wall.forEach((p,i)=>{p.x=clamp(x+dir*9.3,.8,104.2);p.y=clamp(y+(i-1)*1.3,.8,67.2);});
+  const goalX=dir>0?105:0,dx=goalX-x,dy=34-y,dist=Math.hypot(dx,dy)||1;
+  const towardX=dx/dist,towardY=dy/dist,wallDistance=9.5;
+  const wall=s.players.filter(p=>active(p)&&p.team!==team&&p.role!=='GK').sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,3);
+  wall.forEach((p,i)=>{const offset=(i-1)*1.25;p.x=clamp(x+towardX*wallDistance-towardY*offset,.8,104.2);p.y=clamp(y+towardY*wallDistance+towardX*offset,.8,67.2);});
+  s.setPiece.wall=wall.map(p=>p.id);
  }
+
  if(s.networkInputs)s.selectedByTeam[team]=taker.i;if(team===0&&s.mode!=='auto')s.selected=taker.i;
  if(kind==='penalty'&&team===1&&s.mode!=='auto'){const keeper=s.players.findIndex(p=>active(p)&&p.team===0&&p.role==='GK');if(keeper>=0)s.selected=keeper;}
  if(kind==='corner')s.stats[team].corners++;if(kind==='penalty')s.stats[team].penalties++;

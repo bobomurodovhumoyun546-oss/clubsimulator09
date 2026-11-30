@@ -32,3 +32,5 @@
  .pm-shell--playing>.pm-finish{position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
 }
 @media(pointer:coarse) and (orientation:portrait){.pm-shell--playing>.pm-rotate-hint{display:block;position:absolute;z-index:15;top:55px;left:50%;transform:translateX(-50%);background:#102632e8;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;text-align:center;pointer-events:none}}
+
+.pm-name-toggle{position:absolute;top:8px;left:8px;z-index:7;font-size:11px;touch-action:manipulation}

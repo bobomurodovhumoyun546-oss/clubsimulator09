@@ -21,6 +21,14 @@ test('last defender touch produces corner; last attacker touch produces goal kic
 test('whole-ball touchline crossing awards throw-in to the opposite last-touch team',()=>{const s=create();s.lastTouch={id:'p5',team:0};s.ball={x:48,y:68.1,z:0,vx:0,vy:4,vz:0};assert.equal(handleBoundary(s,{x:48,y:67.9,z:0},()=>{}),false);s.ball.y=68.4;handleBoundary(s,{x:48,y:68.1,z:0},()=>{});assert.equal(s.setPiece.kind,'throwIn');assert.equal(s.setPiece.team,1);});
 test('restart freezes movement/ball, excludes opponents, then actually restarts with a kick',()=>{const s=create();s.mode='auto';awardRestart(s,'freeKick',0,60,34);const before={...s.ball};stepEngine(s,.05,{x:1},()=>.5);assert.deepEqual(s.ball,before);assert.equal(kick(s,'shot'),false);for(let i=0;i<45;i++)stepEngine(s,.05,{},()=>.5);assert.equal(s.setPiece,null);assert.ok(s.rulesLog.some(e=>e.type==='restartTaken'));});
 test('free-kick wall is outside the exclusion radius for a central free kick',()=>{const s=create();awardRestart(s,'freeKick',0,70,34);for(const p of s.players.filter(p=>p.team===1))assert.ok(Math.hypot(p.x-70,p.y-34)>=9.15);});
+test('free kicks set the wall toward goal and launch an airborne curling shot',()=>{
+ const s=create();awardRestart(s,'freeKick',0,78,23);const piece=s.setPiece;
+ assert.equal(piece.wall.length,3);
+ for(const id of piece.wall){const p=s.players.find(p=>p.id===id);assert.ok(Math.hypot(p.x-78,p.y-23)>=9.15);assert.ok(p.y>23);}
+ piece.ready=true;s.owner=piece.taker;s.selected=piece.taker;
+ assert.equal(kick(s,'shot',.7,{aim:1},()=>.5),true);assert.ok(s.ball.vz>5);assert.notEqual(s.ball.curve,0);assert.equal(s.ball.wall.length,3);
+ const vy=s.ball.vy;stepEngine(s,1/60,{},()=>.5);assert.notEqual(s.ball.vy,vy);
+});
 test('direct throw-in and indirect free kick cannot score without another touch',()=>{for(const kind of ['throwIn','indirect']){const s=create();s.lastTouch={id:'p9',team:0};s.restartTouch={id:'p9',team:0,kind};s.ball={x:106,y:34,z:0,vx:20,vy:0,vz:0};handleBoundary(s,{x:104,y:34,z:0},()=>assert.fail('illegal direct goal'));assert.equal(s.setPiece.kind,'goalKick');assert.equal(s.score[0],0);}});
 test('a restart taker cannot touch the ball a second time before another player',()=>{const s=create();s.restartTouch={id:'p9',team:0,kind:'freeKick'};assert.equal(legalTouch(s,s.players[9]),false);assert.equal(s.setPiece.kind,'indirect');assert.equal(s.setPiece.team,1);});
 test('posts and crossbar rebound the ball and do not create goals',()=>{const s=create();s.lastTouch={id:'p9',team:0};s.ball={x:106,y:29.55,z:0,vx:25,vy:0,vz:0};handleBoundary(s,{x:104,y:29.55,z:0},()=>assert.fail('hit post'));assert.ok(s.ball.vx<0);assert.equal(s.score[0],0);assert.equal(s.setPiece,null);});

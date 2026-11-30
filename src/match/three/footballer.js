@@ -41,19 +41,19 @@ export function createFootballer(player,number=1,club={}){
  if(style!==0)mesh(head,new THREE.SphereGeometry(1,12,6,0,Math.PI*2,0,Math.PI*(style===1?.44:.57)),hair,[0,.025,-.013],[faceWidth*1.04,faceHeight*(style===2?1.25:.96),.111]);
  if(style===3){for(let n=0;n<5;n++)mesh(head,sphere,hair,[(n-2)*.037,.13,-.006],[.03,.042,.087]);}
  if(style===4)mesh(head,sphere,hair,[0,.075,-.105],[.077,.085,.056]);
+ const fallbackFace=new THREE.Group();head.add(fallbackFace);
  const eyeSpacing=.035+((seed>>>17)%8)*.002;
  const brow=material(0x30251e),lip=material(0x805449);
  for(const side of [-1,1]){
   mesh(head,sphere,skin,[side*faceWidth,-.01,0],[.02,.027+(seed%5)*.002,.016]);
-  if(player.portrait)continue;
-  mesh(head,sphere,material(0xe8e3d6),[side*eyeSpacing,.017,.099],[.016,.009,.008]);
-  mesh(head,sphere,material([0x38271b,0x314e42,0x496779][(seed>>>21)%3]),[side*eyeSpacing,.017,.106],[.007,.007,.004]);
-  const eyebrow=mesh(head,sphere,brow,[side*eyeSpacing,.039,.1],[.019,.005,.006]);eyebrow.rotation.z=side*((seed%5)-2)*.08;
+  mesh(fallbackFace,sphere,material(0xe8e3d6),[side*eyeSpacing,.017,.099],[.016,.009,.008]);
+  mesh(fallbackFace,sphere,material([0x38271b,0x314e42,0x496779][(seed>>>21)%3]),[side*eyeSpacing,.017,.106],[.007,.007,.004]);
+  const eyebrow=mesh(fallbackFace,sphere,brow,[side*eyeSpacing,.039,.1],[.019,.005,.006]);eyebrow.rotation.z=side*((seed%5)-2)*.08;
  }
- if(!player.portrait){
-  mesh(head,sphere,lip,[0,-.06,.101],[.024+(seed%6)*.002,.004,.006]);
-  if((seed>>>24)%3===0)mesh(head,new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI*.61,Math.PI*.37),hair,[0,-.006,.003],[faceWidth*1.015,faceHeight*.98,.108]);
-  mesh(head,sphere,skin,[0,-.012,.112],[.019+(seed%7)*.002,.023+((seed>>>7)%5)*.002,.02+((seed>>>11)%6)*.002]);
+ {
+  mesh(fallbackFace,sphere,lip,[0,-.06,.101],[.024+(seed%6)*.002,.004,.006]);
+  if((seed>>>24)%3===0)mesh(fallbackFace,new THREE.SphereGeometry(1,12,6,0,Math.PI*2,Math.PI*.61,Math.PI*.37),hair,[0,-.006,.003],[faceWidth*1.015,faceHeight*.98,.108]);
+  mesh(fallbackFace,sphere,skin,[0,-.012,.112],[.019+(seed%7)*.002,.023+((seed>>>7)%5)*.002,.02+((seed>>>11)%6)*.002]);
  }
  mesh(body,sphere,shorts,[0,.99,0],[.185,.13,.12]);
  // Subtle shirt hems and shoulder seams add depth without extra draw calls after rig baking.
@@ -85,7 +85,8 @@ export function createFootballer(player,number=1,club={}){
   const front=document.createElement('canvas');front.width=128;front.height=64;const paint=front.getContext('2d');paint.fillStyle=kit.text;paint.textAlign='center';paint.font='bold 12px Arial';drawKitBadge(paint,{...club,primary:kit.primary,secondary:kit.secondary});paint.fillStyle=kit.text;paint.font='bold 14px Arial';paint.fillText(kit.sponsor.slice(0,17).toUpperCase(),64,42);
   const print=new THREE.CanvasTexture(front);print.colorSpace=THREE.SRGBColorSpace;let printDisposed=false;print.addEventListener('dispose',()=>{printDisposed=true;});if(club.badgeTeamId)void loadKitBadge(club).then(image=>{if(!image||printDisposed)return;paint.clearRect(0,0,128,64);drawKitBadge(paint,{...club,primary:kit.primary,secondary:kit.secondary});paint.fillStyle=kit.text;paint.textAlign='center';paint.font='bold 14px Arial';paint.fillText(kit.sponsor.slice(0,17).toUpperCase(),64,42);print.needsUpdate=true;});const patch=new THREE.Mesh(new THREE.PlaneGeometry(.34,.18),new THREE.MeshBasicMaterial({map:print,transparent:true,depthWrite:false}));patch.position.set(0,1.32,.155);body.add(patch);
  }
- if(player.portrait)attachPortraitFace(head,player);
+ fallbackFace.traverse(object=>{if(object.isMesh)object.userData.unbakedFace=true;});
+ if(player.portrait)attachPortraitFace(head,player,{width:faceWidth,height:faceHeight,depth:.102+((seed>>>9)%9)*.002},fallbackFace);
  bakeRig(root);root.scale.setScalar(1.35);
  const figure={root,body,head,torso,arms,legs,yaw:player.team?-Math.PI/2:Math.PI/2,pose:'idle'};root.rotation.y=figure.yaw;return figure;
 }
@@ -130,7 +131,7 @@ export function updateFootballer(figure,player,time,dt,index=0){
 // while avoiding hundreds of separate body-part draw calls on mobile.
 function bakeRig(root){
  root.updateMatrixWorld(true);const bones=[],parts=[],originals=[];root.traverse(o=>{if(o.isBone)bones.push(o);});
- root.traverse(object=>{if(!object.isMesh||object.material.map||object.userData.portraitFace)return;const geometry=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();geometry.applyMatrix4(object.matrixWorld);const count=geometry.attributes.position.count,color=object.material.color,colors=new Float32Array(count*3),indices=new Uint16Array(count*4),weights=new Float32Array(count*4);let bone=object.parent;while(bone&&!bone.isBone)bone=bone.parent;const index=Math.max(0,bones.indexOf(bone));for(let i=0;i<count;i++){colors.set(geometry.attributes.color?[geometry.attributes.color.getX(i),geometry.attributes.color.getY(i),geometry.attributes.color.getZ(i)]:[color.r,color.g,color.b],i*3);indices[i*4]=index;weights[i*4]=1;}geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));geometry.setAttribute('skinIndex',new THREE.BufferAttribute(indices,4));geometry.setAttribute('skinWeight',new THREE.BufferAttribute(weights,4));parts.push(geometry);originals.push(object);});
+ root.traverse(object=>{if(!object.isMesh||object.material.map||object.userData.portraitFace||object.userData.unbakedFace)return;const geometry=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();geometry.applyMatrix4(object.matrixWorld);const count=geometry.attributes.position.count,color=object.material.color,colors=new Float32Array(count*3),indices=new Uint16Array(count*4),weights=new Float32Array(count*4);let bone=object.parent;while(bone&&!bone.isBone)bone=bone.parent;const index=Math.max(0,bones.indexOf(bone));for(let i=0;i<count;i++){colors.set(geometry.attributes.color?[geometry.attributes.color.getX(i),geometry.attributes.color.getY(i),geometry.attributes.color.getZ(i)]:[color.r,color.g,color.b],i*3);indices[i*4]=index;weights[i*4]=1;}geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));geometry.setAttribute('skinIndex',new THREE.BufferAttribute(indices,4));geometry.setAttribute('skinWeight',new THREE.BufferAttribute(weights,4));parts.push(geometry);originals.push(object);});
  const geometry=mergeGeometries(parts,false);parts.forEach(part=>part.dispose());originals.forEach(part=>part.removeFromParent());
  const mesh=new THREE.SkinnedMesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82}));mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;root.add(mesh);root.updateMatrixWorld(true);mesh.bind(new THREE.Skeleton(bones));root.userData.skinnedMesh=mesh;
 }

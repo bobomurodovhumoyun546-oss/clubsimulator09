@@ -50,9 +50,12 @@ export function kick(s,kind='pass',power=.6,input={},random=Math.random){
  if(kind!=='shot'&&piece?.kind!=='kickoff')ty+=(random()-.5)*Math.max(0,110-matchQuality(p,'pas'))*.085/(weatherModifiers(s.weather).pass*(p.team===0?tacticModifiers(s.advancedTactics).passing*(s.advancedTactics?.roles?.[p.id]==='creator'?1.025:1)*(.98+(s.pitchQuality||0)*.008):1));
  const speed=punt?34+clamp(power,0,1)*8:kind==='shot'?25+clamp(power,0,1)*(18+matchQuality(p,'sho')*.075):kind==='long'?30:kind==='through'?28:20;
  const origin=piece?{x:piece.x,y:piece.y}:{x:p.x+dir*.9,y:p.y};
- const length=Math.hypot(tx-origin.x,ty-origin.y)||1;
+ const freeKickShot=piece?.kind==='freeKick'&&kind==='shot';
+ const flight=freeKickShot?Math.max(.2,Math.hypot(tx-origin.x,ty-origin.y)/speed):0;
+ const curve=freeKickShot?-(target.side||1)*2:0;
+ const length=Math.hypot(tx-origin.x,ty-origin.y-(curve*flight*flight*.5))||1;
  snapshotOffside(s,p,['throwIn','corner','goalKick'].includes(piece?.kind));
- s.ball={x:origin.x,y:origin.y,vx:(tx-origin.x)/length*speed,vy:(ty-origin.y)/length*speed,z:punt?1.25:piece?.kind==='throwIn'?1.8:kind==='long'?1:0,vz:punt?9+clamp(power,0,1)*3:piece?.kind==='throwIn'?2.2:kind==='long'?7:kind==='shot'?.8+power*2.1:0};
+ s.ball={x:origin.x,y:origin.y,vx:(tx-origin.x)/length*speed,vy:(ty-origin.y-curve*flight*flight*.5)/length*speed,curve,wall:freeKickShot?piece.wall:undefined,z:punt?1.25:piece?.kind==='throwIn'?1.8:kind==='long'?1:0,vz:punt?9+clamp(power,0,1)*3:piece?.kind==='throwIn'?2.2:kind==='long'?7:freeKickShot?clamp(1.3/flight+4.9*flight,5.8,11):kind==='shot'?.8+power*2.1:0};
  s.last={id:p.id,name:p.name,team:p.team,kind};s.lastTouch=s.last;if(kind==='shot')s.lastShot={...s.last,assist:s.lastAssist,originX:origin.x,originY:origin.y,targetY:ty,distance:Math.hypot(tx-origin.x,ty-origin.y),shotType:piece?.kind==='freeKick'?'freeKick':Math.abs(tx-origin.x)>25?'longShot':'shot',difficulty:clamp(Math.hypot(tx-origin.x,ty-origin.y)/45,0,1)};
  if(piece){s.restartTouch={id:p.id,team:p.team,kind:piece.kind};if(piece.kind==='penalty'){s.penaltyInFlight=true;s.penaltyFlightTime=0;}ruleEvent(s,'restartTaken',{kind:piece.kind,team:p.team,playerId:p.id});s.setPiece=null;}
  p.handling=false;p.holdTime=0;p.skill=null;s.owner=null;p.cooldown=.5;p.visual={kind:punt?'punt':piece?.kind==='throwIn'?'throw':kind==='shot'?'shoot':'pass',until:s.time+.48,vx:s.ball.vx,vy:s.ball.vy};return true;
@@ -156,10 +159,11 @@ export function stepEngine(s,dt,input={},random=Math.random){
   if(current.handling&&current.role==='GK'&&inPenaltyArea(s,current.team,current.x,current.y)){current.holdTime=(current.holdTime||0)+dt;if(current.holdTime>8){ruleEvent(s,'keeperHolding',{team:current.team});awardRestart(s,'corner',1-current.team,ownGoalX(s,current.team),current.y<34?0:68);notify(s,'GOALKEEPER 8 SECONDS - CORNER');return;}}
   handleBoundary(s,previous,(team,last)=>goal(s,team,last));return;
  }
- b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=Math.max(0,b.z+b.vz*dt);b.vz-=9.8*dt;if(b.z===0&&b.vz<0)b.vz=-b.vz*.3;const friction=s.weather==='snow'?.48:s.weather==='rain'?.39:.42;b.vx*=Math.exp(-friction*dt);b.vy*=Math.exp(-friction*dt);if(s.weather==='wind')b.vy+=Math.sin(s.time*.5)*.25*dt;
+ b.vy+=(b.curve||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=Math.max(0,b.z+b.vz*dt);b.vz-=9.8*dt;if(b.z===0&&b.vz<0)b.vz=-b.vz*.3;const friction=s.weather==='snow'?.48:s.weather==='rain'?.39:.42;b.vx*=Math.exp(-friction*dt);b.vy*=Math.exp(-friction*dt);if(s.weather==='wind')b.vy+=Math.sin(s.time*.5)*.25*dt;
  if(handleBoundary(s,previous,(team,last)=>goal(s,team,last)))return;
- const candidates=s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.cooldown===0&&distance(p,b)<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?1.65:1.35)&&b.z<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?2.5:1.1)).sort((a,c)=>distance(a.p,b)-distance(c.p,b));
+ const candidates=s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.cooldown===0&&distance(p,b)<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?1.65:1.35)&&b.z<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?2.5:b.wall?.includes(p.id)?1.85:1.1)).sort((a,c)=>distance(a.p,b)-distance(c.p,b));
  const hit=candidates[0];if(!hit)return;
+ if(b.wall?.includes(hit.p.id)&&hit.p.team!==s.last?.team){if(!legalTouch(s,hit.p,{controlled:false}))return;s.lastTouch={id:hit.p.id,name:hit.p.name,team:hit.p.team,kind:'deflection'};b.vx*=-.3;b.vy+=(random()-.5)*5;b.vz=Math.max(1,b.vz*.4);b.curve=0;b.wall=null;hit.p.cooldown=.5;return;}
  const keeper=hit.p.role==='GK'&&inPenaltyArea(s,hit.p.team,hit.p.x,hit.p.y),shot=s.last?.kind==='shot';
  if(keeper&&shot){hit.p.visual={kind:'dive',until:s.time+.5,vx:attackDirection(s,hit.p.team),vy:0,rollSign:Math.sign(b.y-hit.p.y)*attackDirection(s,hit.p.team)||1};
   const roll=random(),{catchChance,parry}=keeperSaveChances(hit.p,Math.hypot(b.vx,b.vy),Math.abs(hit.p.x-ownGoalX(s,hit.p.team))>7,isNearPostShot(s.lastShot));

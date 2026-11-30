@@ -86,6 +86,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
   lastZoom=zoom;lastCamera=mode;camera.updateMatrixWorld();
  }
  function labels(){const c=controls.current,width=parent.clientWidth,height=parent.clientHeight,items=[];
+  if(c.showNames===false){for(const f of figures)f.label.style.display='none';return;}
   figures.forEach((f,i)=>{const p=state.players[i],text=p.name+(c.ovr?` · ${p.ovr}`:'');if(f.label.textContent!==text){f.label.textContent=text;f.labelWidth=f.label.offsetWidth||95;}
    f.label.classList.toggle('is-selected',i===state.selected&&state.mode!=='auto');screenPoint.copy(f.root.position);screenPoint.y=2.85;screenPoint.project(camera);const visible=screenPoint.z>-1&&screenPoint.z<1&&Math.abs(screenPoint.x)<1.15&&Math.abs(screenPoint.y)<1.1;f.label.style.display=visible&&!p.sentOff?'block':'none';if(visible&&!p.sentOff)items.push({i,x:(screenPoint.x*.5+.5)*width,y:(-.5*screenPoint.y+.5)*height,width:f.labelWidth,selected:i===state.selected});
   });
