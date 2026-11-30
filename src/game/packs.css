@@ -76,3 +76,5 @@
 .walkout[data-theme='rivals'] .walkout__horizon{background:radial-gradient(ellipse at 25% 48%,#ff4a5c88,transparent 42%),radial-gradient(ellipse at 75% 40%,#4f9dff99,transparent 42%),linear-gradient(180deg,#02050d70,transparent 50%,#02030a80)}
 @keyframes walkout-background-drift{0%{transform:translate3d(-15%,-7%,0) scale(1)}50%{transform:translate3d(3%,6%,0) scale(1.18)}100%{transform:translate3d(15%,-7%,0) scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.walkout__horizon{animation:none;will-change:auto}}
+
+.pack-room__pending{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 16px;border:1px solid #e6bd7270;border-radius:10px;background:#e6bd7218;color:var(--game-accent);font-size:13px;font-weight:700}.pack-room__pending button{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #e6bd7270;border-radius:7px;background:#111b24;color:#f6d78d;white-space:nowrap;cursor:pointer}.pack-room__pending button:focus-visible{outline:2px solid #f6d78d;outline-offset:3px}@media(max-width:500px){.pack-room__pending{align-items:flex-start;flex-direction:column;font-size:12px}}
