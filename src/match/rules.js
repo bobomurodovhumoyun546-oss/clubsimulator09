@@ -1,4 +1,5 @@
-﻿// A deterministic football rules layer. Coordinates remain metres, X is goal-to-goal.
+export const GOAL_HALF_WIDTH=4.5;
+// A deterministic football rules layer. Coordinates remain metres, X is goal-to-goal.
 export const BALL_RADIUS=.23;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const active=p=>!p.sentOff;
@@ -105,9 +106,9 @@ export function handleBoundary(s,previous,onGoal){
  const last=s.lastTouch||s.last;
  if(exit.kind==='touchline'){awardRestart(s,'throwIn',last?1-last.team:0,clamp(exit.x,.35,104.65),exit.y<0?.35:67.65);return true;}
  const right=exit.x>50,scoringTeam=attackDirection(s,0)===(right?1:-1)?0:1,defendingTeam=1-scoringTeam;
- const inMouth=exit.y>=27+BALL_RADIUS&&exit.y<=41-BALL_RADIUS&&exit.z+BALL_RADIUS<=2.5;
- const post=(Math.abs(exit.y-27)<BALL_RADIUS+.08||Math.abs(exit.y-41)<BALL_RADIUS+.08)&&exit.z<2.7;
- const bar=exit.y>27&&exit.y<41&&Math.abs(exit.z-2.5)<BALL_RADIUS;
+ const inMouth=exit.y>=34-GOAL_HALF_WIDTH+BALL_RADIUS&&exit.y<=34+GOAL_HALF_WIDTH-BALL_RADIUS&&exit.z+BALL_RADIUS<=2.5;
+ const post=(Math.abs(exit.y-(34-GOAL_HALF_WIDTH))<BALL_RADIUS+.08||Math.abs(exit.y-(34+GOAL_HALF_WIDTH))<BALL_RADIUS+.08)&&exit.z<2.7;
+ const bar=exit.y>34-GOAL_HALF_WIDTH&&exit.y<34+GOAL_HALF_WIDTH&&Math.abs(exit.z-2.5)<BALL_RADIUS;
  if(post||bar){b.x=right?104.65:.35;b.y=exit.y;b.vx=-b.vx*.65;if(bar)b.vz=-Math.abs(b.vz||2);notify(s,'WOODWORK');ruleEvent(s,'woodwork');return true;}
  if(inMouth&&last){
   const direct=s.restartTouch;

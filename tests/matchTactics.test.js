@@ -42,9 +42,9 @@ test('keeper quality monotonically improves save probability across supported OV
 });
 
 test('near-post saves are at least 80 percent for either corner, every quality and rushing state',()=>{
- assert.equal(isNearPostShot({originY:20,targetY:29}),true);
- assert.equal(isNearPostShot({originY:48,targetY:39}),true);
- for(const shot of [null,{originY:20,targetY:39},{originY:48,targetY:29},{originY:34,targetY:29},{originY:20,targetY:34}])assert.equal(isNearPostShot(shot),false);
+ assert.equal(isNearPostShot({originY:20,targetY:30.5}),true);
+ assert.equal(isNearPostShot({originY:48,targetY:37.5}),true);
+ for(const shot of [null,{originY:20,targetY:37.5},{originY:48,targetY:30.5},{originY:34,targetY:30.5},{originY:20,targetY:34}])assert.equal(isNearPostShot(shot),false);
  for(const q of [60,80,100,105])for(const rush of [false,true]){
   const save=keeperSaveChances(player({ovr:q}),55,rush,true);
   assert.ok(save.catchChance+save.parry>=.8);

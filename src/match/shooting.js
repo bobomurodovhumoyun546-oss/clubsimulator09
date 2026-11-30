@@ -8,7 +8,7 @@ export function shotTarget(state,player,power,input={},random=Math.random){
  else if(Math.abs(input.y||0)>.25)side=Math.sign(input.y);
  else if(keeper&&Math.abs(keeper.y-34)>.6)side=keeper.y>34?-1:1;
  else side=random()<.5?-1:1;
- const x=dir>0?105.8:-.8,distance=Math.abs(x-player.x),placement=4.5+quality*.009;
+ const x=dir>0?105.8:-.8,distance=Math.abs(x-player.x),placement=2.8+quality*.007;
  const modifiers=weatherModifiers(state.weather),tactics=player.team===0?tacticModifiers(state.advancedTactics):{attack:1};
  const spread=Math.max(0,110-quality)*.045+Math.max(0,distance-25)*.026+Math.max(0,power-.9)*4;
  return {x,y:34+side*placement+(random()-.5)*spread/(modifiers.shot*tactics.attack*(state.advancedTactics?.roles?.[player.id]==='finisher'?1.03:1)),side,power:clamp(power,.1,1)};

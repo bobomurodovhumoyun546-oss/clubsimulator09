@@ -1,4 +1,5 @@
-﻿import {defaultTactics,tacticModifiers,weatherModifiers,goalRating} from '../features/career/rules.js';
+import {GOAL_HALF_WIDTH} from './rules.js';
+import {defaultTactics,tacticModifiers,weatherModifiers,goalRating} from '../features/career/rules.js';
 import {playerPortrait} from '../features/playerPortrait.js';
 import {playerAttributes,playerOVR} from '../features/playerRatings.js';
 import {formationRows} from '../features/simulatorCards.js';
@@ -37,7 +38,7 @@ export function kick(s,kind='pass',power=.6,input={},random=Math.random){
  const piece=s.setPiece;if(piece&&(!piece.ready||piece.taker!==s.owner))return false;
  const dir=attackDirection(s,p.team);let target;
  if(kind==='shot'){
-  if(piece?.kind==='throwIn')kind='pass';else{target=shotTarget(s,p,power,input,random);s.stats[p.team].shots++;if(target.y>27.23&&target.y<40.77)s.stats[p.team].onTarget++;}
+  if(piece?.kind==='throwIn')kind='pass';else{target=shotTarget(s,p,power,input,random);s.stats[p.team].shots++;if(target.y>34-GOAL_HALF_WIDTH+.23&&target.y<34+GOAL_HALF_WIDTH-.23)s.stats[p.team].onTarget++;}
  }
  if(kind!=='shot'){target=passTarget(s,p,input,kind);if(!target)return false;s.stats[p.team].passes++;}
  let tx=target.x,ty=target.y;
@@ -84,7 +85,7 @@ function setPieceTick(s,dt,input,random){
  if(piece.wait>0)return true;
  if(!piece.ready){piece.ready=true;s.owner=piece.taker;if(s.networkInputs)s.selectedByTeam[piece.team]=piece.taker;else if(piece.team===0&&s.mode!=='auto')s.selected=piece.taker;const p=s.players[piece.taker];p.x=piece.x-attackDirection(s,p.team)*.9;p.y=piece.y;}
  piece.age+=dt;
- if(piece.kind==='penalty'&&piece.team===1&&s.mode!=='auto'){const keeper=s.players.find(p=>active(p)&&p.team===0&&p.role==='GK');if(keeper)keeper.y=clamp(keeper.y+(input.y||0)*5*dt,27.4,40.6);}
+ if(piece.kind==='penalty'&&piece.team===1&&s.mode!=='auto'){const keeper=s.players.find(p=>active(p)&&p.team===0&&p.role==='GK');if(keeper)keeper.y=clamp(keeper.y+(input.y||0)*5*dt,34-GOAL_HALF_WIDTH+.4,34+GOAL_HALF_WIDTH-.4);}
  const manual=(piece.team===0||s.networkInputs)&&s.mode!=='auto';
  if(manual&&piece.kind==='kickoff'&&Math.hypot(input.x||0,input.y||0)>.1){return !kick(s,'pass',.6,{},random);}
  if(piece.age>=(manual?(piece.kind==='corner'||piece.kind==='freeKick'?15:5):.5)){const shot=piece.kind==='penalty'||piece.kind==='freeKick'&&Math.abs(piece.x-(attackDirection(s,piece.team)>0?105:0))<30;kick(s,shot?'shot':piece.kind==='corner'||piece.kind==='goalKick'?'long':'pass',.7,{},random);}

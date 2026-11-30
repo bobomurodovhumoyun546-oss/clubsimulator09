@@ -1,5 +1,5 @@
 import {defaultTactics} from '../features/career/rules.js';
-import {active,attackDirection,ownGoalX} from './rules.js';
+import {active,attackDirection,ownGoalX,GOAL_HALF_WIDTH} from './rules.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Match-only weighting keeps catalogue ratings intact while making OVR matter.
 export const matchQuality=(p,key)=>clamp((p.stats[key]??p.ovr)*.6+p.ovr*.4,1,110);
@@ -35,13 +35,13 @@ export function keeperPosition(s,p,rush=false){
  }
  if(!shot)return {x,y:34,diving:false};
  const arrival=(p.x-b.x)/(b.vx||1),aim=b.y+b.vy*Math.max(0,arrival);
- return {x:p.x,y:clamp(aim,26.8,41.2),diving:arrival>=0&&arrival<1.3,reaction:Math.max(.05,.20-matchQuality(p,'ref')*.0013)};
+ return {x:p.x,y:clamp(aim,34-GOAL_HALF_WIDTH-.2,34+GOAL_HALF_WIDTH+.2),diving:arrival>=0&&arrival<1.3,reaction:Math.max(.05,.20-matchQuality(p,'ref')*.0013)};
 }
 // Shot side is captured at release so keeper movement cannot change near-post detection.
 export function isNearPostShot(shot){
  if(!shot||!Number.isFinite(shot.originY)||!Number.isFinite(shot.targetY))return false;
  const source=shot.originY-34,aim=shot.targetY-34;
- return Math.abs(source)>=2&&Math.abs(aim)>=3.2&&Math.abs(aim)<=6.77&&source*aim>0;
+ return Math.abs(source)>=2&&Math.abs(aim)>=2.6&&Math.abs(aim)<=GOAL_HALF_WIDTH-.23&&source*aim>0;
 }
 export function keeperSaveChances(p,speed,rushing=false,nearPost=false){
  const quality=matchQuality(p,'ref')*.7+matchQuality(p,'han')*.3;

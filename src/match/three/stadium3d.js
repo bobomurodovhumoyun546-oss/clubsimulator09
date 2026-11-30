@@ -1,4 +1,5 @@
 ﻿import * as THREE from 'three';
+import {GOAL_HALF_WIDTH} from '../rules.js';
 const mat=(color,extra={})=>new THREE.MeshStandardMaterial({color,roughness:.85,...extra});
 const box=(scene,w,h,d,color,x,y,z)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));mesh.position.set(x,y,z);mesh.receiveShadow=true;scene.add(mesh);return mesh;};
 function grassTexture(){
@@ -15,7 +16,7 @@ function grassTexture(){
 }
 function pole(scene,a,b,r=.06,color=0xf2f2e9){const direction=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,direction.length(),8),mat(color));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());mesh.castShadow=true;scene.add(mesh);return mesh;}
 function goal(scene,side){
- const x=side*52.5,back=x+side*3,height=2.5,width=7;for(const z of [-width,width]){pole(scene,new THREE.Vector3(x,0,z),new THREE.Vector3(x,height,z));pole(scene,new THREE.Vector3(x,height,z),new THREE.Vector3(back,height*.8,z),.035,0xc6d3d8);}
+ const x=side*52.5,back=x+side*3,height=2.5,width=GOAL_HALF_WIDTH;for(const z of [-width,width]){pole(scene,new THREE.Vector3(x,0,z),new THREE.Vector3(x,height,z));pole(scene,new THREE.Vector3(x,height,z),new THREE.Vector3(back,height*.8,z),.035,0xc6d3d8);}
  pole(scene,new THREE.Vector3(x,height,-width),new THREE.Vector3(x,height,width));
  const vertices=[];const edge=(a,b)=>vertices.push(...a,...b);
  for(let z=-width;z<=width+.01;z+=.35){edge([back,0,z],[back,height*.8,z]);edge([x,height,z],[back,height*.8,z]);}

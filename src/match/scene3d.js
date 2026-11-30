@@ -52,6 +52,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
    return;
   }
   Object.assign(input,screenMovement(camera.position,target,input.x,input.y));
+  if(c.release&&c.swipeAim!=null){input.aim=c.swipeAim;delete c.swipeAim;}
   if(c.online){
    const actions=[];
    for(const [key,action] of [['KeyK','switch'],['Space','pass'],['KeyE','through'],['KeyQ','long'],['ArrowUp','rainbow'],['ArrowDown','fakeShot'],['ArrowRight','laneChange'],['ArrowLeft','elastico']]){if(pressed.has(key)||c[action])actions.push(action);c[action]=false;}
@@ -72,7 +73,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
   }
   pressed.clear();released.clear();
  }
- function updateCamera(dt){const c=controls.current,mode=c.camera||'broadcast',zoom=clamp(c.zoom||1.12,.8,1.6),blend=1-Math.exp(-dt*3.3);
+ function updateCamera(dt){const c=controls.current,mode=c.camera||'broadcast',zoom=clamp(c.zoom||2,.8,2.8),blend=1-Math.exp(-dt*3.3);
   if(celebrationActive(state)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
    const figure=figures.find(f=>f.id===state.celebration.playerId);
    if(figure){orbit.enabled=false;desired.copy(figure.root.position);desired.y=1.65;target.lerp(desired,1-Math.exp(-dt*5));const yaw=figure.yaw;desired.set(Math.sin(yaw)*5.2,2.5,Math.cos(yaw)*5.2).add(figure.root.position);camera.position.lerp(desired,1-Math.exp(-dt*3.5));camera.lookAt(target);camera.updateMatrixWorld();lastCamera='celebration';return;}
@@ -81,7 +82,7 @@ export function mountMatch(parent,state,controls,onUpdate,onError=()=>{}){
   if(mode==='orbit'){
    if(lastCamera!=='orbit'){orbit.target.copy(target);orbit.enabled=true;lastOrbitTarget.copy(target);}
    camera.position.add(desired.copy(target).sub(lastOrbitTarget));orbit.target.copy(target);if(zoom!==lastZoom)camera.position.sub(orbit.target).multiplyScalar(lastZoom/zoom).add(orbit.target);lastOrbitTarget.copy(target);orbit.update();
-  }else{orbit.enabled=false;desired.copy(cameraOffset(mode,camera.aspect)).multiplyScalar(1/zoom).add(target);camera.position.lerp(desired,blend);camera.lookAt(target);}
+  }else{orbit.enabled=false;desired.copy(cameraOffset(mode,camera.aspect)).applyAxisAngle(new THREE.Vector3(0,1,0),c.cameraYaw||0).multiplyScalar(1/zoom).add(target);camera.position.lerp(desired,blend);camera.lookAt(target);}
   lastZoom=zoom;lastCamera=mode;camera.updateMatrixWorld();
  }
  function labels(){const c=controls.current,width=parent.clientWidth,height=parent.clientHeight,items=[];

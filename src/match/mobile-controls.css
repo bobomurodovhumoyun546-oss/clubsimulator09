@@ -17,3 +17,13 @@
 .pm-mobile-primary .pm-touch-action--sprint{right:112px;top:85px;width:74px;height:58px;border-radius:30px}
 .pm-mobile-secondary{max-width:240px}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.pm-mobile-primary{width:175px;height:130px}.pm-mobile-primary .pm-touch-action{width:55px;height:55px}.pm-mobile-primary .pm-touch-action--through{right:67px;top:23px}.pm-mobile-primary .pm-touch-action--pass{right:23px;top:65px}.pm-mobile-primary .pm-touch-action--sprint{right:103px;top:73px;width:67px;height:51px}}
+
+/* Mobile match controls: a left stick and four circular actions. */
+.pm-mobile-primary .pm-touch-action{border-width:3px;background:radial-gradient(circle at 40% 30%,#4d5b53d9,#16251de8);text-shadow:0 1px 2px #000;touch-action:none}
+.pm-mobile-primary .pm-touch-action--shoot{right:3px;top:0;color:#fff;border-color:#bd773d;background:radial-gradient(circle at 40% 30%,#596257df,#202922eb)}
+.pm-mobile-primary .pm-touch-action--through{right:80px;top:27px;border-color:#c7aa35}
+.pm-mobile-primary .pm-touch-action--pass{right:94px;top:83px;border-color:#2588b9}
+.pm-mobile-primary .pm-touch-action--sprint{right:0;top:76px;width:74px;height:74px;border-radius:50%;border-color:#338946}
+.pm-mobile-primary .pm-touch-action--through::before,.pm-mobile-primary .pm-touch-action--pass::before{content:'?';position:absolute;top:-15px;color:inherit;font-size:11px}
+.pm-mobile-primary .pm-touch-action--through::after,.pm-mobile-primary .pm-touch-action--pass::after{content:'?';position:absolute;bottom:-15px;color:inherit;font-size:11px}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.pm-mobile-primary .pm-touch-action--shoot{right:0;top:0}.pm-mobile-primary .pm-touch-action--through{right:69px;top:20px}.pm-mobile-primary .pm-touch-action--pass{right:82px;top:70px}.pm-mobile-primary .pm-touch-action--sprint{right:0;top:66px;width:62px;height:62px;border-radius:50%}}
