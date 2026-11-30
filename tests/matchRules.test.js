@@ -1,6 +1,6 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createEngine,kick,stepEngine,engineResult,queueMatchSubstitution} from '../src/match/engine.js';
+import {createEngine,kick,stepEngine,engineResult,queueMatchSubstitution,sweptPlayerContact} from '../src/match/engine.js';
 import {attackDirection,offsidePlayers,snapshotOffside,legalTouch,awardRestart,awardFoul,attemptTackle,disciplinePlayer,handleBoundary,advanceClock,accountStoppage} from '../src/match/rules.js';
 import {movementInput} from '../src/match/keyboard.js';
 import {shotTarget} from '../src/match/shooting.js';
@@ -143,4 +143,16 @@ test('pass and long pass aim at the selected teammate even with an extreme rando
 test('automatic switching follows the nearest outfield player without taking control from the carrier',()=>{
  const s=create();s.players.forEach(p=>{p.x=p.team?100:10;p.y=60;});Object.assign(s.players[4],{x:50,y:34});Object.assign(s.players[8],{x:25,y:34});s.selected=8;s.owner=null;Object.assign(s.ball,{x:51,y:34,vx:0,vy:0});stepEngine(s,1/60,{},()=>.5);assert.equal(s.selected,4);
  s.owner=8;Object.assign(s.players[8],{x:50,y:34});stepEngine(s,1/60,{},()=>.5);assert.equal(s.selected,8);
+});
+
+test('swept ball contact detects a player crossed between frames and respects height',()=>{
+ const from={x:0,y:0,z:0},to={x:8,y:0,z:0},player={x:4,y:.5};
+ const hit=sweptPlayerContact(from,to,player,1.35,1.1);assert.ok(hit);assert.equal(hit.t,.5);
+ assert.equal(sweptPlayerContact({...from,z:3},{...to,z:3},player,1.35,1.1),null);
+ assert.equal(sweptPlayerContact(from,to,{x:4,y:3},1.35,1.1),null);
+});
+
+test('a fast ground pass cannot jump past a defender between simulation ticks',()=>{
+ const s=create();s.players.forEach(p=>{p.x=p.team?100:10;p.y=60;p.cooldown=0;});Object.assign(s.players[12],{x:50,y:34});s.owner=null;s.ball={x:46,y:34,z:0,vx:160,vy:0,vz:0};s.last={id:'p6',name:'Player 6',team:0,kind:'pass'};s.lastTouch=s.last;
+ stepEngine(s,.05,{},()=>.5);assert.equal(s.owner,12);
 });

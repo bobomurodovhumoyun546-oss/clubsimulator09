@@ -1,4 +1,4 @@
-import {GOAL_HALF_WIDTH} from './rules.js';
+import {BALL_RADIUS,GOAL_HALF_WIDTH} from './rules.js';
 import {defaultTactics,tacticModifiers,weatherModifiers,goalRating} from '../features/career/rules.js';
 import {playerPortrait} from '../features/playerPortrait.js';
 import {playerAttributes,playerOVR} from '../features/playerRatings.js';
@@ -12,6 +12,13 @@ import {advanceCelebration,celebrationActive,celebrationDuration,celebrationStyl
 import {active,attackDirection,ownGoalX,inPenaltyArea,offsidePlayers,snapshotOffside,legalTouch,awardRestart,attemptTackle,handleBoundary,advanceClock,accountStoppage,ruleEvent,notify} from './rules.js';
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+// Swept contact catches a ball crossing a player between fixed simulation steps.
+export function sweptPlayerContact(start,end,player,radius,height){
+ const dx=end.x-start.x,dy=end.y-start.y,denom=dx*dx+dy*dy;
+ const t=denom?clamp(((player.x-start.x)*dx+(player.y-start.y)*dy)/denom,0,1):0;
+ const x=start.x+dx*t,y=start.y+dy*t,z=start.z+(end.z-start.z)*t;
+ return Math.hypot(player.x-x,player.y-y)<radius&&z<height?{t,x,y,z}:null;
+}
 export function createEngine(club,players,roles,opponentLineup){
  const lookup=new Map(players.map(p=>[p.id,p]));
  const make=(ids,team,teamRoles)=>{
@@ -168,9 +175,16 @@ export function stepEngine(s,dt,input={},random=Math.random){
   handleBoundary(s,previous,(team,last)=>goal(s,team,last));return;
  }
  b.vy+=(b.curve||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=Math.max(0,b.z+b.vz*dt);b.vz-=9.8*dt;if(b.z===0&&b.vz<0)b.vz=-b.vz*.3;const friction=s.weather==='snow'?.48:s.weather==='rain'?.39:.42;b.vx*=Math.exp(-friction*dt);b.vy*=Math.exp(-friction*dt);if(s.weather==='wind')b.vy+=Math.sin(s.time*.5)*.25*dt;
- if(handleBoundary(s,previous,(team,last)=>goal(s,team,last)))return;
- const candidates=s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.cooldown===0&&distance(p,b)<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?1.65:1.35)&&b.z<(p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y)?2.5:b.wall?.includes(p.id)?1.85:1.1)).sort((a,c)=>distance(a.p,b)-distance(c.p,b));
- const hit=candidates[0];if(!hit)return;
+ const candidates=s.players.map((p,i)=>{if(!active(p)||p.cooldown!==0)return null;const keeper=p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y),contact=sweptPlayerContact(previous,b,p,keeper?1.65:1.35,keeper?2.5:b.wall?.includes(p.id)?1.85:1.1);return contact?{p,i,contact}:null;}).filter(Boolean).sort((a,c)=>a.contact.t-c.contact.t);
+ const hit=candidates[0];
+ // A boundary occurring first still takes precedence over a later player contact.
+ const dx=b.x-previous.x,dy=b.y-previous.y,boundaries=[];
+ for(const x of [-BALL_RADIUS,105+BALL_RADIUS])if(dx&&(x<0?b.x<x:b.x>x))boundaries.push((x-previous.x)/dx);
+ for(const y of [-BALL_RADIUS,68+BALL_RADIUS])if(dy&&(y<0?b.y<y:b.y>y))boundaries.push((y-previous.y)/dy);
+ const firstBoundary=Math.min(1,...boundaries.filter(t=>t>=0&&t<=1));
+ if(!hit||hit.contact.t>=firstBoundary){if(handleBoundary(s,previous,(team,last)=>goal(s,team,last)))return;if(!hit)return;}
+ if(hit.contact.t<firstBoundary){b.x=hit.contact.x;b.y=hit.contact.y;b.z=hit.contact.z;}
+
  if(b.wall?.includes(hit.p.id)&&hit.p.team!==s.last?.team){if(!legalTouch(s,hit.p,{controlled:false}))return;s.lastTouch={id:hit.p.id,name:hit.p.name,team:hit.p.team,kind:'deflection'};b.vx*=-.3;b.vy+=(random()-.5)*5;b.vz=Math.max(1,b.vz*.4);b.curve=0;b.wall=null;hit.p.cooldown=.5;return;}
  const keeper=hit.p.role==='GK'&&inPenaltyArea(s,hit.p.team,hit.p.x,hit.p.y),shot=s.last?.kind==='shot';
  if(keeper&&shot){hit.p.visual={kind:'dive',until:s.time+.5,vx:attackDirection(s,hit.p.team),vy:0,rollSign:Math.sign(b.y-hit.p.y)*attackDirection(s,hit.p.team)||1};
