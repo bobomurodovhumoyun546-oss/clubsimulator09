@@ -24,7 +24,15 @@ export function createEngine(club,players,roles,opponentLineup){
  for(const p of own){const pos=setup.positions?.[p.id];if(pos&&p.role!=='GK'){p.homeX=clamp(pos.x,8,94);p.homeY=clamp(pos.y,3,65);}}
  return {pitchQuality:clamp(club.stadium?.pitch||0,0,5),advancedTactics:setup,weather:club.matchWeather||'clear',kits:[{...club},{primary:'#d93d51',secondary:'#19233d',pattern:'solid'}],players:[...own,...away],ball:{x:52.5,y:34,vx:0,vy:0,z:0,vz:0},owner:null,last:null,lastTouch:null,lastShot:null,selected:9,time:0,minute:0,score:[0,0],log:[],stats:[0,1].map(()=>({shots:0,onTarget:0,passes:0,completed:0,possession:0,fouls:0,yellow:0,red:0,offsides:0,corners:0,penalties:0})),mode:'manual',paused:false,finished:false,half:false,atHalfTime:false,endsSwitched:false,notice:'KICK OFF',noticeTime:3,restart:1,tactics:club.tactics||'balanced',difficulty:club.difficulty,substitutions:[],lineup:[...club.lineup],off:[],roles:[...roles],bench:[...(club.bench||[])],subQueue:[],discipline:{},rulesLog:[],setPiece:null,offside:null,addedTime:[null,null],lostTime:[0,0],periodStart:0,addedMinute:0};
 }
-export function switchPlayer(s){const best=s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.team===0&&p.role!=='GK').sort((a,b)=>distance(a.p,s.ball)-distance(b.p,s.ball))[0];if(best)s.selected=best.i;}
+export function switchPlayer(s,team=0,automatic=false){
+ const owner=s.players[s.owner],current=s.networkInputs?s.selectedByTeam[team]:s.selected;
+ if(automatic&&owner?.team===team){if(s.networkInputs)s.selectedByTeam[team]=s.owner;else s.selected=s.owner;return;}
+ const candidates=s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.team===team&&p.role!=='GK'&&(!automatic||p.cooldown<=0||owner===p));
+ const best=candidates.sort((a,b)=>distance(a.p,s.ball)-distance(b.p,s.ball))[0];if(!best)return;
+ const selected=s.players[current];if(automatic&&active(selected)&&selected.team===team&&selected.role!=='GK'&&selected.cooldown<=0&&distance(selected,s.ball)<=distance(best.p,s.ball)+1.5)return;
+ if(s.networkInputs)s.selectedByTeam[team]=best.i;else s.selected=best.i;
+}
+
 function passTarget(s,p,input,kind){
  const dir=attackDirection(s,p.team),hasDirection=Math.hypot(input.x||0,input.y||0)>.1,dx=hasDirection?(input.x||0):dir,dy=hasDirection?(input.y||0):0,offside=new Set(offsidePlayers(s,p).ids),piece=s.setPiece?.kind;
  return s.players.filter(q=>active(q)&&q.team===p.team&&q!==p&&q.role!=='GK').sort((a,b)=>{
@@ -43,11 +51,10 @@ export function kick(s,kind='pass',power=.6,input={},random=Math.random){
  if(kind!=='shot'){target=passTarget(s,p,input,kind);if(!target)return false;s.stats[p.team].passes++;}
  let tx=target.x,ty=target.y;
  if(kind==='through'){
-  const lead=clamp(6+distance(p,target)*.22,8,15)*(p.team===0?tacticModifiers(s.advancedTactics).risk:1);tx=clamp(tx+dir*lead,2,103);ty=clamp(ty+target.vy*.6,2,66);
+  const lead=clamp(1.5+distance(p,target)*.09,2,4.5)*(p.team===0?tacticModifiers(s.advancedTactics).risk:1);tx=clamp(tx+dir*lead,2,103);ty=clamp(ty+target.vy*.6,2,66);
   target.runTarget={x:tx,y:ty,until:s.time+3.5};
  }
  s.passReceiver=kind==='through'?target.id:null;
- if(kind!=='shot'&&piece?.kind!=='kickoff')ty+=(random()-.5)*Math.max(0,110-matchQuality(p,'pas'))*.085/(weatherModifiers(s.weather).pass*(p.team===0?tacticModifiers(s.advancedTactics).passing*(s.advancedTactics?.roles?.[p.id]==='creator'?1.025:1)*(.98+(s.pitchQuality||0)*.008):1));
  const speed=punt?34+clamp(power,0,1)*8:kind==='shot'?25+clamp(power,0,1)*(18+matchQuality(p,'sho')*.075):kind==='long'?30:kind==='through'?28:20;
  const origin=piece?{x:piece.x,y:piece.y}:{x:p.x+dir*.9,y:p.y};
  const freeKickShot=piece?.kind==='freeKick'&&kind==='shot';
@@ -116,6 +123,7 @@ export function stepEngine(s,dt,input={},random=Math.random){
  if(setPieceTick(s,dt,input,random))return;
  if(s.penaltyInFlight){s.penaltyFlightTime=(s.penaltyFlightTime||0)+dt;if(s.penaltyFlightTime>8||Math.hypot(s.ball.vx,s.ball.vy)<1)s.penaltyInFlight=false;}
  let owner=s.players[s.owner];if(owner&&!active(owner)){s.owner=null;owner=null;}if(owner)s.stats[owner.team].possession+=dt;
+ if(s.mode!=='auto'){switchPlayer(s,0,true);if(s.networkInputs)switchPlayer(s,1,true);}
  const chasers=[0,1].map(team=>s.players.map((p,i)=>({p,i})).filter(({p})=>active(p)&&p.team===team&&p.role!=='GK').sort((a,b)=>(distance(a.p,s.ball)-matchQuality(a.p,'def')*.025)-(distance(b.p,s.ball)-matchQuality(b.p,'def')*.025)).slice(0,team===0&&(s.advancedTactics?.pressing||50)>65?2:1).map(v=>v.i));
  if(input.skill)performSkill(s,input.skill,input);
  const heldKeeper=protectedKeeper(s);
@@ -123,7 +131,7 @@ export function stepEngine(s,dt,input={},random=Math.random){
  for(let i=0;i<s.players.length;i++){
   const p=s.players[i];owner=s.players[s.owner];if(!active(p))continue;p.cooldown=Math.max(0,p.cooldown-dt);p.tackleCooldown=Math.max(0,(p.tackleCooldown||0)-dt);const playerInput=s.networkInputs?.[p.team]||input,selected=s.networkInputs?s.selectedByTeam[p.team]:s.selected;const manual=s.mode!=='auto'&&i===selected&&(p.role!=='GK'||owner===p||Math.hypot(playerInput.x||0,playerInput.y||0)>.1),dir=attackDirection(s,p.team);
   let dx=0,dy=0,sprint=false;
-  if(manual){dx=playerInput.x||0;dy=playerInput.y||0;sprint=playerInput.sprint;}
+  if(manual){dx=playerInput.x||0;dy=playerInput.y||0;sprint=playerInput.sprint;if(!owner&&p.runTarget?.until>s.time&&Math.hypot(dx,dy)<.1){const ax=p.runTarget.x-p.x,ay=p.runTarget.y-p.y,d=Math.hypot(ax,ay);if(d>.7){dx=ax/d;dy=ay/d;sprint=true;}}}
   else {let tx=p.homeX,ty=p.homeY;
    if(p.role==='GK'){
     const autoRush=(p.team===1||s.mode==='auto')&&owner?.team!==p.team&&Math.abs(s.ball.x-ownGoalX(s,p.team))<19&&Math.abs(s.ball.y-34)<19&&matchQuality(p,'spd')>=75;

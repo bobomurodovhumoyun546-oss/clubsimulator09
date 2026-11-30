@@ -78,3 +78,14 @@
 @media(prefers-reduced-motion:reduce){.walkout__horizon{animation:none;will-change:auto}}
 
 .pack-room__pending{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 16px;border:1px solid #e6bd7270;border-radius:10px;background:#e6bd7218;color:var(--game-accent);font-size:13px;font-weight:700}.pack-room__pending button{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #e6bd7270;border-radius:7px;background:#111b24;color:#f6d78d;white-space:nowrap;cursor:pointer}.pack-room__pending button:focus-visible{outline:2px solid #f6d78d;outline-offset:3px}@media(max-width:500px){.pack-room__pending{align-items:flex-start;flex-direction:column;font-size:12px}}
+
+/* Wide colour bands sweep behind the reveal so motion is visible on phones. */
+.walkout__horizon::after{content:'';position:absolute;inset:-25%;background:repeating-linear-gradient(110deg,transparent 0 12%,rgba(var(--walkout-light),.22) 17%,transparent 22% 35%);animation:walkout-moving-bands 3.5s linear infinite;pointer-events:none}
+.walkout[data-theme='rivals'] .walkout__horizon::after{background:repeating-linear-gradient(110deg,#ff355b30 0 9%,transparent 15% 21%,#509dff55 27% 36%,transparent 43% 50%)}
+@keyframes walkout-moving-bands{from{transform:translate3d(-25%,0,0)}to{transform:translate3d(25%,0,0)}}
+@media(prefers-reduced-motion:reduce){.walkout__horizon::after{animation:none}}
+
+/* Keep the flag frame fitted to the image on mobile and desktop. */
+.walkout__country{min-width:0;max-width:100%}
+.walkout__country .walkout__flag{display:block;width:auto;height:auto;max-width:min(160px,42vw);max-height:100px;object-fit:contain}
+@media(pointer:coarse) and (orientation:landscape){.walkout__country .walkout__flag{width:auto;height:auto;max-width:min(150px,35vw);max-height:24vh}}

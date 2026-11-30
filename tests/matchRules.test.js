@@ -84,7 +84,7 @@ test('ordinary missed standing challenges do not automatically produce free kick
 });
 test('through pass leads an onside teammate into space and triggers a forward run',()=>{
  const s=create();s.players.forEach(p=>{p.x=p.team?90:10;p.y=60;});Object.assign(s.players[6],{x:50,y:34});Object.assign(s.players[9],{x:65,y:34});s.owner=6;s.selected=6;
- assert.ok(kick(s,'through',.6,{x:1},()=>.5));assert.equal(s.passReceiver,'p9');assert.ok(s.players[9].runTarget.x>73);assert.ok(s.ball.vx>25);
+ assert.ok(kick(s,'through',.6,{x:1},()=>.5));assert.equal(s.passReceiver,'p9');assert.ok(s.players[9].runTarget.x>65&&s.players[9].runTarget.x<=70);assert.ok(s.ball.vx>25);
  const x=s.players[9].x;for(let i=0;i<10;i++)stepEngine(s,.05,{},()=>.5);assert.ok(s.players[9].x>x+1);
 });
 test('offside assistance retreats a selected runner before the pass without restricting the ball carrier',()=>{
@@ -102,7 +102,7 @@ test('a selected keeper without movement input returns to the centre after relea
 test('opening movement takes kickoff promptly with a straight nearby pass in either direction',()=>{
  for(const switched of [false,true]){const s=create();s.endsSwitched=switched;if(switched)s.players.forEach(p=>{p.homeX=105-p.homeX;p.homeY=68-p.homeY;});awardRestart(s,'kickoff',0,52.5,34);s.setPiece.wait=0;
  stepEngine(s,.05,{x:switched?-1:1},()=>.99);assert.equal(s.setPiece,null);assert.equal(s.owner,null);assert.equal(s.ball.y,34);assert.equal(s.ball.vy,0);assert.ok(Math.abs(s.ball.vx)>0);
- const passer=s.players[s.selected],other=s.players.find(p=>p.team===0&&p!==passer&&p.role!=='GK'&&Math.abs(p.y-34)<.15&&Math.abs(Math.abs(p.x-52.5)-4)<.15);assert.ok(other);
+ const passer=s.players.find(p=>p.id===s.last.id),other=s.players.find(p=>p.team===0&&p!==passer&&p.role!=='GK'&&Math.abs(p.y-34)<.15&&Math.abs(Math.abs(p.x-52.5)-4)<.15);assert.ok(other);
  for(let i=0;i<12;i++)stepEngine(s,1/60,{x:switched?-1:1},()=>.5);assert.ok(Math.hypot(passer.vx,passer.vy)>.5);
  }
 });
@@ -135,4 +135,12 @@ test('online corner and free kick give control of the taker to the correct team'
   awardRestart(s,kind,team,team===0?90:15,kind==='corner'?1:34);const taker=s.setPiece.taker;
   ready(s);assert.equal(s.owner,taker);assert.equal(s.selectedByTeam[team],taker);
  }
+});
+
+test('pass and long pass aim at the selected teammate even with an extreme random roll',()=>{
+ for(const kind of ['pass','long']){const s=create();s.players.forEach(p=>{p.x=p.team?95:10;p.y=60;});Object.assign(s.players[6],{x:35,y:25});Object.assign(s.players[9],{x:55,y:35});s.owner=6;s.selected=6;assert.equal(kick(s,kind,.6,{x:1,y:.5},()=>.99),true);const b=s.ball;assert.ok(Math.abs((b.vy/b.vx)-(35-b.y)/(55-b.x))<1e-8);}
+});
+test('automatic switching follows the nearest outfield player without taking control from the carrier',()=>{
+ const s=create();s.players.forEach(p=>{p.x=p.team?100:10;p.y=60;});Object.assign(s.players[4],{x:50,y:34});Object.assign(s.players[8],{x:25,y:34});s.selected=8;s.owner=null;Object.assign(s.ball,{x:51,y:34,vx:0,vy:0});stepEngine(s,1/60,{},()=>.5);assert.equal(s.selected,4);
+ s.owner=8;Object.assign(s.players[8],{x:50,y:34});stepEngine(s,1/60,{},()=>.5);assert.equal(s.selected,8);
 });
