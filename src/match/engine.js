@@ -1,3 +1,4 @@
+import {advanceFreeBall} from './ballPhysics.js';
 import {BALL_RADIUS,GOAL_HALF_WIDTH} from './rules.js';
 import {defaultTactics,tacticModifiers,weatherModifiers,goalRating} from '../features/career/rules.js';
 import {playerPortrait} from '../features/playerPortrait.js';
@@ -174,7 +175,7 @@ export function stepEngine(s,dt,input={},random=Math.random){
   if(current.handling&&current.role==='GK'&&inPenaltyArea(s,current.team,current.x,current.y)){current.holdTime=(current.holdTime||0)+dt;if(current.holdTime>8){ruleEvent(s,'keeperHolding',{team:current.team});awardRestart(s,'corner',1-current.team,ownGoalX(s,current.team),current.y<34?0:68);notify(s,'GOALKEEPER 8 SECONDS - CORNER');return;}}
   handleBoundary(s,previous,(team,last)=>goal(s,team,last));return;
  }
- b.vy+=(b.curve||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=Math.max(0,b.z+b.vz*dt);b.vz-=9.8*dt;if(b.z===0&&b.vz<0)b.vz=-b.vz*.3;const friction=s.weather==='snow'?.48:s.weather==='rain'?.39:.42;b.vx*=Math.exp(-friction*dt);b.vy*=Math.exp(-friction*dt);if(s.weather==='wind')b.vy+=Math.sin(s.time*.5)*.25*dt;
+ const {frameHits}=advanceFreeBall(b,dt,{weather:s.weather,time:s.time});if(frameHits){notify(s,'WOODWORK');ruleEvent(s,'woodwork');}
  const candidates=s.players.map((p,i)=>{if(!active(p)||p.cooldown!==0)return null;const keeper=p.role==='GK'&&inPenaltyArea(s,p.team,p.x,p.y),contact=sweptPlayerContact(previous,b,p,keeper?1.65:1.35,keeper?2.5:b.wall?.includes(p.id)?1.85:1.1);return contact?{p,i,contact}:null;}).filter(Boolean).sort((a,c)=>a.contact.t-c.contact.t);
  const hit=candidates[0];
  // A boundary occurring first still takes precedence over a later player contact.
