@@ -89,3 +89,34 @@
 .walkout__country{min-width:0;max-width:100%}
 .walkout__country .walkout__flag{display:block;width:auto;height:auto;max-width:min(160px,42vw);max-height:100px;object-fit:contain}
 @media(pointer:coarse) and (orientation:landscape){.walkout__country .walkout__flag{width:auto;height:auto;max-width:min(150px,35vw);max-height:24vh}}
+
+/* Event reveal: all scenery is decorative and leaves the card controls intact. */
+.walkout[data-theme='ballondor'],.walkout[data-theme='rivals']{min-height:520px;border-radius:20px;isolation:isolate;background:#06080e}
+.walkout[data-theme='ballondor']{--walkout-glow:#ffd783;--walkout-light:255,215,128;border-color:#d8b562a8;background:radial-gradient(ellipse at 50% 83%,#c99a344d,transparent 42%),linear-gradient(145deg,#030405,#14120f 50%,#050506)}
+.walkout[data-theme='rivals']{--walkout-glow:#e7f1ff;--walkout-light:218,231,255;border-color:#b8c8f17a;background:radial-gradient(ellipse at 50% 100%,#d8eaff38,transparent 43%),linear-gradient(112deg,#310817,#100815 48%,#071329 52%,#0b2254)}
+.walkout__event-stage{display:none;position:absolute;inset:0;overflow:hidden}
+.walkout[data-theme='ballondor'] .walkout__event-stage,.walkout[data-theme='rivals'] .walkout__event-stage{display:block}
+.walkout__event-stage:before,.walkout__event-stage:after{content:'';position:absolute;inset:0;pointer-events:none}
+.walkout[data-theme='ballondor'] .walkout__event-stage:before{background:repeating-linear-gradient(120deg,transparent 0 9%,#f3c96e0e 9.2% 9.5%,transparent 9.8% 18%),radial-gradient(ellipse at 50% 32%,#e5b94d1a,transparent 55%)}
+.walkout[data-theme='rivals'] .walkout__event-stage:before{background:linear-gradient(125deg,transparent 35%,#f83b5750 35.2%,transparent 35.7%),linear-gradient(55deg,transparent 35%,#398eff55 35.2%,transparent 35.7%),linear-gradient(90deg,#f72c4238,transparent 46%,#548fff40)}
+.walkout__event-rail{position:absolute;top:-10%;bottom:8%;width:22%;opacity:.8;transform:skewY(-12deg);border-inline:1px solid #e4bd6e5c;background:repeating-linear-gradient(0deg,transparent 0 8%,#e9bd6029 8.3% 8.7%,transparent 9% 14%),linear-gradient(90deg,#d2a34408,#eaca7a22,#07070840)}
+.walkout__event-rail--left{left:0;transform:skewY(12deg)}.walkout__event-rail--right{right:0}
+.walkout[data-theme='rivals'] .walkout__event-rail--left{border-color:#ff435e70;background:repeating-linear-gradient(0deg,transparent 0 9%,#ff345d40 9.4% 10%,transparent 10.5% 17%),linear-gradient(90deg,#8e0c2d80,transparent)}
+.walkout[data-theme='rivals'] .walkout__event-rail--right{border-color:#63aaff70;background:repeating-linear-gradient(0deg,transparent 0 9%,#50a4ff40 9.4% 10%,transparent 10.5% 17%),linear-gradient(270deg,#194f9a80,transparent)}
+.walkout__event-emblem{position:absolute;top:23px;left:50%;display:grid;justify-items:center;gap:3px;transform:translateX(-50%);white-space:nowrap;color:#f3d997;text-shadow:0 2px 14px #000;opacity:.9}
+.walkout__event-symbol{display:block;width:26px;height:26px;border:1px solid #f9df9b;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff1b8,#d6a747 38%,#694819 72%);box-shadow:0 0 28px #e9b64780,inset -3px -4px 7px #60400d}
+.walkout__event-title{font-size:clamp(11px,1.8vw,15px);font-weight:900;letter-spacing:.28em}.walkout__event-subtitle{font-size:9px;font-weight:700;letter-spacing:.23em;opacity:.75}
+.walkout[data-theme='rivals'] .walkout__event-emblem{color:#f5f8ff}.walkout[data-theme='rivals'] .walkout__event-symbol{width:29px;height:29px;border-radius:3px;transform:rotate(45deg);border-color:#dbeaff;background:linear-gradient(135deg,#f04460 0 48%,#ecf3ff 49% 51%,#4d95ff 52%);box-shadow:-7px 3px 22px #f02d5a70,7px -3px 22px #4e9cff70}
+.walkout__event-podium{position:absolute;bottom:4%;left:50%;width:min(70%,440px);height:14%;transform:translateX(-50%);border-radius:50%;border:1px solid #e8c47288;background:radial-gradient(ellipse,#f8d98a45 0,#a67a2522 45%,transparent 72%);box-shadow:0 0 45px #e0b45e33,inset 0 0 28px #eac67544}
+.walkout[data-theme='rivals'] .walkout__event-podium{border-color:#cddfffaa;background:linear-gradient(90deg,#ef355766,transparent 50%,#4f9bff66);box-shadow:-50px 0 55px #e2264930,50px 0 55px #438cff30}
+.walkout[data-theme='ballondor'] .walkout__arch{border-radius:2px 2px 0 0;border-color:#e8cb8170;box-shadow:0 0 35px #c89a3c3d,inset 0 0 30px #e1b4541c}
+.walkout[data-theme='rivals'] .walkout__arch{border-radius:0;clip-path:polygon(0 10%,10% 0,90% 0,100% 10%,100% 100%,0 100%);border-color:#e5edff80;box-shadow:0 0 34px #6dafff55,inset 0 0 30px #e7508050}
+.walkout[data-theme='ballondor'] .walkout__stage,.walkout[data-theme='rivals'] .walkout__stage{padding-top:60px}
+.walkout[data-theme='ballondor'] .walkout__stage small,.walkout[data-theme='rivals'] .walkout__stage small{letter-spacing:.22em;background:#050912cc;box-shadow:0 4px 18px #0007}
+.walkout[data-theme='rivals'] .walkout__stage small{color:#e8f1ff;border-color:#b8d5ff78}
+.walkout[data-theme='ballondor'][data-step='3'] .walkout__event-podium,.walkout[data-theme='rivals'][data-step='3'] .walkout__event-podium{animation:event-podium 1.6s ease-out both}
+@keyframes event-podium{0%{opacity:.3;transform:translateX(-50%) scale(.7)}45%{opacity:1;transform:translateX(-50%) scale(1.1)}100%{opacity:.8;transform:translateX(-50%) scale(1)}}
+@media(max-width:500px){.walkout[data-theme='ballondor'],.walkout[data-theme='rivals']{min-height:450px}.walkout__event-rail{width:15%}.walkout__event-title{letter-spacing:.18em}.walkout__event-emblem{top:16px}.walkout[data-theme='ballondor'] .walkout__stage,.walkout[data-theme='rivals'] .walkout__stage{padding-top:50px}}
+@media(pointer:coarse) and (orientation:landscape){.walkout[data-theme='ballondor'],.walkout[data-theme='rivals']{min-height:300px}.walkout__event-emblem{top:8px}.walkout__event-symbol{display:none}.walkout[data-theme='ballondor'] .walkout__stage,.walkout[data-theme='rivals'] .walkout__stage{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.walkout__event-podium{animation:none!important}}
+.walkout[data-step='-1'] .walkout__event-emblem{visibility:hidden}
