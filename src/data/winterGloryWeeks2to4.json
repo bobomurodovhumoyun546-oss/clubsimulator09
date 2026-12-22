@@ -167,6 +167,7 @@
   },
   {
     "name": "Tim Howard",
+    "isRetired": true,
     "week": 2,
     "overall": 104,
     "positions": [
@@ -221,6 +222,7 @@
   },
   {
     "name": "Jari Litmanen",
+    "isRetired": true,
     "week": 2,
     "overall": 103,
     "positions": [
@@ -247,6 +249,7 @@
   },
   {
     "name": "Christian Eriksen",
+    "isRetired": true,
     "week": 2,
     "overall": 103,
     "positions": [
@@ -1311,6 +1314,7 @@
   },
   {
     "name": "Mats Hummels",
+    "isRetired": true,
     "week": 4,
     "overall": 104,
     "positions": [

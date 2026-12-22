@@ -251,3 +251,5 @@
 .football-card[data-edition='winterglory'] .winter-style[data-level='1'] b { background: #dce4ea; color: #17202b; border-color: #647786; }
 .football-card[data-edition='winterglory'] .winter-style[data-level='2'] b { background: #f6ce60; color: #342302; border-color: #93630f; }
 .football-card[data-edition='winterglory'] .winter-style[data-level='3'] b { background: #a954d6; color: #fff; border-color: #f1dcff; }
+
+.walkout__retired-emblem{display:block;width:min(240px,58vw);height:auto;filter:drop-shadow(0 8px 14px #000a)}
