@@ -22,6 +22,7 @@ function stature(player){
  return Math.min(1,Math.max(0,(named??(.12+(seed%350)/1000))*.76+ability*.08+(player.ballonWinner ? .16 : 0)+(playerOVR(player)>=95&&playerOVR(player)<=100?(playerOVR(player)-95)*.025:0)));
 }
 export function playerPrice(player){
+ if(player.cardEdition==='winterglory'&&Number.isFinite(player.marketPrice))return player.marketPrice;
  const [min,max]=priceBand(playerOVR(player));
  return Math.min(max,Math.max(min,Math.round((min+(max-min)*stature(player))/100)*100));
 }

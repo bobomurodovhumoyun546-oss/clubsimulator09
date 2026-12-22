@@ -1,3 +1,5 @@
+import {winterCardOpen} from './winterActivities.js';
+import {frostValue,triviaDay,triviaQuestions} from './winterActivities.js';
 import {inventoryPlayers,ownsCard} from './cardInventory.js';
 import {playerPrice,sellPrice} from './playerEconomy.js';
 import {benchSlots} from './squadBench.js';
@@ -72,8 +74,29 @@ export function clubAction(state,action,players,random=Math.random){
   if(!state.lastPack||!Number.isInteger(action.index)||!state.lastPack.cards[action.index])return fail('locked');
   return {state:{...state,lastPack:{...state.lastPack,cards:state.lastPack.cards.map((c,i)=>i===action.index?{...c,revealed:true}:c)}}};
  }
+ if(action.type==='winter-sell'||action.type==='winter-sell-batch'){
+   const ids=action.type==='winter-sell'?[action.id]:action.ids;
+   if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)return fail('locked');
+   const selected=ids.map(id=>lookup.get(id));
+   if(selected.some(p=>!p||p.cardEdition!=='winterglory'||!frostValue(simRating(p,0))||!state.owned.includes(p.id)||(state.lineup||[]).includes(p.id)))return fail('locked');
+   const total=selected.reduce((sum,p)=>sum+frostValue(simRating(p,0)),0),removed=new Set(ids),training={...state.training},sellValues={...state.sellValues},cardCopies={...state.cardCopies};
+   for(const id of ids){delete training[id];delete sellValues[id];delete cardCopies[id];}
+   return {state:{...state,training,sellValues,cardCopies,bench:benchSlots(state,players).map(id=>removed.has(id)?null:id),owned:state.owned.filter(id=>!removed.has(id)),frostTokens:(Number.isSafeInteger(state.frostTokens)&&state.frostTokens>0?state.frostTokens:0)+total}};
+ }
+ if(action.type==='daily-trivia-answer'){
+   const day=triviaDay(),previous=state.dailyTrivia?.day===day?state.dailyTrivia:{day,answers:[],score:0};
+   if(!Array.isArray(previous.answers)||previous.answers.length>=10||![0,1].includes(action.index))return fail('locked');
+   const correct=triviaQuestions(day)[previous.answers.length].answer===action.index,answers=[...previous.answers,action.index],score=previous.score+Number(correct),complete=answers.length===10;
+   return {state:{...state,dailyTrivia:{day,answers,score},coins:state.coins+(complete?score*500:0),frostTokens:(Number.isSafeInteger(state.frostTokens)&&state.frostTokens>0?state.frostTokens:0)+(complete?score:0)}};
+ }
+ if(action.type==='winter-exchange'){
+   const p=lookup.get(action.id),balance=Number.isSafeInteger(state.frostTokens)&&state.frostTokens>0?state.frostTokens:0;
+   if(!p||!winterCardOpen(p)||p.cardEdition!=='winterglory'||!Number.isSafeInteger(p.tokenPrice)||p.tokenPrice<=0||ownsCard(state,p.id))return fail('locked');
+   if(balance<p.tokenPrice)return fail('notEnoughFrost');
+   return {state:{...state,frostTokens:balance-p.tokenPrice,owned:[...state.owned,p.id]}};
+ }
  if(action.type==='buy'){
-   const p=lookup.get(action.id);if(!p||ownsCard(state,p.id))return fail('owned');const cost=playerPrice(p);if(cost>state.coins)return fail('notEnoughCoins');
+   const p=lookup.get(action.id);if(!p||!winterCardOpen(p)||ownsCard(state,p.id))return fail('owned');const cost=playerPrice(p);if(cost>state.coins)return fail('notEnoughCoins');
    return {state:{...state,coins:state.coins-cost,owned:[...state.owned,p.id]}};
  }
  if(action.type==='sell'){
@@ -142,7 +165,7 @@ export function clubAction(state,action,players,random=Math.random){
    },events);
    const champion=season.complete&&seasonRows(season,state.name)[0].id==='you';
    const history=[...state.history,report].slice(-Math.max(40,season.fixtures.length));
-   return {state:{...state,lineup:live?.lineup||state.lineup,season,coins:state.coins+reward+(champion?15000:0),goalsFor:(state.goalsFor??state.history.reduce((n,r)=>n+r.home,0))+home,goalsAgainst:(state.goalsAgainst??state.history.reduce((n,r)=>n+r.away,0))+away,played:state.played+1,wins:state.wins+Number(won),draws:state.draws+Number(draw),losses:state.losses+Number(!won&&!draw),trophies:state.trophies+Number(champion),history},report};
+   return {state:{...state,lineup:live?.lineup||state.lineup,season,coins:state.coins+reward+(champion?15000:0),frostTokens:(Number.isSafeInteger(state.frostTokens)&&state.frostTokens>0?state.frostTokens:0)+(won?10:0),goalsFor:(state.goalsFor??state.history.reduce((n,r)=>n+r.home,0))+home,goalsAgainst:(state.goalsAgainst??state.history.reduce((n,r)=>n+r.away,0))+away,played:state.played+1,wins:state.wins+Number(won),draws:state.draws+Number(draw),losses:state.losses+Number(!won&&!draw),trophies:state.trophies+Number(champion),history},report};
  }
  return fail('generic');
 }

@@ -1,0 +1,6 @@
+﻿import test from 'node:test';
+import assert from 'node:assert/strict';
+import {filterReservePlayers,reservePlayers} from '../src/features/simulatorSearch.js';
+const players=[{id:'a',fullName:'João Silva',cardEdition:'winterglory',nationality:'Brazil',currentClub:'Barcelona',positions:['ST','LW'],cardOverall:100},{id:'b',fullName:'John Stone',cardEdition:'normal',nationality:'England',currentClub:'Chelsea',positions:['CB'],cardOverall:103},{id:'c',fullName:'Copy',cardEdition:'winterglory',nationality:'Brazil',currentClub:'Barcelona',positions:['ST'],cardOverall:100,copyOf:'a'}];
+test('reserve filters combine event, country, club, alternate position, name and trained OVR',()=>{const result=filterReservePlayers(players,{a:3},{query:'joao',edition:'winterglory',nation:'Brazil',club:'Barcelona',position:'LW',min:'103',max:'103'});assert.deepEqual(result.map(p=>p.id),['a']);assert.deepEqual(filterReservePlayers(players,{a:2},{edition:'winterglory',min:'103'}),[]);});
+test('reserve selection excludes starters while preserving owned copies and ordering',()=>{const club={lineup:['b'],owned:['a','b','c'],training:{a:2}};assert.deepEqual(reservePlayers(club,players).map(p=>p.id),['a','c']);assert.deepEqual(filterReservePlayers(reservePlayers(club,players),club.training,{club:'Barcelona',position:'ST'}).map(p=>p.id),['a','c']);});

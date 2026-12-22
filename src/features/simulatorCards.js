@@ -1,3 +1,5 @@
+import winterMore from '../data/winterGloryWeeks2to4.json' with {type:'json'};
+import winterRoster from '../data/winterGloryWeek1.json' with {type:'json'};
 import {withAlternatePositions} from './playerPositions.js';
 import {ratingInfo} from './playerRatings.js';
 import {normalizeAnswer} from '../lib/gameEngine.js';
@@ -10,7 +12,7 @@ const legacyByName=new Map(rivalsLegacy.map(p=>[normalizeAnswer(p.name),p]));
 const custom=new Map(legendaryRatings.map(([name,ovr])=>[normalizeAnswer(name),ovr]));
 
 export function simulatorCards(players){
- return players.flatMap(original=>{
+ const existing=players.flatMap(original=>{
   // Older catalogue legend records often omit retirement despite having no current club.
   const retired=Boolean(original.isRetired||original.deathDate||(original.category==='legends'&&!original.currentClub));
   const player=withAlternatePositions(retired?{...original,isRetired:true}:original);
@@ -29,6 +31,8 @@ export function simulatorCards(players){
   if(legacy&&!rival)cards.push({...player,id:`${player.id}::rivals`,basePlayerId:player.id,cardEdition:'rivalsLegacy',cardOverall:legacy.overall,rivalsSide:legacy.side,archived:true});
   return cards;
  });
+ const winter=[...winterRoster,...winterMore].map(entry=>{const found=players.find(p=>p.id===entry.imagePlayerId)||players.find(p=>normalizeAnswer(p.fullName)===normalizeAnswer(entry.name));const id=`winter-week${entry.week||1}-${normalizeAnswer(entry.name).replace(/[^a-z0-9]+/g,'-')}`;return {...(found||{}),id,basePlayerId:found?.id||id,fullName:entry.name,nationality:entry.nationality||found?.nationality||null,currentClub:entry.currentClub||found?.currentClub||null,positions:entry.positions,primaryPosition:entry.positions[0],alternatePositions:entry.positions.slice(1),cardEdition:'winterglory',winterWeek:entry.week||1,cardOverall:entry.overall,cardAttributes:entry.attributes,playStyles:entry.playStyles,marketPrice:entry.marketPrice,tokenPrice:entry.tokenPrice,image:entry.image||found?.image||null,portraitStyle:entry.portraitStyle||found?.portraitStyle||'photo',portraitZoom:1,careerClubs:found?.careerClubs||[]};});
+ return [...existing,...winter];
 }
 
 export function formationRows(roles){

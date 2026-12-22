@@ -120,3 +120,118 @@
 @media(pointer:coarse) and (orientation:landscape){.walkout[data-theme='ballondor'],.walkout[data-theme='rivals']{min-height:300px}.walkout__event-emblem{top:8px}.walkout__event-symbol{display:none}.walkout[data-theme='ballondor'] .walkout__stage,.walkout[data-theme='rivals'] .walkout__stage{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){.walkout__event-podium{animation:none!important}}
 .walkout[data-step='-1'] .walkout__event-emblem{visibility:hidden}
+
+/* Winter Glory: frosted arena, drifting snow and pale blue card frames. */
+.walkout[data-theme='winterglory']{background:radial-gradient(ellipse at 50% 72%,#ffffff 0%,#c8edfa 24%,#86c4dd 58%,#3e819e 100%);border-color:#d8f6ff;color:#153b52}
+.walkout[data-theme='winterglory'] .walkout__scenery{background:linear-gradient(180deg,#eafaff66,#85c5e326)}
+.walkout[data-theme='winterglory'] .walkout__horizon{background:radial-gradient(ellipse,#fff9,transparent 70%)}
+.walkout[data-theme='winterglory'] .walkout__event-title,.walkout[data-theme='winterglory'] .walkout__event-subtitle,.walkout[data-theme='winterglory'] .walkout__stage small,.walkout[data-theme='winterglory'] .walkout__club-name{color:#174a64;text-shadow:0 1px 8px #fff}
+.walkout[data-theme='winterglory'] .walkout__particles{position:absolute;inset:0;overflow:hidden}
+.walkout[data-theme='winterglory'] .walkout__particles i{position:absolute;left:calc(var(--i)*5.5%);top:-10%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;opacity:.85;animation:winter-snow 5s linear infinite;animation-delay:calc(var(--i)*-.38s)}
+@keyframes winter-snow{0%{transform:translate(0,-5vh)}50%{transform:translate(15px,25vh)}100%{transform:translate(-10px,60vh)}}
+.pack-art[data-skin='winterglory']{background:linear-gradient(145deg,#eefcff,#7bc5e0 55%,#dbf8ff);color:#15435a;border-color:#d5f6ff}
+.football-card[data-edition='winterglory'] .football-card__face,.game-career .sim-slot[data-edition='winterglory']{background:radial-gradient(ellipse at 50% 30%,#fff,transparent 55%),linear-gradient(145deg,#ddf8ff,#63aaca 58%,#d2eff9);border-color:#bdefff}
+@media(prefers-reduced-motion:reduce){.walkout[data-theme='winterglory'] .walkout__particles i{animation:none}}
+
+
+/* Frosted blue and gold Winter Glory frame, with the portrait above the card background. */
+.football-card[data-edition='winterglory'] .football-card__face{position:relative;overflow:hidden;background:linear-gradient(145deg,#062b5a,#137ac2 55%,#c6f4ff);border:3px solid #dcae50;box-shadow:inset 0 0 0 3px #d8f8ff,0 0 20px #7cd9ff88}
+.football-card[data-edition='winterglory'] .football-card__face::before{content:'вќ„';position:absolute;right:8%;top:8%;color:#e3fbff;font-size:24px;text-shadow:0 0 12px #fff}
+.football-card[data-edition='winterglory'] .football-card__edition{color:#fff;text-shadow:0 2px 4px #002e61}
+.winter-styles{position:absolute;z-index:5;left:7%;top:42%;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.winter-style{position:relative;display:block;width:38px;height:37px;filter:drop-shadow(0 2px 3px #06162a)}
+.winter-style__hex{display:grid;place-items:center;width:34px;height:34px;color:#fff;background:linear-gradient(145deg,#d9f9ff,#bc7b23 43%,#e9faff);clip-path:polygon(50% 0,94% 22%,94% 76%,50% 100%,6% 76%,6% 22%)}
+.winter-style__hex svg{padding:5px;width:29px;height:29px;background:linear-gradient(145deg,#a630cb,#280c57);clip-path:polygon(50% 0,94% 22%,94% 76%,50% 100%,6% 76%,6% 22%)}
+.winter-style b{position:absolute;bottom:-3px;right:-2px;width:17px;height:17px;border:1px solid #e7faff;border-radius:50%;background:#3d1672;color:white;text-align:center;font:700 11px/15px sans-serif}
+.winter-style[data-level='1'] .winter-style__hex svg,.winter-style[data-level='1'] b{background:linear-gradient(145deg,#d9e5ec,#606e7a)}
+.winter-style[data-level='2'] .winter-style__hex svg,.winter-style[data-level='2'] b{background:linear-gradient(145deg,#f9d872,#a85c08)}
+.winter-style[data-level='3'] .winter-style__hex svg,.winter-style[data-level='3'] b{background:linear-gradient(145deg,#b33bd2,#390968)}
+.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{background:linear-gradient(145deg,#f6fdff,#bad4e3 55%,#fff);color:#142a3d}
+.winter-retired{position:absolute;z-index:6;right:8%;bottom:8%;padding:3px 5px;border:1px solid #e8c976;border-radius:6px;background:#223a4d;color:white;font-size:11px}
+.football-card[data-edition='winterglory'][data-featured='true'] .football-card__face .player-photo{position:absolute;inset:0;background:transparent;overflow:hidden;z-index:1}
+.football-card[data-edition='winterglory'][data-featured='true'] .football-card__face .player-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:drop-shadow(0 4px 7px #04152a80);transform:none}
+.football-card[data-edition='winterglory'][data-featured='true'] .football-card__face .rating-badge,.football-card[data-edition='winterglory'][data-featured='true'] .football-card__position,.football-card[data-edition='winterglory'][data-featured='true'] .football-card__edition{z-index:4}
+/* Fill the frame without stretching portrait proportions; anchor faces near the top. */
+.football-card[data-edition='winterglory'] .football-card__face .player-photo{position:absolute;inset:0;background:transparent;overflow:hidden;z-index:1}
+.football-card[data-edition='winterglory'] .football-card__face .player-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:none;filter:drop-shadow(0 4px 6px #04152a80)}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge,.football-card[data-edition='winterglory'] .football-card__position,.football-card[data-edition='winterglory'] .football-card__edition{z-index:4}
+
+.winter-exchange-card .football-card__body{display:none}
+.winter-exchange-card .football-card{cursor:pointer}
+
+
+/* Winter Glory: pale icon-inspired frame and compact on-card information. */
+.football-card[data-edition='winterglory'] .football-card__face,
+.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{
+ height:300px; border:2px solid #b9a773; border-radius:22px 22px 28px 28px;
+ clip-path:polygon(4% 6%,22% 6%,36% 2%,45% 0,50% 2%,55% 0,64% 2%,78% 6%,96% 6%,98% 12%,98% 88%,95% 94%,50% 100%,5% 94%,2% 88%,2% 12%);
+ background:radial-gradient(ellipse at 70% 30%,#ffffff 0%,transparent 47%),repeating-linear-gradient(135deg,#cbd4d733 0 1px,transparent 1px 21px),linear-gradient(145deg,#f9faf5,#cfdee0 55%,#fff9e8);
+ box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #b9b39b,0 5px 14px #0003;
+ color:#292a28;
+}
+.football-card[data-edition='winterglory'] .football-card__face::before{content:'';position:absolute;inset:6px;border:1px solid #b4ab8d;clip-path:inherit;z-index:3;pointer-events:none}
+.football-card[data-edition='winterglory'] .football-card__face .player-photo{inset:2% 0 21%;width:100%;height:auto}
+.football-card[data-edition='winterglory'] .football-card__face .player-photo img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 5px #38424a44)}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge{left:12%;top:13%;color:#32322a;text-shadow:none}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge strong{font-size:30px;line-height:1}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge small{display:none}
+.football-card[data-edition='winterglory'] .football-card__position{left:13%;top:25%;color:#37372e;text-shadow:none;font-size:9px;max-width:28%;overflow-wrap:anywhere}
+.football-card[data-edition='winterglory'] .football-card__edition{display:none}
+.football-card[data-edition='winterglory'] .winter-styles{left:3%;top:39%;gap:3px;z-index:5}
+.football-card[data-edition='winterglory'] .winter-style{width:27px;height:27px;filter:drop-shadow(0 1px 2px #34302b88)}
+.football-card[data-edition='winterglory'] .winter-style__hex{width:23px;height:23px;background:#ffffff;color:#1d2227;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.football-card[data-edition='winterglory'] .winter-style__hex svg,
+.football-card[data-edition='winterglory'] .winter-style[data-level] .winter-style__hex svg{width:16px;height:16px;padding:1px;background:transparent;color:#1d2227;clip-path:none}
+.football-card[data-edition='winterglory'] .winter-style b,
+.football-card[data-edition='winterglory'] .winter-style[data-level] b{width:12px;height:12px;right:0;bottom:0;background:#e8e6db;color:#252521;border:1px solid #8b826f;font:700 8px/10px sans-serif}
+.winter-card-details{position:absolute;z-index:4;left:7%;right:7%;bottom:5%;padding:8px 2px 2px;text-align:center;color:#303028;background:linear-gradient(180deg,#f8f9ed00,#f9f8f0ed 20%,#f9f8f0f5 100%)}
+.winter-card-details>strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,1.1vw,15px);line-height:1.2;font-weight:900}
+.winter-card-details .player-attributes{margin:3px 0 0}
+.winter-card-details .player-attributes__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:3px 0;border-top:1px solid #8d8a7680;border-bottom:1px solid #8d8a7680}
+.football-card .winter-card-details .player-attributes__grid>div{flex-direction:column-reverse;gap:0;align-items:center}
+.winter-card-details .player-attributes__grid dt{font-size:7px;color:#4b4c43;letter-spacing:0}
+.winter-card-details .player-attributes__grid dd{font-size:11px;color:#252720}
+.winter-card-details__flag{display:block;line-height:1;margin-top:3px;font-size:13px}
+@media(max-width:600px){.football-card[data-edition='winterglory'] .football-card__face,.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{height:235px}.football-card[data-edition='winterglory'] .football-card__face .rating-badge strong{font-size:24px}.winter-card-details>strong{font-size:10px}.winter-card-details .player-attributes__grid dt{font-size:6px}.winter-card-details .player-attributes__grid dd{font-size:9px}.football-card[data-edition='winterglory'] .winter-style{width:21px;height:21px}.football-card[data-edition='winterglory'] .winter-style__hex{width:19px;height:19px}.football-card[data-edition='winterglory'] .winter-style__hex svg,.football-card[data-edition='winterglory'] .winter-style[data-level] .winter-style__hex svg{width:13px;height:13px}}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo{inset:2% 0 21%;width:100%;height:auto}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 5px #38424a44)}
+
+/* Winter Glory shield, inspired by the blue-and-gold sample. */
+.football-card[data-edition='winterglory'] .football-card__face,
+.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{
+ height:300px; border:4px solid #e3bc55; border-radius:8px 8px 24px 24px;
+ clip-path:polygon(3% 2%,25% 2%,40% 0,50% 3%,60% 0,75% 2%,97% 2%,97% 87%,93% 94%,50% 100%,7% 94%,3% 87%);
+ background:radial-gradient(ellipse at 75% 28%,#a4f2fa 0%,#1272a7 25%,transparent 49%),repeating-linear-gradient(130deg,transparent 0 19px,#a5f5ff24 20px 22px,transparent 23px 38px),linear-gradient(155deg,#061b37,#084873 48%,#075989 75%,#082945);
+ box-shadow:inset 0 0 0 2px #f8e7a0,inset 0 0 0 5px #184f69,0 6px 16px #00142590;color:#fff4b9;
+}
+.football-card[data-edition='winterglory'] .football-card__face::before{content:'';position:absolute;inset:6px;border:2px solid #f3dda0;clip-path:inherit;z-index:3;pointer-events:none}
+.football-card[data-edition='winterglory'] .football-card__face::after{content:'❄';position:absolute;top:12%;right:8%;font-size:48px;color:#d8fcffb8;text-shadow:0 0 10px #b4fbff;z-index:0;pointer-events:none}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo{inset:7% 3% 15%;width:94%;height:auto;z-index:1}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #00162299)}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge{left:13%;top:8%;color:#fff3bc;text-shadow:0 2px 3px #001328}
+.football-card[data-edition='winterglory'] .football-card__position{left:14%;top:20%;color:#fff3bc;text-shadow:0 2px 3px #001328}
+.football-card[data-edition='winterglory'] .winter-styles{left:2%;top:31%;gap:3px}
+.football-card[data-edition='winterglory'] .winter-style__hex{background:linear-gradient(135deg,#fff8c6,#ad8235);color:#272313}
+.winter-card-details{left:8%;right:8%;bottom:5%;padding:8px 4px 3px;color:#fff4c8;background:linear-gradient(180deg,transparent,#06324ac9 30%,#051b2adb);text-shadow:0 1px 3px #00101c}
+.winter-card-details>strong{font-size:clamp(10px,1.15vw,15px);text-transform:uppercase;letter-spacing:.03em}
+.winter-card-details__identity{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;margin-top:3px}
+.winter-card-details__flag{display:inline;line-height:1;font-size:14px;margin:0}
+.winter-card-details__club-badge{width:18px;height:18px;object-fit:contain}
+.winter-card-details__club{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;font-weight:700;color:#fff}
+@media(max-width:600px){.football-card[data-edition='winterglory'] .football-card__face,.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{height:235px}.football-card[data-edition='winterglory'] .football-card__face::after{font-size:35px}.winter-card-details>strong{font-size:10px}.winter-card-details__club{font-size:7px}.winter-card-details__club-badge{width:14px;height:14px}}
+
+/* Image-backed Winter Glory frames; portrait and card information stay independent. */
+.football-card[data-edition='winterglory'] .football-card__face,
+.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{
+ height:290px;margin:8px 2px 0;border:0;border-radius:0;clip-path:none;overflow:hidden;box-shadow:none;
+ background:transparent url('/card-backgrounds/winter-dark.png') center / 100% 100% no-repeat;
+}
+.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{background-image:url('/card-backgrounds/winter-light.png')}
+.football-card[data-edition='winterglory'] .football-card__face::before,.football-card[data-edition='winterglory'] .football-card__face::after{content:none}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo{inset:10% 15% 19%;width:70%;height:auto;overflow:hidden}
+.football-card[data-edition='winterglory'][data-featured] .football-card__face .player-photo img{object-fit:contain;object-position:center bottom;transform:translate(var(--winter-portrait-x,0%),var(--winter-portrait-shift,0%)) scale(var(--winter-portrait-scale,1));transform-origin:center bottom;filter:drop-shadow(0 3px 4px #00162299)}
+.football-card[data-edition='winterglory'] .football-card__face .rating-badge{left:19%;top:12%;color:#fff;text-shadow:0 2px 4px #001328,0 0 5px #001328}
+.football-card[data-edition='winterglory'] .football-card__position{left:20%;top:23%;color:#fff;text-shadow:0 2px 4px #001328,0 0 5px #001328}
+.football-card[data-edition='winterglory'] .winter-styles{left:8%;top:32%}
+.football-card[data-edition='winterglory'] .winter-card-details{left:17%;right:17%;bottom:16%;padding:8px 2px 3px;background:linear-gradient(180deg,transparent,#06273dbd 35%,#051d30d9);color:#fff;text-shadow:0 1px 3px #00101c}
+@media(max-width:600px){.football-card[data-edition='winterglory'] .football-card__face,.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{height:230px}}

@@ -48,3 +48,4 @@ body{font-family:Inter,'Segoe UI',Arial,sans-serif;letter-spacing:-.015em;backgr
 .game-toolbar .game-crest,.game-toolbar .game-logo{width:55px;height:55px}
 .game-auth__story>.game-crest,.game-auth__story .game-logo{width:90px;height:90px}
 @media(max-width:700px){.game-toolbar .game-crest,.game-toolbar .game-logo{width:46px;height:46px}}
+.reserve-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px;align-items:end}.reserve-filters label{min-width:0;font-size:12px}.reserve-filters .arcade-input{width:100%}.reserve-filters__reset{min-height:42px}.reserve-filters__empty{padding:22px 12px;text-align:center;color:var(--game-muted)}

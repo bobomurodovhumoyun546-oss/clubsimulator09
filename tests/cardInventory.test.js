@@ -28,7 +28,7 @@ test('duplicate picks survive reload, train independently and are sold only on r
 });
 test('requested OVR price bands, shared resale and future top-rating caps are respected',async()=>{
  const players=await catalogue,bands={105:[150000,170000],104:[120000,135000],103:[90000,110000],102:[60000,75000],101:[35000,50000]};
- for(const p of players.filter(p=>p.cardOverall>=95)){const [min,max]=bands[p.cardOverall]||[15000,20000];assert.ok(playerPrice(p)>=min&&playerPrice(p)<=max,`${p.fullName} ${p.cardOverall}`);}
+ for(const p of players.filter(p=>p.cardOverall>=95&&p.cardEdition!=='winterglory')){const [min,max]=bands[p.cardOverall]||[15000,20000];assert.ok(playerPrice(p)>=min&&playerPrice(p)<=max,`${p.fullName} ${p.cardOverall}`);}
  for(const ovr of [95,96,97,98,99,100,101,102,103,104,105]){const group=players.filter(p=>p.cardOverall===ovr);assert.ok(group.length);assert.equal(new Set(group.map(p=>sellPrice({sellValues:{[p.id]:1}},p))).size,1);}
  const reference=players.find(p=>p.cardOverall===105),future={...reference,cardOverall:107};assert.ok(playerPrice(future)>=150000&&playerPrice(future)<=170000);
  const trained=players.find(p=>p.cardOverall===98),untrained=players.find(p=>p.cardOverall===103);assert.equal(sellPrice({training:{[trained.id]:5}},trained),sellPrice({},untrained));

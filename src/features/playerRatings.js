@@ -74,6 +74,7 @@ const signatureStats=new Map([
  ['Ousmane Dembélé',99,98],
 ].map(([name,pac,dri])=>[normalizeAnswer(name),{pac,dri}]));
 export function playerAttributes(player,training=0){
+ if(player.cardEdition==='winterglory'&&player.cardAttributes){const boost=Math.max(0,Math.min(5,Number.isFinite(training)?Math.floor(training):0));return {goalkeeper:player.positions?.[0]==='GK',estimated:false,values:Object.fromEntries(Object.entries(player.cardAttributes).map(([key,value])=>[key,value+boost]))};}
  if(player.attributePositions)player={...player,positions:player.attributePositions};
  const info=ratingInfo(player),goalkeeper=fitsPosition(player,'GK'),o=info.overall;
  const keys=goalkeeper?['div','han','kic','ref','spd','pos']:['pac','sho','pas','dri','def','phy'];

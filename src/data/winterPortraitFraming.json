@@ -1,0 +1,477 @@
+{
+  "/player-portraits/winter-glory/palmer-user.png": {
+    "scale": 0.907,
+    "x": -1.42,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-01.png": {
+    "scale": 1.015,
+    "x": 0.97,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-02.png": {
+    "scale": 0.961,
+    "x": -4.92,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-03.png": {
+    "scale": 1.457,
+    "x": 2.03,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-04.png": {
+    "scale": 1.15,
+    "x": -3.27,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-05.png": {
+    "scale": 1.095,
+    "x": -4.3,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/isak-user.png": {
+    "scale": 1.361,
+    "x": 7.71,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/bastoni-user.png": {
+    "scale": 0.954,
+    "x": -2.31,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-08.png": {
+    "scale": 1.059,
+    "x": -2.84,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/featured-09.png": {
+    "scale": 0.929,
+    "x": 0.09,
+    "shift": -1.64
+  },
+  "/player-portraits/winter-glory/featured-10.png": {
+    "scale": 1.302,
+    "x": -3.9,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p228093.png?padding=0.7": {
+    "scale": 0.905,
+    "x": 0.27,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/tzolis.png": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p234577.png?padding=0.7": {
+    "scale": 1.273,
+    "x": 1.24,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p241508.png?padding=0.7": {
+    "scale": 0.987,
+    "x": -0.1,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p213661.png?padding=0.7": {
+    "scale": 1.022,
+    "x": 1.5,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/lindstrom.png": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p244257.png?padding=0.7": {
+    "scale": 1.219,
+    "x": 1.19,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/muldur.png": {
+    "scale": 1.008,
+    "x": 1.45,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p257191.png?padding=0.7": {
+    "scale": 1.188,
+    "x": -1.62,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p245630.png?padding=0.7": {
+    "scale": 0.987,
+    "x": 4.34,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p236703.png?padding=0.7": {
+    "scale": 1.082,
+    "x": -1.9,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/zakharyan.png": {
+    "scale": 1.282,
+    "x": -0.1,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/larsen.png": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/week2-special-lewandowski.png": {
+    "scale": 1.152,
+    "x": -0.09,
+    "shift": 21.2
+  },
+  "/player-portraits/winter-glory/week2-special-delpiero.png": {
+    "scale": 1.453,
+    "x": 0.17,
+    "shift": 1.9
+  },
+  "/player-portraits/winter-glory/week2-special-schmeichel.png": {
+    "scale": 1.546,
+    "x": -2.47,
+    "shift": 29.15
+  },
+  "/player-portraits/winter-glory/week2-special-essien.png": {
+    "scale": 2.146,
+    "x": -7.53,
+    "shift": 46.57
+  },
+  "/player-portraits/winter-glory/week2-special-son.png": {
+    "scale": 1.628,
+    "x": -5.84,
+    "shift": 9.99
+  },
+  "/player-portraits/winter-glory/week2-special-vidic.png": {
+    "scale": 1.133,
+    "x": -0.75,
+    "shift": 20.43
+  },
+  "/player-portraits/winter-glory/week2-special-howard.png": {
+    "scale": 1.634,
+    "x": -0.32,
+    "shift": 34.78
+  },
+  "/player-portraits/winter-glory/week2-special-davies.png": {
+    "scale": 1.481,
+    "x": 0.0,
+    "shift": 28.79
+  },
+  "/player-portraits/winter-glory/week2-special-litmanen.png": {
+    "scale": 1.719,
+    "x": -6.04,
+    "shift": 34.38
+  },
+  "/player-portraits/winter-glory/week2-special-eriksen.png": {
+    "scale": 0.966,
+    "x": 1.54,
+    "shift": -1.36
+  },
+  "/player-portraits/winter-glory/special-dumfries.png": {
+    "scale": 1.273,
+    "x": -6.78,
+    "shift": 25.58
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p163587.png?padding=0.7": {
+    "scale": 1.132,
+    "x": -0.77,
+    "shift": -3.0
+  },
+  "/player-headshots/f1cb3eebd6f7a55799.webp": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/bijol-cutout.png": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/special-khusanov.png": {
+    "scale": 1.172,
+    "x": -1.17,
+    "shift": 10.24
+  },
+  "/player-portraits/winter-glory/oriley-cutout.png": {
+    "scale": 1.203,
+    "x": 0.19,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p229891.png?padding=0.7": {
+    "scale": 1.031,
+    "x": 1.11,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/tel-cutout.png": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/beto-cutout.png": {
+    "scale": 1.254,
+    "x": -0.9,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p274288.png?padding=0.7": {
+    "scale": 1.013,
+    "x": 0.1,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p277432.png?padding=0.7": {
+    "scale": 0.916,
+    "x": 0.81,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p272926.png?padding=0.7": {
+    "scale": 1.194,
+    "x": 0.23,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p248729.png?padding=0.7": {
+    "scale": 1.008,
+    "x": 0.1,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/yuito-suzuki-cutout.png": {
+    "scale": 1.17,
+    "x": 1.45,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/special-debruyne.png": {
+    "scale": 1.244,
+    "x": -3.89,
+    "shift": 25.96
+  },
+  "/player-portraits/winter-glory/special-ferdinand.png": {
+    "scale": 1.395,
+    "x": -3.62,
+    "shift": 13.85
+  },
+  "/player-portraits/winter-glory/special-ginola.png": {
+    "scale": 1.297,
+    "x": 3.83,
+    "shift": -0.38
+  },
+  "/player-portraits/winter-glory/special-aguero.png": {
+    "scale": 1.18,
+    "x": -7.06,
+    "shift": 1.97
+  },
+  "/player-portraits/winter-glory/special-desailly.png": {
+    "scale": 1.013,
+    "x": -4.2,
+    "shift": 0.42
+  },
+  "/player-portraits/winter-glory/special-rudiger.png": {
+    "scale": 1.521,
+    "x": -0.97,
+    "shift": 9.65
+  },
+  "/player-portraits/winter-glory/special-enzo.png": {
+    "scale": 1.358,
+    "x": 0.0,
+    "shift": 0.43
+  },
+  "/player-portraits/winter-glory/special-eldor.png": {
+    "scale": 1.919,
+    "x": -15.61,
+    "shift": 38.19
+  },
+  "/player-portraits/winter-glory/special-chiesa.png": {
+    "scale": 1.129,
+    "x": -0.42,
+    "shift": 9.76
+  },
+  "/player-portraits/winter-glory/special-hjulmand.png": {
+    "scale": 1.575,
+    "x": -16.25,
+    "shift": 37.96
+  },
+  "/player-portraits/winter-glory/special-vanja.png": {
+    "scale": 1.133,
+    "x": -0.16,
+    "shift": -2.5
+  },
+  "/player-headshots/4590eaae8b442f7095.webp": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/hojlund-cutout.png": {
+    "scale": 1.244,
+    "x": 0.15,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/elkhannouss-cutout.png": {
+    "scale": 1.26,
+    "x": 0.7,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/buongiorno-cutout.png": {
+    "scale": 1.302,
+    "x": -0.05,
+    "shift": -3.0
+  },
+  "/player-headshots/0e2fa7b81889700723.webp": {
+    "scale": 0.9,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p247246.png?padding=0.7": {
+    "scale": 1.033,
+    "x": 1.61,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p260926.png?padding=0.7": {
+    "scale": 1.256,
+    "x": 0.12,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/miretti-cutout.png": {
+    "scale": 1.242,
+    "x": -0.61,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/netz-cutout.png": {
+    "scale": 1.199,
+    "x": -0.05,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p239763.png?padding=0.7": {
+    "scale": 1.413,
+    "x": 0.83,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p239978.png?padding=0.7": {
+    "scale": 1.203,
+    "x": 0.35,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/special-henry.png": {
+    "scale": 1.278,
+    "x": -4.73,
+    "shift": 10.6
+  },
+  "/player-portraits/winter-glory/special-hazard.png": {
+    "scale": 1.19,
+    "x": -3.3,
+    "shift": 8.91
+  },
+  "/player-portraits/winter-glory/special-pogba.png": {
+    "scale": 1.163,
+    "x": -0.23,
+    "shift": 19.44
+  },
+  "/player-portraits/winter-glory/special-cole.png": {
+    "scale": 1.499,
+    "x": 0.06,
+    "shift": 26.9
+  },
+  "/player-portraits/winter-glory/special-koeman.png": {
+    "scale": 1.303,
+    "x": -6.2,
+    "shift": 12.85
+  },
+  "/player-portraits/winter-glory/special-hummels.png": {
+    "scale": 1.237,
+    "x": -3.59,
+    "shift": 25.41
+  },
+  "/player-portraits/winter-glory/special-frimpong.png": {
+    "scale": 0.936,
+    "x": 0.04,
+    "shift": 4.16
+  },
+  "/player-portraits/winter-glory/special-rogers.png": {
+    "scale": 1.244,
+    "x": -2.11,
+    "shift": 14.81
+  },
+  "/player-portraits/winter-glory/special-jobe.png": {
+    "scale": 1.275,
+    "x": -6.54,
+    "shift": 7.14
+  },
+  "/player-portraits/winter-glory/special-tonali.png": {
+    "scale": 1.096,
+    "x": -0.46,
+    "shift": 4.54
+  },
+  "/player-portraits/winter-glory/special-perisic.png": {
+    "scale": 1.085,
+    "x": -1.48,
+    "shift": 6.71
+  },
+  "/player-portraits/winter-glory/special-jorginho.png": {
+    "scale": 0.961,
+    "x": -3.07,
+    "shift": 2.86
+  },
+  "/player-portraits/winter-glory/special-sommer.png": {
+    "scale": 0.974,
+    "x": 0.05,
+    "shift": 12.12
+  },
+  "/player-portraits/winter-glory/special-bouaddi.png": {
+    "scale": 0.913,
+    "x": -1.24,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/decuyper-cutout.png": {
+    "scale": 1.156,
+    "x": 0.09,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p243245.png?padding=0.7": {
+    "scale": 1.022,
+    "x": -0.1,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p254551.png?padding=0.7": {
+    "scale": 1.413,
+    "x": 0.0,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/zardes-cutout.png": {
+    "scale": 1.111,
+    "x": -1.51,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/nuamah-cutout.png": {
+    "scale": 0.901,
+    "x": -0.07,
+    "shift": -3.0
+  },
+  "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p262863.png?padding=0.7": {
+    "scale": 1.132,
+    "x": 0.77,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/nypan-cutout.png": {
+    "scale": 1.314,
+    "x": -0.47,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/bardghji-cutout.png": {
+    "scale": 1.06,
+    "x": -1.56,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/olsen-cutout.png": {
+    "scale": 1.149,
+    "x": 1.74,
+    "shift": -3.0
+  },
+  "/player-portraits/winter-glory/cafu-special-new.png": {
+    "scale": 1.083,
+    "x": -1.17,
+    "shift": 18.24
+  },
+  "/player-portraits/winter-glory/palestra-local.png": {
+    "scale": 1.051,
+    "x": -0.99,
+    "shift": -3.0
+  }
+}

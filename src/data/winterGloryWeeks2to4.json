@@ -1,0 +1,1768 @@
+[
+  {
+    "name": "Robert Lewandowski",
+    "week": 2,
+    "overall": 106,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 115,
+      "pas": 99,
+      "dri": 106,
+      "def": 51,
+      "phy": 111
+    },
+    "playStyles": [
+      "Clinical Finisher 3",
+      "Precision Header 1"
+    ],
+    "marketPrice": 205000,
+    "tokenPrice": 1000,
+    "image": "/player-portraits/winter-glory/week2-special-lewandowski.png",
+    "imageSource": "https://cdn.futwiz.com/assets/img/fc24/faces/67297409.png",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Alessandro Del Piero",
+    "week": 2,
+    "overall": 106,
+    "positions": [
+      "CAM",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 108,
+      "sho": 113,
+      "pas": 108,
+      "dri": 113,
+      "def": 46,
+      "phy": 88
+    },
+    "playStyles": [
+      "Finesse Expert 3",
+      "Dead Ball 1"
+    ],
+    "marketPrice": 215000,
+    "tokenPrice": 1250,
+    "image": "/player-portraits/winter-glory/week2-special-delpiero.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4pHiEf-sSQQ7NSy2jiqY2u-hsduVbQEMrR744eSHCag&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Peter Schmeichel",
+    "week": 2,
+    "overall": 106,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 113,
+      "han": 112,
+      "kic": 103,
+      "ref": 115,
+      "spd": 83,
+      "pos": 113
+    },
+    "playStyles": [
+      "Deflector 3",
+      "Rush Out 1"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1250,
+    "image": "/player-portraits/winter-glory/week2-special-schmeichel.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8fqqXpfI4feZs8I_sEGPJRI-gevGSji3luhI2NvnbLg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Michael Essien",
+    "week": 2,
+    "overall": 105,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 94,
+      "pas": 103,
+      "dri": 99,
+      "def": 111,
+      "phy": 113
+    },
+    "playStyles": [
+      "Anticipate 2",
+      "Relentless 1"
+    ],
+    "marketPrice": 170000,
+    "tokenPrice": 750,
+    "image": "/player-portraits/winter-glory/week2-special-essien.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjcBPAN6ZtK6lSm67Re0wl9xl5ppHzqipiES8jZGk7vw&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Son Heung-min",
+    "week": 2,
+    "overall": 105,
+    "positions": [
+      "LW",
+      "ST",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 112,
+      "sho": 111,
+      "pas": 99,
+      "dri": 107,
+      "def": 45,
+      "phy": 91
+    },
+    "playStyles": [
+      "Finesse Expert 2",
+      "Clinical Finisher 1"
+    ],
+    "marketPrice": 180000,
+    "tokenPrice": 800,
+    "image": "/player-portraits/winter-glory/week2-special-son.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZDeRuSyUZtKYHJyK_zT0gqqa9HAsabDtn4e904V3Pbg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Nemanja Vidic",
+    "week": 2,
+    "overall": 105,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 95,
+      "sho": 56,
+      "pas": 85,
+      "dri": 79,
+      "def": 114,
+      "phy": 114
+    },
+    "playStyles": [
+      "Anticipate 2",
+      "Bruiser 1"
+    ],
+    "marketPrice": 180000,
+    "tokenPrice": 800,
+    "image": "/player-portraits/winter-glory/week2-special-vidic.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MKM3n85yzQwfdoOV6LAsTW_Ii2b-fdgopJT4JFAkTg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Tim Howard",
+    "week": 2,
+    "overall": 104,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 109,
+      "han": 106,
+      "kic": 99,
+      "ref": 111,
+      "spd": 78,
+      "pos": 107
+    },
+    "playStyles": [
+      "Deflector 1",
+      "Rush Out 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 650,
+    "image": "/player-portraits/winter-glory/week2-special-howard.png",
+    "imageSource": "https://images-v2.renderz.app/player_25_16254_FF26_ICON_f86e21172c796894?verify=1797573912-cvPWVQQAiz22i3dtRHQOrFFVXGSKKs57cGGXXiKCXvA%3D",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Alphonso Davies",
+    "week": 2,
+    "overall": 104,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 115,
+      "sho": 84,
+      "pas": 96,
+      "dri": 107,
+      "def": 101,
+      "phy": 97
+    },
+    "playStyles": [
+      "Accelerator 2"
+    ],
+    "marketPrice": 150000,
+    "tokenPrice": 650,
+    "image": "/player-portraits/winter-glory/week2-special-davies.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtTV7WOzVkYmykMjV0CqV9utf8YGoe_a4mhAOcNffiog&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Jari Litmanen",
+    "week": 2,
+    "overall": 103,
+    "positions": [
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 95,
+      "sho": 105,
+      "pas": 106,
+      "dri": 104,
+      "def": 52,
+      "phy": 83
+    },
+    "playStyles": [
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 90000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/week2-special-litmanen.png",
+    "imageSource": "https://images-v2.renderz.app/player_24_239114_WW25_ICON_7e364f2c658688fe?verify=1796761339-lH9h8MFeKhREoGd1jNN4UD8UOq8LRnZkz1V02hQ5ZO0%3D",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Christian Eriksen",
+    "week": 2,
+    "overall": 103,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 87,
+      "sho": 100,
+      "pas": 110,
+      "dri": 103,
+      "def": 69,
+      "phy": 81
+    },
+    "playStyles": [
+      "Incisive Through Pass 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/week2-special-eriksen.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfVNAXK69bU77ICf5aof0txSGtwwEwhb-5TVJh9lkUpQ&s",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Denzel Dumfries",
+    "week": 2,
+    "overall": 103,
+    "positions": [
+      "RB",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 107,
+      "sho": 87,
+      "pas": 94,
+      "dri": 96,
+      "def": 102,
+      "phy": 108
+    },
+    "playStyles": [
+      "Bruiser 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-dumfries.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoDO0UGBgMoyCJUgJcYarND2IQx3fTPqJc1c6n8wVajg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Kasper Schmeichel",
+    "week": 2,
+    "overall": 102,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 105,
+      "han": 102,
+      "kic": 94,
+      "ref": 106,
+      "spd": 70,
+      "pos": 104
+    },
+    "playStyles": [
+      "Deflector 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100
+  },
+  {
+    "name": "Noah Okafor",
+    "week": 2,
+    "overall": 102,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 104,
+      "sho": 96,
+      "pas": 86,
+      "dri": 100,
+      "def": 37,
+      "phy": 86
+    },
+    "playStyles": [
+      "Clinical Finisher 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100
+  },
+  {
+    "name": "Jaka Bijol",
+    "week": 2,
+    "overall": 101,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 90,
+      "sho": 60,
+      "pas": 89,
+      "dri": 78,
+      "def": 105,
+      "phy": 108
+    },
+    "playStyles": [
+      "Guardian 1"
+    ],
+    "marketPrice": 55000,
+    "tokenPrice": 75,
+    "image": "/player-portraits/winter-glory/bijol-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoPMhHGGSHYS8XPRa8rLyYedmPLctone5a2MyPorm5yg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Abdukodir Khusanov",
+    "week": 2,
+    "overall": 103,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 45,
+      "pas": 80,
+      "dri": 78,
+      "def": 101,
+      "phy": 104
+    },
+    "playStyles": [
+      "Accelerator 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-khusanov.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_juDw-8BRGCYSAvrUYANvUbdd5ujHOJ_1CxTNXpDklQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Matt O'Riley",
+    "week": 2,
+    "overall": 101,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 94,
+      "pas": 103,
+      "dri": 100,
+      "def": 78,
+      "phy": 90
+    },
+    "playStyles": [],
+    "marketPrice": 55000,
+    "tokenPrice": 75,
+    "image": "/player-portraits/winter-glory/oriley-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflOOrrFZSjmKuJfFMoAZ0UOg7_C7l_fJNT1nh4WTn1Q&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Julian Ryerson",
+    "week": 2,
+    "overall": 100,
+    "positions": [
+      "RB",
+      "LB"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 73,
+      "pas": 91,
+      "dri": 93,
+      "def": 101,
+      "phy": 99
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50
+  },
+  {
+    "name": "Mathys Tel",
+    "week": 2,
+    "overall": 100,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 100,
+      "pas": 85,
+      "dri": 100,
+      "def": 39,
+      "phy": 87
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50,
+    "image": "/player-portraits/winter-glory/tel-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMevE1osPt92pSe2n_YtvH6sUl1lK4nFU1Pr-E9oXpRA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Beto",
+    "week": 2,
+    "overall": 100,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 102,
+      "sho": 103,
+      "pas": 78,
+      "dri": 91,
+      "def": 42,
+      "phy": 106
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50,
+    "image": "/player-portraits/winter-glory/beto-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7lgguCxgHErBZTsv6QIV1dSUDMJ23O7D5RaZxVlKiZg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Oscar Gloukh",
+    "week": 2,
+    "overall": 99,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 96,
+      "sho": 92,
+      "pas": 99,
+      "dri": 102,
+      "def": 45,
+      "phy": 75
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30
+  },
+  {
+    "name": "Patrick Dorgu",
+    "week": 2,
+    "overall": 99,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 74,
+      "pas": 88,
+      "dri": 96,
+      "def": 96,
+      "phy": 99
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30
+  },
+  {
+    "name": "Lucas Bergvall",
+    "week": 2,
+    "overall": 98,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 85,
+      "pas": 97,
+      "dri": 98,
+      "def": 85,
+      "phy": 91
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20
+  },
+  {
+    "name": "Gustav Isaksen",
+    "week": 2,
+    "overall": 98,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 94,
+      "pas": 91,
+      "dri": 102,
+      "def": 42,
+      "phy": 79
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20
+  },
+  {
+    "name": "Yuito Suzuki",
+    "week": 2,
+    "overall": 98,
+    "positions": [
+      "CAM",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 96,
+      "sho": 95,
+      "pas": 93,
+      "dri": 98,
+      "def": 40,
+      "phy": 81
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20,
+    "image": "/player-portraits/winter-glory/yuito-suzuki-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgURgfcY7ut4ozWmvsNMGQTdF6d_4d7F_SsMNb39CNJA&s",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Kevin De Bruyne",
+    "week": 3,
+    "overall": 106,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 96,
+      "sho": 111,
+      "pas": 115,
+      "dri": 110,
+      "def": 80,
+      "phy": 94
+    },
+    "playStyles": [
+      "Incisive Through Pass 2",
+      "Bullet Pass 2"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1200,
+    "image": "/player-portraits/winter-glory/special-debruyne.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa24/img/players/p67301849.png?fm=png&ixlib=java-2.1.0&w=224&s=beda63c80ce61f3e454e5a774f6dd267",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Rio Ferdinand",
+    "week": 3,
+    "overall": 106,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 109,
+      "sho": 65,
+      "pas": 99,
+      "dri": 95,
+      "def": 115,
+      "phy": 113
+    },
+    "playStyles": [
+      "Anticipate 3",
+      "Precision Header 1"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1200,
+    "image": "/player-portraits/winter-glory/special-ferdinand.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdqEAhNna3MHnFFBMqNyZv_OjGi2F25YbVbAXBx0TogA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "David Ginola",
+    "week": 3,
+    "overall": 105,
+    "positions": [
+      "LW",
+      "ST",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 109,
+      "sho": 108,
+      "pas": 105,
+      "dri": 113,
+      "def": 47,
+      "phy": 97
+    },
+    "playStyles": [
+      "Trickster 2",
+      "Finesse Expert 1"
+    ],
+    "marketPrice": 175000,
+    "tokenPrice": 750,
+    "image": "/player-portraits/winter-glory/special-ginola.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXughSxy06n84cihLGuvEA9xUv7NI1mClkIonYKqcFtw&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Sergio Aguero",
+    "week": 3,
+    "overall": 105,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 108,
+      "sho": 113,
+      "pas": 95,
+      "dri": 111,
+      "def": 42,
+      "phy": 95
+    },
+    "playStyles": [
+      "Clinical Finisher 2",
+      "First Touch 1"
+    ],
+    "marketPrice": 175000,
+    "tokenPrice": 750,
+    "image": "/player-portraits/winter-glory/special-aguero.png",
+    "imageSource": "https://cdn.futbin.com/content/fifa21/img/players/p100816375.png",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Marcel Desailly",
+    "week": 3,
+    "overall": 105,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 106,
+      "sho": 58,
+      "pas": 91,
+      "dri": 87,
+      "def": 114,
+      "phy": 108
+    },
+    "playStyles": [
+      "Anticipate 2",
+      "Guardian 1"
+    ],
+    "marketPrice": 175000,
+    "tokenPrice": 750,
+    "nationality": "France",
+    "image": "/player-portraits/winter-glory/special-desailly.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToqdCaQP_QFzED9lFdSl3_epV1nUhO5GQ7bAcUI3bOfQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Antonio Rudiger",
+    "week": 3,
+    "overall": 104,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 104,
+      "sho": 65,
+      "pas": 89,
+      "dri": 84,
+      "def": 109,
+      "phy": 113
+    },
+    "playStyles": [
+      "Guardian 1",
+      "Bruiser 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-rudiger.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPdBZTXP5BrIwekly4xiwIT1fe1W6lIVVhSjmZHlQGbA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Enzo Fernandez",
+    "week": 3,
+    "overall": 104,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 93,
+      "sho": 94,
+      "pas": 108,
+      "dri": 103,
+      "def": 99,
+      "phy": 96
+    },
+    "playStyles": [
+      "Relentless 1",
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-enzo.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5-NjqgJXGBmMxydtv74812IZLXgAEJu3-WCJfwBJiBQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Eldor Shomurodov",
+    "week": 3,
+    "overall": 104,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 107,
+      "pas": 89,
+      "dri": 100,
+      "def": 47,
+      "phy": 104
+    },
+    "playStyles": [
+      "Clinical Finisher 1",
+      "Precision Header 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-eldor.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqGL8KdTMvC7RohgSIMXsFZw10KD8TZQfsURWiKKtX1Q&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Federico Chiesa",
+    "week": 3,
+    "overall": 103,
+    "positions": [
+      "LW",
+      "RW",
+      "LM",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 111,
+      "sho": 103,
+      "pas": 95,
+      "dri": 106,
+      "def": 48,
+      "phy": 89
+    },
+    "playStyles": [
+      "Rapid 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-chiesa.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb11WcKrmOyn0NP8pXIThbzmkTPeueRb-rxIaPoWvUXA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Morten Hjulmand",
+    "week": 3,
+    "overall": 103,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 90,
+      "sho": 83,
+      "pas": 100,
+      "dri": 94,
+      "def": 106,
+      "phy": 106
+    },
+    "playStyles": [
+      "Guardian 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-hjulmand.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa25/img/players/p50576317.png?fm=png&ixlib=java-2.1.0&verzion=2&w=252&s=bf2335024d26f35de3b8f42b1db8544a",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Vanja Milinkovic-Savic",
+    "week": 3,
+    "overall": 103,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 108,
+      "han": 104,
+      "kic": 105,
+      "ref": 108,
+      "spd": 69,
+      "pos": 105
+    },
+    "playStyles": [
+      "Deflector 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-vanja.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5OCN74tABQyL6UiB6-8iuVKjrEyAfbIaZKvaCkusW3w&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Jamie Vardy",
+    "week": 3,
+    "overall": 102,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 105,
+      "pas": 81,
+      "dri": 95,
+      "def": 43,
+      "phy": 89
+    },
+    "playStyles": [
+      "Clinical Finisher 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100
+  },
+  {
+    "name": "Rasmus Hojlund",
+    "week": 3,
+    "overall": 102,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 106,
+      "sho": 102,
+      "pas": 83,
+      "dri": 96,
+      "def": 40,
+      "phy": 104
+    },
+    "playStyles": [
+      "Bruiser 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100,
+    "image": "/player-portraits/winter-glory/hojlund-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmQ0QgGe16QG5ZrctV8ZHFG10roeu9GWqUdC1JbFcGRA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Marco Palestra",
+    "week": 3,
+    "overall": 102,
+    "positions": [
+      "RB",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 71,
+      "pas": 88,
+      "dri": 94,
+      "def": 97,
+      "phy": 93
+    },
+    "playStyles": [
+      "Accelerator 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100,
+    "image": "/player-portraits/winter-glory/palestra-local.png",
+    "imageSource": "https://cdn.futwiz.com/assets/img/fc26/faces/278339.png",
+    "portraitStyle": "winterCutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Bilal El Khannouss",
+    "week": 3,
+    "overall": 98,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 94,
+      "sho": 88,
+      "pas": 101,
+      "dri": 104,
+      "def": 57,
+      "phy": 79
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20,
+    "image": "/player-portraits/winter-glory/elkhannouss-cutout.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa27/img/players/257504.png?fm=png&ixlib=java-2.1.0&verzion=3&w=162&s=1afdc2c2765109d9520a580e359df738",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Alessandro Buongiorno",
+    "week": 3,
+    "overall": 101,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 52,
+      "pas": 83,
+      "dri": 79,
+      "def": 106,
+      "phy": 105
+    },
+    "playStyles": [],
+    "marketPrice": 55000,
+    "tokenPrice": 75,
+    "image": "/player-portraits/winter-glory/buongiorno-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9q8U5LZIaK1adBu1MzGSTxZEfANC-O991SZWbhbXrKQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Abbosbek Fayzullaev",
+    "week": 3,
+    "overall": 100,
+    "positions": [
+      "CAM",
+      "LW"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 92,
+      "pas": 97,
+      "dri": 102,
+      "def": 42,
+      "phy": 72
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50
+  },
+  {
+    "name": "Khephren Thuram",
+    "week": 3,
+    "overall": 100,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 85,
+      "pas": 96,
+      "dri": 97,
+      "def": 95,
+      "phy": 102
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50
+  },
+  {
+    "name": "Kevin Schade",
+    "week": 3,
+    "overall": 99,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 108,
+      "sho": 95,
+      "pas": 84,
+      "dri": 98,
+      "def": 40,
+      "phy": 91
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30
+  },
+  {
+    "name": "Fabio Miretti",
+    "week": 3,
+    "overall": 99,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 90,
+      "sho": 88,
+      "pas": 99,
+      "dri": 99,
+      "def": 78,
+      "phy": 83
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30,
+    "image": "/player-portraits/winter-glory/miretti-cutout.png",
+    "imageSource": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p268802.png?padding=0.7",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Luca Netz",
+    "week": 3,
+    "overall": 99,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 71,
+      "pas": 90,
+      "dri": 94,
+      "def": 96,
+      "phy": 88
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30,
+    "image": "/player-portraits/winter-glory/netz-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuog4PZnYaRGvblFCZfiieAjE4bSOcAQoeUxKRXUeqrA&s=100",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Edon Zhegrova",
+    "week": 3,
+    "overall": 100,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 96,
+      "pas": 91,
+      "dri": 104,
+      "def": 38,
+      "phy": 76
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50
+  },
+  {
+    "name": "Dennis Man",
+    "week": 3,
+    "overall": 98,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 100,
+      "sho": 94,
+      "pas": 89,
+      "dri": 100,
+      "def": 39,
+      "phy": 80
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20
+  },
+  {
+    "name": "Thierry Henry",
+    "week": 4,
+    "overall": 106,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 115,
+      "sho": 113,
+      "pas": 106,
+      "dri": 113,
+      "def": 48,
+      "phy": 102
+    },
+    "playStyles": [
+      "Rapid 3",
+      "Clinical Finisher 1"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1200,
+    "image": "/player-portraits/winter-glory/special-henry.png",
+    "imageSource": "https://cdn.futwiz.com/assets/img/fc25/faces/67110489.png",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Eden Hazard",
+    "week": 4,
+    "overall": 106,
+    "positions": [
+      "LW",
+      "LM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 111,
+      "sho": 108,
+      "pas": 109,
+      "dri": 115,
+      "def": 43,
+      "phy": 95
+    },
+    "playStyles": [
+      "Technical 2",
+      "Trickster 2"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1200,
+    "image": "/player-portraits/winter-glory/special-hazard.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2v2r1_f2T0rptPc6NtshMCdJW-d5vAM9QAbvB3yZXrw&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Paul Pogba",
+    "week": 4,
+    "overall": 105,
+    "positions": [
+      "CM",
+      "CAM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 107,
+      "pas": 112,
+      "dri": 109,
+      "def": 94,
+      "phy": 111
+    },
+    "playStyles": [
+      "Bullet Pass 2",
+      "Power Shot 1"
+    ],
+    "marketPrice": 175000,
+    "tokenPrice": 750,
+    "image": "/player-portraits/winter-glory/special-pogba.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa26/img/players/p100859160.png?fm=png&ixlib=java-2.1.0&verzion=1&w=252&s=9e890e5202608cd36df31ca0e26e8ef8",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Ashley Cole",
+    "week": 4,
+    "overall": 106,
+    "positions": [
+      "LB"
+    ],
+    "attributes": {
+      "pac": 112,
+      "sho": 77,
+      "pas": 101,
+      "dri": 105,
+      "def": 112,
+      "phy": 101
+    },
+    "playStyles": [
+      "Accelerator 3",
+      "Anticipate 1"
+    ],
+    "marketPrice": 210000,
+    "tokenPrice": 1200,
+    "image": "/player-portraits/winter-glory/special-cole.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuXOPQhTd4IGAuGf6JGgaQY7bltymcPlfzzlvdqSjP3A&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Ronald Koeman",
+    "week": 4,
+    "overall": 104,
+    "positions": [
+      "CB",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 104,
+      "pas": 108,
+      "dri": 91,
+      "def": 110,
+      "phy": 105
+    },
+    "playStyles": [
+      "Dead Ball 1",
+      "Power Shot 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-koeman.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa26/img/players/p50499328.png?fm=png&ixlib=java-2.1.0&verzion=1&w=168&s=48bee70d35711b5dc02ca50f0abb512e",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Mats Hummels",
+    "week": 4,
+    "overall": 104,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 89,
+      "sho": 69,
+      "pas": 100,
+      "dri": 91,
+      "def": 111,
+      "phy": 107
+    },
+    "playStyles": [
+      "Anticipate 1",
+      "Guardian 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-hummels.png",
+    "imageSource": "https://cdn3.futbin.com/content/fifa24/img/players/p84064683.png?fm=png&ixlib=java-2.1.0&w=224&s=24f4507b9aa5ffe19d85beb2e39a9c7c",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Jeremie Frimpong",
+    "week": 4,
+    "overall": 104,
+    "positions": [
+      "RB",
+      "RM",
+      "RW"
+    ],
+    "attributes": {
+      "pac": 115,
+      "sho": 91,
+      "pas": 101,
+      "dri": 109,
+      "def": 95,
+      "phy": 88
+    },
+    "playStyles": [
+      "Accelerator 1",
+      "Crossing 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-frimpong.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGZ8dW4D0xhzRyROSSmaCH1_oL_f4lLRZBuGL-PqvSKw&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Morgan Rogers",
+    "week": 4,
+    "overall": 104,
+    "positions": [
+      "CAM",
+      "LW",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 105,
+      "sho": 101,
+      "pas": 102,
+      "dri": 107,
+      "def": 57,
+      "phy": 103
+    },
+    "playStyles": [
+      "Tiki Taka 1",
+      "Finesse Expert 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 600,
+    "image": "/player-portraits/winter-glory/special-rogers.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp6pNAYoSVmdA1TVnZUFK6mkOvR6Hyl5_dWI8CBj0x5w&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Jobe Bellingham",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 91,
+      "pas": 101,
+      "dri": 102,
+      "def": 99,
+      "phy": 105
+    },
+    "playStyles": [
+      "Relentless 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-jobe.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT91DiAMO1192In6OXxAXAp31iLFGZEebStBDizPI4SPQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Sandro Tonali",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 95,
+      "pas": 106,
+      "dri": 101,
+      "def": 103,
+      "phy": 101
+    },
+    "playStyles": [
+      "Bullet Pass 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-tonali.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9zZkuiuthKWNZF2UfyLy4kYxb0yfRBw9XCfdrhXsCcA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Ivan Perisic",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "LM",
+      "LW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 102,
+      "sho": 104,
+      "pas": 105,
+      "dri": 102,
+      "def": 70,
+      "phy": 99
+    },
+    "playStyles": [
+      "Crossing 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-perisic.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM9qv5DQfcfQfSBdJ2jOx1-ItYN6UNeLjHVNmIyznWAg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Jorginho",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 80,
+      "sho": 85,
+      "pas": 107,
+      "dri": 98,
+      "def": 98,
+      "phy": 85
+    },
+    "playStyles": [
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-jorginho.png",
+    "imageSource": "https://cdn.futwiz.com/assets/img/fifa21/faces/84091578.png",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Yann Sommer",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 104,
+      "han": 104,
+      "kic": 100,
+      "ref": 108,
+      "spd": 74,
+      "pos": 104
+    },
+    "playStyles": [
+      "Deflector 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-sommer.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB--3RdiID_Y7Xl0ISTR9j9mvK3KtaclcIFGBxuH-4dA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Ayoub Bouaddi",
+    "week": 4,
+    "overall": 103,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 90,
+      "sho": 80,
+      "pas": 98,
+      "dri": 97,
+      "def": 94,
+      "phy": 91
+    },
+    "playStyles": [
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/special-bouaddi.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8lnHWpMOY9zxdUk9vifX9ZE4I2PXBc1wT2tVn9I89Ww&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Maxim De Cuyper",
+    "week": 4,
+    "overall": 102,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 80,
+      "pas": 101,
+      "dri": 98,
+      "def": 99,
+      "phy": 88
+    },
+    "playStyles": [],
+    "marketPrice": 70000,
+    "tokenPrice": 100,
+    "image": "/player-portraits/winter-glory/decuyper-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9kdb_tCaN9rW2RwNIWkEfMHrakwKUga4wkJZnM787tg&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Orkun Kokcu",
+    "week": 4,
+    "overall": 101,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 90,
+      "sho": 95,
+      "pas": 103,
+      "dri": 100,
+      "def": 79,
+      "phy": 88
+    },
+    "playStyles": [],
+    "marketPrice": 55000,
+    "tokenPrice": 75
+  },
+  {
+    "name": "Georges Mikautadze",
+    "week": 4,
+    "overall": 101,
+    "positions": [
+      "ST",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 102,
+      "pas": 90,
+      "dri": 102,
+      "def": 39,
+      "phy": 84
+    },
+    "playStyles": [],
+    "marketPrice": 55000,
+    "tokenPrice": 75
+  },
+  {
+    "name": "Gyasi Zardes",
+    "week": 4,
+    "overall": 100,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 99,
+      "sho": 97,
+      "pas": 78,
+      "dri": 89,
+      "def": 43,
+      "phy": 99
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50,
+    "image": "/player-portraits/winter-glory/zardes-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbv9qAaDtmdz6hkBTGLoVuMK1jAXaFIkWZbBNetDtOrA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Ernest Nuamah",
+    "week": 4,
+    "overall": 100,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "attributes": {
+      "pac": 107,
+      "sho": 91,
+      "pas": 87,
+      "dri": 101,
+      "def": 39,
+      "phy": 82
+    },
+    "playStyles": [],
+    "marketPrice": 45000,
+    "tokenPrice": 50,
+    "image": "/player-portraits/winter-glory/nuamah-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ18FeIFWKkMy-ENmZVHd4YItt8SUer3LxOHowjbsQhrQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Antonio Nusa",
+    "week": 4,
+    "overall": 99,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "attributes": {
+      "pac": 106,
+      "sho": 90,
+      "pas": 91,
+      "dri": 103,
+      "def": 40,
+      "phy": 78
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30
+  },
+  {
+    "name": "Sverre Nypan",
+    "week": 4,
+    "overall": 99,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 87,
+      "pas": 97,
+      "dri": 98,
+      "def": 76,
+      "phy": 82
+    },
+    "playStyles": [],
+    "marketPrice": 35000,
+    "tokenPrice": 30,
+    "image": "/player-portraits/winter-glory/nypan-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCmCtdZVVxaOk-QYs-U-8YEtu0q8DXNo6Nb52Qh8TjsQ&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Roony Bardghji",
+    "week": 4,
+    "overall": 98,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 100,
+      "sho": 96,
+      "pas": 90,
+      "dri": 102,
+      "def": 37,
+      "phy": 75
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20,
+    "image": "/player-portraits/winter-glory/bardghji-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWPPyfb5uwinu8Rn-HFNMbuCwh16nZRxx3LRvflK2uWA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Andreas Skov Olsen",
+    "week": 4,
+    "overall": 98,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 98,
+      "pas": 94,
+      "dri": 96,
+      "def": 43,
+      "phy": 89
+    },
+    "playStyles": [],
+    "marketPrice": 25000,
+    "tokenPrice": 20,
+    "image": "/player-portraits/winter-glory/olsen-cutout.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYyiQNzycFdJd_GsfFU6pDe6OdSO2CLMNYeMQ8NJo1HA&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  }
+]

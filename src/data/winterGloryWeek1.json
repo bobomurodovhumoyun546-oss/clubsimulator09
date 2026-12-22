@@ -1,0 +1,577 @@
+[
+  {
+    "name": "Cole Palmer",
+    "overall": 106,
+    "positions": [
+      "CAM",
+      "RM",
+      "RW"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 110,
+      "pas": 112,
+      "dri": 113,
+      "def": 58,
+      "phy": 85
+    },
+    "playStyles": [
+      "Finesse Expert 3",
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 200000,
+    "tokenPrice": 1000,
+    "image": "/player-portraits/winter-glory/palmer-user.png"
+  },
+  {
+    "name": "Cafu",
+    "overall": 106,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "attributes": {
+      "pac": 111,
+      "sho": 82,
+      "pas": 104,
+      "dri": 106,
+      "def": 110,
+      "phy": 108
+    },
+    "playStyles": [
+      "Accelerator 3",
+      "Guardian 1"
+    ],
+    "marketPrice": 220000,
+    "tokenPrice": 1400,
+    "image": "/player-portraits/winter-glory/cafu-special-new.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nciuGPAiSFmIzkUh5i3tzShJe4xu2Spp3_Csm8zYag&s=10",
+    "portraitStyle": "winterCutout",
+    "imageAuthor": "User-provided source; AI-edited cutout",
+    "imageLicense": "Source rights unverified"
+  },
+  {
+    "name": "Christian Pulisic",
+    "overall": 105,
+    "positions": [
+      "RW",
+      "RM",
+      "ST"
+    ],
+    "attributes": {
+      "pac": 110,
+      "sho": 103,
+      "pas": 100,
+      "dri": 109,
+      "def": 48,
+      "phy": 85
+    },
+    "playStyles": [
+      "Rapid 2",
+      "Clinical Finisher 1"
+    ],
+    "marketPrice": 175000,
+    "tokenPrice": 700,
+    "image": "/player-portraits/winter-glory/featured-02.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3u_8RijOIPlyEUP68YIsvid739A4g8UdWpA-Vp60nVg&s=10",
+    "portraitStyle": "winterCutout"
+  },
+  {
+    "name": "Raphinha",
+    "overall": 106,
+    "positions": [
+      "LW"
+    ],
+    "attributes": {
+      "pac": 111,
+      "sho": 108,
+      "pas": 103,
+      "dri": 110,
+      "def": 73,
+      "phy": 100
+    },
+    "playStyles": [
+      "Rapid 2",
+      "Clinical Finisher 2"
+    ],
+    "marketPrice": 213000,
+    "tokenPrice": 1250,
+    "image": "/player-portraits/winter-glory/featured-03.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_WdVwwwJlJ7L42ChZgb8KWvpH5_vAKPhyKg6-KlmKew&s=10",
+    "portraitStyle": "winterCutout"
+  },
+  {
+    "name": "John Terry",
+    "overall": 105,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 99,
+      "sho": 65,
+      "pas": 91,
+      "dri": 82,
+      "def": 113,
+      "phy": 112
+    },
+    "playStyles": [
+      "Anticipate 2",
+      "Bruiser 1"
+    ],
+    "marketPrice": 180000,
+    "tokenPrice": 750,
+    "image": "/player-portraits/winter-glory/featured-04.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREePdS-mswIx3869rgFbT9aMOoQUkHVxl50mLDibEjlQ&s=10",
+    "portraitStyle": "winterCutout"
+  },
+  {
+    "name": "Martin Odegaard",
+    "overall": 104,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 97,
+      "sho": 98,
+      "pas": 110,
+      "dri": 108,
+      "def": 72,
+      "phy": 82
+    },
+    "playStyles": [
+      "Incisive Through Pass 1",
+      "Bullet Pass 1"
+    ],
+    "marketPrice": 140000,
+    "tokenPrice": 500,
+    "image": "/player-portraits/winter-glory/featured-05.png",
+    "imageSource": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/41fc/live/6d8afb80-ace1-11f1-a91a-5f4222780d03.jpg",
+    "portraitStyle": "winterCutout",
+    "nationality": "Norway",
+    "currentClub": "Arsenal"
+  },
+  {
+    "name": "Alexander Isak",
+    "overall": 104,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 107,
+      "sho": 108,
+      "pas": 87,
+      "dri": 104,
+      "def": 42,
+      "phy": 94
+    },
+    "playStyles": [
+      "Clinical Finisher 1",
+      "Precision Header 1"
+    ],
+    "marketPrice": 145000,
+    "tokenPrice": 500,
+    "image": "/player-portraits/winter-glory/isak-user.png"
+  },
+  {
+    "name": "Alessandro Bastoni",
+    "overall": 104,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pac": 96,
+      "sho": 60,
+      "pas": 100,
+      "dri": 88,
+      "def": 109,
+      "phy": 105
+    },
+    "playStyles": [
+      "Bruiser 1",
+      "Bullet Pass 1"
+    ],
+    "marketPrice": 135000,
+    "tokenPrice": 450,
+    "image": "/player-portraits/winter-glory/bastoni-user.png"
+  },
+  {
+    "name": "Alejandro Grimaldo",
+    "overall": 103,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 91,
+      "pas": 105,
+      "dri": 103,
+      "def": 98,
+      "phy": 83
+    },
+    "playStyles": [
+      "Dead Ball 1"
+    ],
+    "marketPrice": 90000,
+    "tokenPrice": 250,
+    "image": "/player-portraits/winter-glory/featured-08.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI4y0QpX3n7aT3-q84vU77exBoU-uK1YF0TB0i5wXvCEkMH4LDpD3wdDdp&s=10",
+    "portraitStyle": "winterCutout"
+  },
+  {
+    "name": "Jadon Sancho",
+    "overall": 103,
+    "positions": [
+      "LW",
+      "RW",
+      "LM",
+      "RM"
+    ],
+    "attributes": {
+      "pac": 104,
+      "sho": 96,
+      "pas": 99,
+      "dri": 108,
+      "def": 43,
+      "phy": 78
+    },
+    "playStyles": [
+      "Trickster 1"
+    ],
+    "marketPrice": 100000,
+    "tokenPrice": 300,
+    "image": "/player-portraits/winter-glory/featured-09.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBTAYriYAjuAlob7JG734mfvBwjEAQn9Jh1dEv2IcsKg&s",
+    "portraitStyle": "winterCutout",
+    "nationality": "England"
+  },
+  {
+    "name": "Michael Laudrup",
+    "overall": 103,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 99,
+      "sho": 98,
+      "pas": 110,
+      "dri": 107,
+      "def": 52,
+      "phy": 81
+    },
+    "playStyles": [
+      "Tiki Taka 1"
+    ],
+    "marketPrice": 95000,
+    "tokenPrice": 250,
+    "image": "/player-portraits/winter-glory/featured-10.png",
+    "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1TnI002KJ-R-1xdQDdfn-kGYqXcDRvLLSXEMY8HPpzg&s=10",
+    "portraitStyle": "winterCutout"
+  },
+  {
+    "name": "Marcus Thuram",
+    "overall": 102,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 104,
+      "sho": 101,
+      "pas": 85,
+      "dri": 96,
+      "def": 46,
+      "phy": 104
+    },
+    "playStyles": [
+      "Bruiser 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p228093.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Marcus+Thuram&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "inter-milan-18"
+  },
+  {
+    "name": "Christos Tzolis",
+    "overall": 102,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 103,
+      "sho": 99,
+      "pas": 91,
+      "dri": 103,
+      "def": 43,
+      "phy": 84
+    },
+    "playStyles": [
+      "Technical 1"
+    ],
+    "marketPrice": 75000,
+    "tokenPrice": 150,
+    "image": "/player-portraits/winter-glory/tzolis.png",
+    "nationality": "Greece",
+    "currentClub": "Arsenal"
+  },
+  {
+    "name": "Diogo Costa",
+    "overall": 102,
+    "positions": [
+      "GK"
+    ],
+    "attributes": {
+      "div": 103,
+      "han": 101,
+      "kic": 104,
+      "ref": 105,
+      "spd": 74,
+      "pos": 101
+    },
+    "playStyles": [
+      "Rush Out 1"
+    ],
+    "marketPrice": 70000,
+    "tokenPrice": 100,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p234577.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Diogo+Costa&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "fc-porto-1"
+  },
+  {
+    "name": "Mikkel Damsgaard",
+    "overall": 101,
+    "positions": [
+      "CAM",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 94,
+      "sho": 91,
+      "pas": 103,
+      "dri": 102,
+      "def": 58,
+      "phy": 77
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p241508.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Mikkel+Damsgaard&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "brentford-8"
+  },
+  {
+    "name": "Andreas Christensen",
+    "overall": 101,
+    "positions": [
+      "CB",
+      "CDM"
+    ],
+    "attributes": {
+      "pac": 89,
+      "sho": 52,
+      "pas": 92,
+      "dri": 82,
+      "def": 105,
+      "phy": 99
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p213661.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Andreas+Christensen&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "barcelona-6"
+  },
+  {
+    "name": "Jesper Lindstrom",
+    "overall": 101,
+    "positions": [
+      "RW",
+      "CAM"
+    ],
+    "attributes": {
+      "pac": 104,
+      "sho": 92,
+      "pas": 93,
+      "dri": 102,
+      "def": 46,
+      "phy": 78
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "/player-portraits/winter-glory/lindstrom.png",
+    "nationality": "Denmark",
+    "currentClub": "FC Red Bull Salzburg"
+  },
+  {
+    "name": "Jonathan Burkardt",
+    "overall": 100,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 98,
+      "sho": 102,
+      "pas": 80,
+      "dri": 94,
+      "def": 40,
+      "phy": 94
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p244257.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Jonathan+Burkardt&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "eintracht-frankfurt-11"
+  },
+  {
+    "name": "Mert Muldur",
+    "overall": 100,
+    "positions": [
+      "RB",
+      "LB"
+    ],
+    "attributes": {
+      "pac": 101,
+      "sho": 68,
+      "pas": 87,
+      "dri": 91,
+      "def": 98,
+      "phy": 99
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "/player-portraits/winter-glory/muldur.png",
+    "nationality": "Turkey",
+    "currentClub": "Fenerbah?e"
+  },
+  {
+    "name": "Anton Stach",
+    "overall": 100,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 88,
+      "sho": 84,
+      "pas": 94,
+      "dri": 87,
+      "def": 100,
+      "phy": 103
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p257191.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Anton+Stach&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "tsg-hoffenheim-4"
+  },
+  {
+    "name": "Youssouf Fofana",
+    "overall": 99,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 81,
+      "pas": 93,
+      "dri": 91,
+      "def": 99,
+      "phy": 102
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p245630.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=Youssouf+Fofana&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "ac-milan-9"
+  },
+  {
+    "name": "David Raum",
+    "overall": 99,
+    "positions": [
+      "LB",
+      "LM"
+    ],
+    "attributes": {
+      "pac": 100,
+      "sho": 75,
+      "pas": 98,
+      "dri": 92,
+      "def": 94,
+      "phy": 90
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p236703.png?padding=0.7",
+    "imageSource": "https://drop-api.ea.com/rating/ea-sports-fc?locale=en&search=David+Raum&limit=10",
+    "imageAuthor": "EA SPORTS",
+    "imageLicense": "Р вЂ™Р’В© EA SPORTS",
+    "imagePlayerId": "rb-leipzig-5"
+  },
+  {
+    "name": "Arsen Zakharyan",
+    "overall": 98,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 89,
+      "pas": 98,
+      "dri": 98,
+      "def": 52,
+      "phy": 76
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "/player-portraits/winter-glory/zakharyan.png",
+    "nationality": "Russia",
+    "currentClub": "Real Sociedad"
+  },
+  {
+    "name": "Jorgen Strand Larsen",
+    "overall": 98,
+    "positions": [
+      "ST"
+    ],
+    "attributes": {
+      "pac": 91,
+      "sho": 100,
+      "pas": 77,
+      "dri": 88,
+      "def": 38,
+      "phy": 101
+    },
+    "playStyles": [],
+    "marketPrice": null,
+    "tokenPrice": null,
+    "image": "/player-portraits/winter-glory/larsen.png",
+    "nationality": "Norway",
+    "currentClub": "Crystal Palace"
+  }
+]

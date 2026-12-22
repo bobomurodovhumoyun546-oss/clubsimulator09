@@ -18,7 +18,7 @@ export function matchReward(home,away){
 }
 
 export function applyClubGrants(club,grants){
- const applied=new Set(club.appliedGrants||[]);let added=0;
- for(const grant of grants){if(typeof grant.id!=='string'||!Number.isSafeInteger(grant.amount)||grant.amount<=0||applied.has(grant.id))continue;applied.add(grant.id);added+=grant.amount;}
- return added?{...club,coins:club.coins+added,appliedGrants:[...applied]}:club;
+ const applied=new Set(club.appliedGrants||[]);let added=0,frostAdded=0;
+ for(const grant of grants){if(typeof grant.id!=='string'||!Number.isSafeInteger(grant.amount)||grant.amount<=0||applied.has(grant.id))continue;applied.add(grant.id);added+=grant.amount;if(grant.id==='promo:WINTERGLORY27')frostAdded+=200;}
+ return added?{...club,coins:club.coins+added,...(frostAdded?{frostTokens:(Number.isSafeInteger(club.frostTokens)&&club.frostTokens>0?club.frostTokens:0)+frostAdded}:{}),appliedGrants:[...applied]}:club;
 }
