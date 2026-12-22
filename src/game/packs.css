@@ -237,3 +237,17 @@
 @media(max-width:600px){.football-card[data-edition='winterglory'] .football-card__face,.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{height:230px}}
 
 .walkout__retired-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .9rem;border:1px solid #e8d19a;border-radius:999px;background:#182433;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 16px #0008}
+
+/* Winter Glory PlayStyles: diamond symbols, coloured by level. */
+.football-card[data-edition='winterglory'] .winter-style__hex {
+  background: linear-gradient(145deg, #fff, #aebdca);
+  color: #18202b;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.football-card[data-edition='winterglory'] .winter-style[data-level='1'] .winter-style__hex { background: linear-gradient(145deg, #fff, #a9b8c5); }
+.football-card[data-edition='winterglory'] .winter-style[data-level='2'] .winter-style__hex { background: linear-gradient(145deg, #fff4ab, #d49b24); }
+.football-card[data-edition='winterglory'] .winter-style[data-level='3'] .winter-style__hex { background: linear-gradient(145deg, #eac4ff, #9144c8); }
+.football-card[data-edition='winterglory'] .winter-style[data-level] .winter-style__hex svg { background: transparent; color: #17202b; }
+.football-card[data-edition='winterglory'] .winter-style[data-level='1'] b { background: #dce4ea; color: #17202b; border-color: #647786; }
+.football-card[data-edition='winterglory'] .winter-style[data-level='2'] b { background: #f6ce60; color: #342302; border-color: #93630f; }
+.football-card[data-edition='winterglory'] .winter-style[data-level='3'] b { background: #a954d6; color: #fff; border-color: #f1dcff; }
