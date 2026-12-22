@@ -235,3 +235,5 @@
 .football-card[data-edition='winterglory'] .winter-styles{left:8%;top:32%}
 .football-card[data-edition='winterglory'] .winter-card-details{left:17%;right:17%;bottom:16%;padding:8px 2px 3px;background:linear-gradient(180deg,transparent,#06273dbd 35%,#051d30d9);color:#fff;text-shadow:0 1px 3px #00101c}
 @media(max-width:600px){.football-card[data-edition='winterglory'] .football-card__face,.football-card[data-edition='winterglory'][data-featured='true'][data-retired='true'] .football-card__face{height:230px}}
+
+.walkout__retired-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .9rem;border:1px solid #e8d19a;border-radius:999px;background:#182433;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 16px #0008}
