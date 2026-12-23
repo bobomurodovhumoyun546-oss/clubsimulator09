@@ -12,7 +12,7 @@ const aliases={
 const byName=new Map(teamCatalogue.teams.map(team=>[clubKey(team.name),team]));
 const byAlias=new Map(Object.entries(aliases).map(([name,target])=>[clubKey(name),byName.get(clubKey(target))]));
 // Team IDs from ESPN's league team listings, used where the local catalogue has no club entry.
-const extraEspnIds=new Map(Object.entries({'West Ham United F.C.':'371','Burnley F.C.':'379','Sheffield United F.C.':'398','VfL Wolfsburg':'138','Girona FC':'9812','U.C. Sampdoria':'2734','Modena F.C.':'2573'}).map(([name,id])=>[clubKey(name),id]));
+const extraEspnIds=new Map(Object.entries({'West Ham United F.C.':'371','Burnley F.C.':'379','Sheffield United F.C.':'398','VfL Wolfsburg':'138','Girona FC':'9812','U.C. Sampdoria':'2734','Modena F.C.':'2573','FC Red Bull Salzburg':'191','Fenerbah?e':'436','Los Angeles FC':'18966'}).map(([name,id])=>[clubKey(name),id]));
 
 export function walkoutClubBadge(name){
  const key=clubKey(name),team=byAlias.get(key)||byName.get(key);

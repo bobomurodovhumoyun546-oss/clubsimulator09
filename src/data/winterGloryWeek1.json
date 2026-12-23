@@ -244,7 +244,8 @@
     "image": "/player-portraits/winter-glory/featured-09.png",
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBTAYriYAjuAlob7JG734mfvBwjEAQn9Jh1dEv2IcsKg&s",
     "portraitStyle": "winterCutout",
-    "nationality": "England"
+    "nationality": "England",
+    "currentClub": "Free agent"
   },
   {
     "name": "Michael Laudrup",
@@ -457,10 +458,11 @@
     "tokenPrice": null,
     "image": "/player-portraits/winter-glory/muldur.png",
     "nationality": "Turkey",
-    "currentClub": "Fenerbah?e"
+    "currentClub": "Fenerbahçe"
   },
   {
     "name": "Anton Stach",
+    "currentClub": "Leeds United",
     "overall": 100,
     "positions": [
       "CDM",

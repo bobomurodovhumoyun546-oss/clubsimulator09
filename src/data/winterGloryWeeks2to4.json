@@ -321,7 +321,9 @@
       "Deflector 1"
     ],
     "marketPrice": 70000,
-    "tokenPrice": 100
+    "tokenPrice": 100,
+    "nationality": "Denmark",
+    "isRetired": true
   },
   {
     "name": "Noah Okafor",
@@ -369,7 +371,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoPMhHGGSHYS8XPRa8rLyYedmPLctone5a2MyPorm5yg&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Slovenia",
+    "currentClub": "Leeds United"
   },
   {
     "name": "Abdukodir Khusanov",
@@ -420,7 +424,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflOOrrFZSjmKuJfFMoAZ0UOg7_C7l_fJNT1nh4WTn1Q&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Denmark",
+    "currentClub": "Brighton & Hove Albion"
   },
   {
     "name": "Julian Ryerson",
@@ -465,7 +471,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMevE1osPt92pSe2n_YtvH6sUl1lK4nFU1Pr-E9oXpRA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "France",
+    "currentClub": "Tottenham Hotspur"
   },
   {
     "name": "Beto",
@@ -489,7 +497,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7lgguCxgHErBZTsv6QIV1dSUDMJ23O7D5RaZxVlKiZg&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Guinea-Bissau",
+    "currentClub": "Fiorentina"
   },
   {
     "name": "Oscar Gloukh",
@@ -594,7 +604,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgURgfcY7ut4ozWmvsNMGQTdF6d_4d7F_SsMNb39CNJA&s",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Japan",
+    "currentClub": "SC Freiburg"
   },
   {
     "name": "Kevin De Bruyne",
@@ -792,6 +804,8 @@
   },
   {
     "name": "Eldor Shomurodov",
+    "nationality": "Uzbekistan",
+    "currentClub": "İstanbul Başakşehir F.K.",
     "week": 3,
     "overall": 104,
     "positions": [
@@ -944,7 +958,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmQ0QgGe16QG5ZrctV8ZHFG10roeu9GWqUdC1JbFcGRA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Denmark",
+    "currentClub": "Napoli"
   },
   {
     "name": "Marco Palestra",
@@ -995,7 +1011,9 @@
     "imageSource": "https://cdn3.futbin.com/content/fifa27/img/players/257504.png?fm=png&ixlib=java-2.1.0&verzion=3&w=162&s=1afdc2c2765109d9520a580e359df738",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Morocco",
+    "currentClub": "VfB Stuttgart"
   },
   {
     "name": "Alessandro Buongiorno",
@@ -1019,7 +1037,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9q8U5LZIaK1adBu1MzGSTxZEfANC-O991SZWbhbXrKQ&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Italy",
+    "currentClub": "Napoli"
   },
   {
     "name": "Abbosbek Fayzullaev",
@@ -1104,7 +1124,9 @@
     "imageSource": "https://ratings-images-prod.pulse.ea.com/FC25/full/player-portraits/p268802.png?padding=0.7",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Italy",
+    "currentClub": "Besiktas"
   },
   {
     "name": "Luca Netz",
@@ -1129,7 +1151,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuog4PZnYaRGvblFCZfiieAjE4bSOcAQoeUxKRXUeqrA&s=100",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Germany",
+    "currentClub": "Nottingham Forest"
   },
   {
     "name": "Edon Zhegrova",
@@ -1153,6 +1177,7 @@
   },
   {
     "name": "Dennis Man",
+    "currentClub": "PSV Eindhoven",
     "week": 3,
     "overall": 98,
     "positions": [
@@ -1255,7 +1280,9 @@
     "imageSource": "https://cdn3.futbin.com/content/fifa26/img/players/p100859160.png?fm=png&ixlib=java-2.1.0&verzion=1&w=252&s=9e890e5202608cd36df31ca0e26e8ef8",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "France",
+    "currentClub": "Free agent"
   },
   {
     "name": "Ashley Cole",
@@ -1531,7 +1558,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB--3RdiID_Y7Xl0ISTR9j9mvK3KtaclcIFGBxuH-4dA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Switzerland",
+    "currentClub": "Club Brugge"
   },
   {
     "name": "Ayoub Bouaddi",
@@ -1558,7 +1587,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8lnHWpMOY9zxdUk9vifX9ZE4I2PXBc1wT2tVn9I89Ww&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Morocco",
+    "currentClub": "Manchester City"
   },
   {
     "name": "Maxim De Cuyper",
@@ -1583,10 +1614,13 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9kdb_tCaN9rW2RwNIWkEfMHrakwKUga4wkJZnM787tg&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Belgium",
+    "currentClub": "Brighton & Hove Albion"
   },
   {
     "name": "Orkun Kokcu",
+    "currentClub": "Besiktas",
     "week": 4,
     "overall": 101,
     "positions": [
@@ -1647,7 +1681,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbv9qAaDtmdz6hkBTGLoVuMK1jAXaFIkWZbBNetDtOrA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "United States",
+    "isRetired": true
   },
   {
     "name": "Ernest Nuamah",
@@ -1672,7 +1708,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ18FeIFWKkMy-ENmZVHd4YItt8SUer3LxOHowjbsQhrQ&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Ghana",
+    "currentClub": "Lyon"
   },
   {
     "name": "Antonio Nusa",
@@ -1717,7 +1755,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCmCtdZVVxaOk-QYs-U-8YEtu0q8DXNo6Nb52Qh8TjsQ&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Norway",
+    "currentClub": "Lommel SK"
   },
   {
     "name": "Roony Bardghji",
@@ -1742,7 +1782,9 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWPPyfb5uwinu8Rn-HFNMbuCwh16nZRxx3LRvflK2uWA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Sweden",
+    "currentClub": "Barcelona"
   },
   {
     "name": "Andreas Skov Olsen",
@@ -1767,6 +1809,8 @@
     "imageSource": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYyiQNzycFdJd_GsfFU6pDe6OdSO2CLMNYeMQ8NJo1HA&s=10",
     "portraitStyle": "winterCutout",
     "imageAuthor": "User-provided source; AI-edited cutout",
-    "imageLicense": "Source rights unverified"
+    "imageLicense": "Source rights unverified",
+    "nationality": "Denmark",
+    "currentClub": "Istanbul Basaksehir"
   }
 ]
